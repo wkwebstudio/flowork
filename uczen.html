@@ -2237,6 +2237,17 @@ body:has(.gms) .cuelf{display:none!important}
 tr.v34hl>td{background:color-mix(in srgb,var(--purple) 22%,transparent)!important;transition:background 1s}
 .soim{display:block;max-width:min(100%,440px);max-height:260px;margin:10px auto 4px;border-radius:16px;object-fit:contain;box-shadow:0 6px 20px #0003}
 .qvprint .qvsl{display:none}
+/* ładniejsze listy wyboru w ustawieniach ćwiczenia (klasa, czas, termin, motyw) */
+.xor select,.xor input[type=datetime-local],.xor input[type=date],.xor input[type=time]{-webkit-appearance:none;appearance:none;min-height:44px;min-width:220px;padding:10px 40px 10px 14px;border-radius:14px;border:2px solid var(--line);background-color:var(--field);color:var(--ink);font:600 14px/1.2 Poppins,sans-serif;cursor:pointer;box-shadow:0 2px 0 #0000000d;transition:border-color .15s,box-shadow .15s,transform .15s}
+.xor select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%239a96b5' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px}
+.xor input[type=datetime-local],.xor input[type=date],.xor input[type=time]{padding-right:12px}
+.xor input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.7;filter:invert(.55) sepia(.3) hue-rotate(200deg)}
+.xor select:hover,.xor input[type=datetime-local]:hover,.xor input[type=date]:hover{border-color:color-mix(in srgb,var(--purple) 60%,var(--line))}
+.xor select:focus,.xor input[type=datetime-local]:focus,.xor input[type=date]:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 4px color-mix(in srgb,var(--purple) 22%,transparent)}
+.xor select option{background:var(--card,#1f1b2e);color:var(--ink);font-weight:500}
+.xor>button,.xor>a{border-radius:12px}
+@media(max-width:600px){.xor select,.xor input[type=datetime-local]{min-width:0;width:100%}}
+.main select#fo{-webkit-appearance:none;appearance:none;min-height:44px;min-width:200px;padding:10px 40px 10px 14px!important;border-radius:14px!important;font:600 14px/1.2 Poppins,sans-serif!important;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%239a96b5' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px}
 
 .dt:has(#fbu){display:none!important}
 </style>
@@ -7389,7 +7400,7 @@ function v28mv(){const e=S.ex.find(x=>x.id===curE);if(!e||!e.qs)return;const n=e
 document.addEventListener('change',ev=>{const s=ev.target.closest&&ev.target.closest('select.qmvs');if(!s)return;ev.stopPropagation();const e=S.ex.find(x=>x.id===curE);if(!e||!e.qs)return;
   const i=+s.dataset.qmv,to=+s.value;if(i===to||!e.qs[i])return;const q=e.qs.splice(i,1)[0];e.qs.splice(to,0,q);window.__qcopy=q.id;save();teacher();toast('↕ Pytanie '+(i+1)+' jest teraz pytaniem '+(to+1)+'.')},true);
 /* wyniki: „Zobacz pytania” – podgląd treści ćwiczenia z poprawnymi odpowiedziami */
-function v28gapHTML(x){return esc(String(x||'')).replace(/\[\[(.+?)\]\]/g,(m,a)=>'<mark class="qvg">'+a.split('|').map(s=>s.trim()).join(' / ')+'</mark>').replace(/\n/g,'<br>')}
+function v28gapHTML(x){return esc(String(x||'')).replace(/\*\*([^*\n]+?)\*\*/g,'<b>$1</b>').replace(/\[\[(.+?)\]\]/g,(m,a)=>'<mark class="qvg">'+a.split('|').map(s=>s.trim()).join(' / ')+'</mark>').replace(/\n/g,'<br>')}
 function v28qvBody(e){const L=[],it=(n,q,ans,im)=>L.push(`<div class="qvi"><div class="qvq"><b>${n}</b><span>${q}</span></div>${im?`<img class="qvim" src="${esc(im)}" alt="">`:''}${ans?`<div class="qva">${ans}</div>`:''}</div>`);
   const ok=s=>`<span class="qvok">✔ ${s}</span>`,no=s=>`<span class="qvno">${s}</span>`;
   const k=e.kind;
@@ -7415,7 +7426,7 @@ function v28qvBody(e){const L=[],it=(n,q,ans,im)=>L.push(`<div class="qvi"><div 
   else if(k==='game')(e.gp||[]).forEach((p,i)=>it((i+1)+'.',esc(p.q||''),ok(esc(p.a||''))));
   else{(e.images||[]).forEach(u=>L.push(`<img class="qvim" src="${esc(u)}" alt="">`));L.push(`<div class="qvi qvtxt">${v28gapHTML(e.text)}</div>`)}
   return L.join('')||'<div class="empty">To ćwiczenie nie ma jeszcze treści.</div>'}
-function v28qv(rid){const e=S.ex.find(x=>x.id===curE);if(!e)return;const m=document.createElement('div');m.className='mo';
+function v28qv(rid){const e=S.ex.find(x=>x.id===curE);if(!e)return;if(!rid){const r0=S.res.filter(r=>r.ex===e.id).sort((a,b)=>String(b.d).localeCompare(String(a.d)))[0];if(r0)rid=r0.id}const m=document.createElement('div');m.className='mo';
   m.innerHTML=`<div class="mob qvm"><div class="qvt"><h2>📋 ${esc(e.title||'Bez tytułu')}</h2><button class="btn" data-c="x" aria-label="Zamknij">✕</button></div><div class="hint" style="margin:0 0 10px">Pytania i poprawne odpowiedzi (zaznaczone na zielono). Wybierz ucznia, żeby zobaczyć też jego odpowiedzi. Tu niczego nie zmienisz, to tylko podgląd.</div>${v34qvSel(e,rid)}<div class="qvl">${rid?v34qvStu(e,rid):v28qvBody(e)}</div>
   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" data-c="pr">🖨 Drukuj</button><button class="btn p" data-c="x">Zamknij</button></div></div>`;
   document.body.appendChild(m);m.onchange=ev=>{const s=ev.target.closest('#qvsel');if(s){const l=m.querySelector('.qvl');l.innerHTML=s.value?v34qvStu(e,s.value):v28qvBody(e);l.scrollTop=0}};const close=()=>{m.remove();document.removeEventListener('keydown',esk)},esk=ev=>{if(ev.key==='Escape')close()};document.addEventListener('keydown',esk);
@@ -8638,7 +8649,7 @@ function v34qvStu(e,rid){const r=S.res.find(x=>x.id===rid);if(!r)return v28qvBod
       if(ty!=='f')h+=pt(a[1]||0);
       it(`${i+1}. <span class="qvst ${good?'g':half?'h':'b'}">${good?'✔':half?'◐':'✘'}</span>`,esc(q.q||'')+(q.dg?'<div class="qvdg">'+esc(q.dg).replace(/\n/g,'<br>')+'</div>':''),h,q.im)});
     return head+L.join('')}
-  if(!e.kind||e.kind==='gap'){let n=0;const tx=esc(String(e.text||'')).replace(/\[\[(.+?)\]\]/g,(m,g)=>{const a=A[n++]||['',0],cor=g.split('|').map(s=>s.trim()).join(' / ');return a[1]?`<mark class="qvg">${esc(a[0]||'')}</mark>`:`<mark class="qvgb">${esc(String(a[0]||'').trim()||'(puste)')}</mark><mark class="qvg">${cor}</mark>`}).replace(/\n/g,'<br>');
+  if(!e.kind||e.kind==='gap'){let n=0;const tx=esc(String(e.text||'')).replace(/\[\[(.+?)\]\]/g,(m,g)=>{const a=A[n++]||['',0],cor=g.split('|').map(s=>s.trim()).join(' / ');return a[1]?`<mark class="qvg">${esc(a[0]||'')}</mark>`:`<mark class="qvgb">${esc(String(a[0]||'').trim()||'(puste)')}</mark><mark class="qvg">${cor}</mark>`}).replace(/\*\*([^*\n]+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
     (e.images||[]).forEach(u=>L.push(`<img class="qvim" src="${esc(u)}" alt="">`));L.push(`<div class="qvi qvtxt">${tx}</div>`);return head+L.join('')}
   const d=String(detRow(e,r)).replace(/^<tr[^>]*><td[^>]*>/,'').replace(/<\/td><\/tr>$/,'').replace(/<div class="row qvsb"[\s\S]*?<\/button><\/div>/,'');
   return head+`<div class="qvi qvdet">${d}</div><h4 class="qvh">Pytania i poprawne odpowiedzi</h4>`+v28qvBody(e)}
