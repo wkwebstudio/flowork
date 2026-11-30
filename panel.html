@@ -2249,6 +2249,62 @@ tr.v34hl>td{background:color-mix(in srgb,var(--purple) 22%,transparent)!importan
 @media(max-width:600px){.xor select,.xor input[type=datetime-local]{min-width:0;width:100%}}
 .main select#fo{-webkit-appearance:none;appearance:none;min-height:44px;min-width:200px;padding:10px 40px 10px 14px!important;border-radius:14px!important;font:600 14px/1.2 Poppins,sans-serif!important;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%239a96b5' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px}
 
+/* v35: samouczek */
+.ftour{position:fixed;inset:0;z-index:100000;pointer-events:none;font-family:Poppins,sans-serif;animation:ftin .35s ease-out}
+.ftour.out{opacity:0;transition:opacity .3s}
+@keyframes ftin{from{opacity:0}}
+.ftb{position:fixed;background:rgba(9,6,24,.74);pointer-events:auto;transition:all .35s cubic-bezier(.3,.8,.3,1);backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px)}
+.ftour.cen .ftb.t{background:rgba(9,6,24,.8)}
+.fthole{position:fixed;border-radius:16px;pointer-events:none;transition:all .35s cubic-bezier(.3,.8,.3,1);box-shadow:0 0 0 3px #fff,0 0 0 7px color-mix(in srgb,var(--purple,#7c5cff) 70%,transparent),0 0 34px 8px color-mix(in srgb,var(--purple,#7c5cff) 60%,transparent)}
+.fthole::after{content:"";position:absolute;inset:-8px;border-radius:20px;border:3px solid #fff;opacity:0;animation:ftpulse 1.6s ease-out infinite}
+@keyframes ftpulse{0%{opacity:.85;transform:scale(.97)}100%{opacity:0;transform:scale(1.12)}}
+.ftour:not(.act) .fthole{pointer-events:auto}
+.ftarr{position:fixed;width:30px;height:30px;color:#fff;pointer-events:none;filter:drop-shadow(0 3px 6px #0008) drop-shadow(0 0 10px color-mix(in srgb,var(--purple,#7c5cff) 80%,transparent));transform:rotate(var(--r,0deg));transition:left .35s,top .35s}
+.ftarr svg{width:100%;height:100%;display:block;animation:ftbob .8s ease-in-out infinite alternate}
+@keyframes ftbob{to{transform:translateY(7px)}}
+.ftbub{position:fixed;pointer-events:auto;display:flex;gap:14px;padding:18px 18px 14px;border-radius:22px;background:linear-gradient(160deg,#ffffff,#f4f0ff);color:#1b1540;box-shadow:0 20px 60px #0009,0 0 0 1px #ffffff88 inset;transition:left .35s cubic-bezier(.3,.8,.3,1),top .35s cubic-bezier(.3,.8,.3,1);max-width:calc(100vw - 24px);box-sizing:border-box}
+.ftbub.pop{animation:ftpop .4s cubic-bezier(.2,1.4,.4,1)}
+@keyframes ftpop{from{opacity:0;transform:scale(.85) translateY(8px)}}
+.ftbub[data-side="b"]::before,.ftbub[data-side="t"]::before{content:"";position:absolute;left:calc(var(--ax,50%) - 9px);width:18px;height:18px;background:inherit;transform:rotate(45deg);border-radius:4px}
+.ftbub[data-side="b"]::before{top:-8px;background:#ffffff}
+.ftbub[data-side="t"]::before{bottom:-8px;background:#f4f0ff}
+.ftic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;font-size:28px;background:linear-gradient(140deg,var(--purple,#7c5cff),#ec4899);box-shadow:0 8px 18px #7c5cff55;color:#fff;animation:ftwob 2.4s ease-in-out infinite}
+@keyframes ftwob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) scale(1.05)}}
+.ftbd{flex:1;min-width:0}
+.ftst{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7c5cff;min-height:4px}
+.ftbub h3{margin:2px 0 4px;font-size:19px;line-height:1.25;color:#1b1540;font-weight:800}
+.ftbub p{margin:0;font-size:14.5px;line-height:1.5;color:#40396a}
+.ftdots{display:flex;gap:5px;margin:12px 0 10px;flex-wrap:wrap}
+.ftdots i{width:7px;height:7px;border-radius:99px;background:#d9d2f5;transition:all .3s}
+.ftdots i.d{background:#a594f0}
+.ftdots i.on{width:22px;background:linear-gradient(90deg,#7c5cff,#ec4899)}
+.ftrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ftsp{flex:1}
+.ftbt{border:0;cursor:pointer;font:700 14px Poppins,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .15s,box-shadow .15s}
+.ftbt.p{background:linear-gradient(135deg,#7c5cff,#ec4899);color:#fff;box-shadow:0 6px 16px #7c5cff55}
+.ftbt.p:hover{transform:translateY(-1px);box-shadow:0 10px 22px #7c5cff77}
+.ftbt.g{background:#ece7ff;color:#4c3bb0}
+.ftbt.g:hover{background:#e0d8ff}
+.ftbt:disabled{opacity:.8;cursor:default;background:#fef3c7;color:#92400e}
+.ftbt:focus-visible,.ftsk:focus-visible{outline:3px solid #7c5cff;outline-offset:2px}
+.ftsk{position:absolute;top:10px;right:12px;border:0;background:#efeaff;cursor:pointer;font:700 12px Poppins,sans-serif;color:#7a72a3;padding:5px 10px;border-radius:99px}
+.ftsk:hover{color:#4c3bb0;background:#e2daff}
+.ftbub h3{padding-right:70px}
+.ftbub.cen h3{padding:0}
+.ftbub.cen .ftsk{top:12px;right:12px}
+.ftbub.cen{flex-direction:column;align-items:center;text-align:center;padding:28px 26px 18px;width:min(460px,calc(100vw - 24px))!important}
+.ftbub.cen .ftic{width:76px;height:76px;font-size:42px;border-radius:24px}
+.ftbub.cen h3{font-size:24px}
+.ftbub.cen .ftdots{justify-content:center}
+.ftbub.cen .ftrow{justify-content:center}
+.ftbub.cen .ftsp{display:none}
+.ftbub.cen .ftbt.p{padding:12px 26px;font-size:15px}
+.ftcf{position:fixed;top:-20px;border-radius:2px;pointer-events:none;z-index:2;animation:ftcf 3s ease-in forwards}
+@keyframes ftcf{to{transform:translate(var(--dx),105vh) rotate(var(--rt))}}
+#accbar #tourb{color:var(--purple)}
+@media(max-width:700px){.ftbub{padding:14px 14px 12px;gap:10px}.ftic{width:42px;height:42px;font-size:22px;border-radius:13px}.ftbub h3{font-size:17px}.ftbub p{font-size:13.5px}.ftbt{padding:9px 13px;font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){.ftour *,.ftour{animation:none!important;transition:none!important}}
+
 .dt:has(#fbu){display:none!important}
 </style>
 <link rel="icon" type="image/png" href="data:image/png;base64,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"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
@@ -8663,6 +8719,84 @@ function v34qvStu(e,rid){const r=S.res.find(x=>x.id===rid);if(!r)return v28qvBod
     if(!rid)return;let k=0;const show=()=>{const row=document.getElementById('dx_fb'+rid);if(!row){if(k++<10)setTimeout(show,300);return}row.style.display='table-row';const tr=row.previousElementSibling;if(tr)tr.classList.add('v34hl');(tr||row).scrollIntoView({block:'center',behavior:'smooth'})};setTimeout(show,250)};
   setTimeout(go,600)})();
 
+/* ---------- v35: samouczek panelu (podświetlenie, dymek ze strzałką, pierwsze ćwiczenie) ---------- */
+(function(){
+  const EX='Yesterday I went to the park with my friends. We played football and ate ice cream.';
+  const ST=[
+    {c:1,ic:'👋',t:'Cześć! Pokażę Ci panel',d:'To zajmie około minuty. Na końcu razem zrobimy Twoje pierwsze ćwiczenie. Samouczek możesz w każdej chwili pominąć.',go:'Pokaż mi ▶'},
+    {s:'.card.nwc',ic:'➕',t:'Nowe ćwiczenie',d:'Tu tworzysz ćwiczenia, gry i quizy na żywo. Kliknij kafelek, a nowe ćwiczenie od razu się otworzy.'},
+    {s:'section.exw',ic:'🗂',t:'Pulpit',d:'Tu pojawiają się wszystkie Twoje ćwiczenia. Możesz je układać w folderach, wyszukiwać i przeciągać myszką.',home:1},
+    {s:'.rvnav[data-rv]',ic:'📊',t:'Odpowiedzi uczniów',d:'Wyniki uczniów ze wszystkich ćwiczeń w jednym miejscu. Czerwona plakietka pokazuje, ile jest nowych.'},
+    {s:'#libnav',ic:'📚',t:'Biblioteka ćwiczeń',d:'Gotowe ćwiczenia od innych nauczycieli. Jednym kliknięciem robisz kopię u siebie i możesz ją zmienić.'},
+    {s:'#snv2',ic:'👥',t:'Klasy i Kosz',d:'W Klasach dodajesz listę uczniów, żeby wybierali siebie z listy zamiast wpisywać imię. Usunięte ćwiczenia czekają w Koszu.'},
+    {s:'#setb',ic:'⚙',t:'Ustawienia',d:'Motyw panelu, styl ikon, powiadomienia e-mail o wynikach, kopia zapasowa i więcej.'},
+    {s:'#accbar',ic:'👤',t:'Twoje konto',d:'Tu widzisz konto i czas próby, otworzysz instrukcję, zgłosisz błąd i włączysz ten samouczek jeszcze raz (🎓 Samouczek).'},
+    {s:'#addE',ic:'📝',t:'Twoje pierwsze ćwiczenie',d:'Zróbmy razem tekst z lukami. Kliknij kafelek „Tekst z lukami”.',act:1,wait:'new',btn:'Utwórz za mnie',home:1},
+    {s:'#t',ic:'✏',t:'Tytuł',d:'Wpisz tytuł, np. „Past Simple – ćwiczenie 1”. Uczeń zobaczy go na górze ekranu.',act:1},
+    {s:'#x',ic:'📄',t:'Tekst',d:'Wklej albo wpisz tekst. Możesz też kliknąć „Wstaw przykład”.',act:1,btn:'✍ Wstaw przykład',fn:'ex'},
+    {s:'#mk',ic:'✂',t:'Zrób lukę',d:'Zaznacz w tekście słowo i kliknij ten przycisk. Słowo zamieni się w lukę, którą uczeń uzupełni.',act:1,wait:'gap',btn:'Zaznacz słowo za mnie',fn:'sel',pad:6},
+    {s:'#pv',ic:'👁',t:'Podgląd',d:'Tak sprawdzisz, jak ćwiczenie wygląda u ucznia. Z podglądu wracasz przyciskiem „← Wróć do edycji”.'},
+    {s:'#gen',ic:'🔗',t:'Generuj link',d:'Gdy ćwiczenie jest gotowe, kliknij tu. Dostaniesz link i kod QR dla uczniów, a ich wyniki pojawią się w zakładce Wyniki.'},
+    {s:'.card.rcl',ic:'🕘',t:'Ostatnio otwierane',d:'Tu masz szybki dostęp do ćwiczeń, które ostatnio otwierałeś.',opt:1},
+    {c:1,ic:'🎉',t:'Gotowe!',d:'Znasz już panel. Dokończ ćwiczenie i wyślij link uczniom. Samouczek włączysz ponownie przyciskiem 🎓 Samouczek na górze strony.',go:'Zaczynam!',end:1}];
+  let on=false,i=0,root,hole,bub,arr,blk,tm=0,lastR='',waitT=0;
+  const $=s=>document.querySelector(s);
+  const vis=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.width>2&&r.height>2&&getComputedStyle(el).visibility!=='hidden'};
+  function mk(){root=document.createElement('div');root.className='ftour';root.innerHTML='<div class="ftb t"></div><div class="ftb b"></div><div class="ftb l"></div><div class="ftb r"></div><div class="fthole"></div><div class="ftarr"><svg viewBox="0 0 40 40"><path d="M20 4 L34 22 H25 V36 H15 V22 H6 Z" fill="currentColor"/></svg></div><div class="ftbub" role="dialog" aria-live="polite"></div>';
+    document.body.appendChild(root);hole=root.querySelector('.fthole');bub=root.querySelector('.ftbub');arr=root.querySelector('.ftarr');blk=[...root.querySelectorAll('.ftb')];
+    root.addEventListener('click',ev=>{const b=ev.target.closest('[data-ft]');if(!b)return;const a=b.dataset.ft;if(a==='n')next();else if(a==='p')prev();else if(a==='x')finish(true);else if(a==='f')doFn()})}
+  function curEl(){const s=ST[i];return s.s?[...document.querySelectorAll(s.s)].find(vis)||null:null}
+  function ensure(s){if(s.home&&document.querySelector('#t')&&!document.querySelector(s.s)){const h=document.querySelector('.rvnav[data-go="home"]');if(h)h.click()}
+    if(s.s==='.card.nwc'||s.s==='#addE'){const h=document.querySelector('.nwct[aria-expanded="false"]');if(h)h.click()}}
+  function show(dir){clearInterval(waitT);const s=ST[i];if(!s)return finish(false);ensure(s);
+    setTimeout(()=>{if(!on)return;const el=curEl();if(s.s&&!el){i+=dir||1;if(i<0)i=0;return show(dir||1)}
+      if(el){const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-40)el.scrollIntoView({block:'center',behavior:'smooth'})}
+      const n=ST.length,num=ST.slice(0,i+1).length;
+      bub.className='ftbub'+(s.c?' cen':'');bub.innerHTML=`${s.end?'':'<button type="button" class="ftsk" data-ft="x" title="Pomiń samouczek (Esc)">Pomiń ✕</button>'}<div class="ftic">${s.ic}</div><div class="ftbd"><div class="ftst">${s.c?'':`Krok ${num} z ${n}`}</div><h3>${s.t}</h3><p>${s.d}</p>
+        <div class="ftdots">${ST.map((x,k)=>`<i class="${k<i?'d':k===i?'on':''}"></i>`).join('')}</div>
+        <div class="ftrow"><span class="ftsp"></span>${i>0&&!s.end?'<button type="button" class="ftbt g" data-ft="p">← Wstecz</button>':''}${s.btn?`<button type="button" class="ftbt g" data-ft="f">${s.btn}</button>`:''}${s.wait?'':`<button type="button" class="ftbt p" data-ft="n">${s.go||(i===n-2?'Zakończ':'Dalej →')}</button>`}</div></div>`;
+      root.classList.toggle('cen',!!s.c);root.classList.toggle('act',!!s.act);bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop');lastR='';place();
+      if(s.end)confetti();
+      if(s.wait)waitT=setInterval(()=>{if(!on)return clearInterval(waitT);const x=document.getElementById('x');if(s.wait==='new'&&x&&document.getElementById('t')){clearInterval(waitT);setTimeout(next,450)}else if(s.wait==='gap'&&x&&/\[\[.+?\]\]/.test(x.value)){clearInterval(waitT);setTimeout(next,500)}},300);
+      const f=bub.querySelector('[data-ft="n"]')||bub.querySelector('[data-ft="f"]');if(f)try{f.focus({preventScroll:true})}catch(e){}},s.s?220:30)}
+  function place(){if(!on)return;const s=ST[i]||{},el=s.s?curEl():null,W=innerWidth,H=innerHeight,mob=W<700;
+    if(!el){hole.style.cssText='left:50%;top:50%;width:0;height:0;opacity:0';blk.forEach((b,k)=>b.style.cssText=k===0?'left:0;top:0;width:100%;height:100%':'display:none');arr.style.display='none';
+      bub.style.left=Math.max(12,(W-Math.min(460,W-24))/2)+'px';bub.style.top=Math.max(12,(H-bub.offsetHeight)/2)+'px';bub.style.removeProperty('--ax');bub.dataset.side='';return}
+    const p=s.pad||8,r=el.getBoundingClientRect(),x=Math.max(4,r.left-p),y=Math.max(4,r.top-p),w=Math.min(W-8,r.width+2*p),h=Math.min(H-8,r.height+2*p),key=[x,y,w,h,W,H].map(Math.round).join();
+    if(key===lastR)return;lastR=key;
+    hole.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;opacity:1`;
+    blk[0].style.cssText=`left:0;top:0;width:100%;height:${y}px`;blk[1].style.cssText=`left:0;top:${y+h}px;width:100%;height:${Math.max(0,H-y-h)}px`;blk[2].style.cssText=`left:0;top:${y}px;width:${x}px;height:${h}px`;blk[3].style.cssText=`left:${x+w}px;top:${y}px;width:${Math.max(0,W-x-w)}px;height:${h}px`;
+    const bw=Math.min(mob?W-24:440,W-24),bh=bub.offsetHeight||200,gap=34;bub.style.width=bw+'px';let side,bx,by;
+    if(mob){side=(y+h/2)<H/2?'b':'t';bx=12;by=side==='b'?Math.min(H-bh-12,Math.max(y+h+gap,H-bh-12)):Math.max(12,Math.min(y-gap-bh,12))}
+    else if(y+h+gap+bh<H-8){side='b';by=y+h+gap}else if(y-gap-bh>8){side='t';by=y-gap-bh}else if(x+w+gap+bw<W-8){side='r';bx=x+w+gap;by=Math.min(H-bh-12,Math.max(12,y+h/2-bh/2))}else{side='l';bx=Math.max(12,x-gap-bw);by=Math.min(H-bh-12,Math.max(12,y+h/2-bh/2))}
+    if(!mob&&(side==='b'||side==='t'))bx=Math.min(W-bw-12,Math.max(12,x+w/2-bw/2));
+    if(mob&&((side==='b'&&by<y+h)||(side==='t'&&by+bh>y)))side=side==='b'?'t':'b',by=side==='b'?H-bh-12:12;
+    bub.style.left=bx+'px';bub.style.top=by+'px';bub.dataset.side=side;
+    const cx=x+w/2,cy=y+h/2;arr.style.display='';let ax,ay,rot;
+    if(side==='b'){ax=cx;ay=y+h+4;rot=0}else if(side==='t'){ax=cx;ay=y-4-30;rot=180}else if(side==='r'){ax=x+w+4;ay=cy-15;rot=-90}else{ax=x-34;ay=cy-15;rot=90}
+    if(side==='b'||side==='t')ax=Math.min(W-30,Math.max(14,ax))-15;
+    arr.style.left=ax+'px';arr.style.top=ay+'px';arr.style.setProperty('--r',rot+'deg');
+    const t=Math.min(bw-28,Math.max(28,cx-bx));bub.style.setProperty('--ax',t+'px')}
+  function doFn(){const s=ST[i];if(s.wait==='new'){const b=document.getElementById('addE');if(b)b.click();return}
+    const x=document.getElementById('x');if(!x)return;
+    if(s.fn==='ex'){if(!x.value.trim()){x.value=EX;x.dispatchEvent(new Event('input',{bubbles:true}));x.dispatchEvent(new Event('change',{bubbles:true}))}x.focus();const tt=document.getElementById('t');if(tt&&!tt.value.trim()){tt.value='Past Simple – ćwiczenie 1';tt.dispatchEvent(new Event('input',{bubbles:true}));tt.dispatchEvent(new Event('change',{bubbles:true}))}}
+    else if(s.fn==='sel'){if(!x.value.trim()){x.value=EX;x.dispatchEvent(new Event('input',{bubbles:true}));x.dispatchEvent(new Event('change',{bubbles:true}))}const v=x.value.replace(/\[\[.+?\]\]/g,m=>'#'.repeat(m.length));const m=/\bwent\b/.exec(v)||/[A-Za-zÀ-ž]{4,}/.exec(v)||/\S+/.exec(v);if(!m)return;x.focus();x.setSelectionRange(m.index,m.index+m[0].length);
+      const b=bub.querySelector('[data-ft="f"]');if(b){b.textContent='Teraz kliknij „Zrób lukę” ↑';b.disabled=true}}}
+  function next(){if(i>=ST.length-1)return finish(false);i++;show(1)}
+  function prev(){if(i<=0)return;i--;const s=ST[i];if(s.wait)i--;show(-1)}
+  function finish(skip){on=false;clearInterval(tm);clearInterval(waitT);document.removeEventListener('keydown',kd,true);removeEventListener('resize',rs);removeEventListener('scroll',rs,true);
+    try{localStorage.setItem('fw_tour','1')}catch(e){}try{if(typeof S!=='undefined'&&S&&!S.tourDone){S.tourDone=1;save()}}catch(e){}
+    if(root){root.classList.add('out');const r0=root;setTimeout(()=>r0.remove(),350)}root=null;
+    if(skip&&typeof toast==='function')toast('Samouczek włączysz ponownie przyciskiem 🎓 Samouczek na górze strony.')}
+  function confetti(){const c=['#f43f5e','#f59e0b','#22c55e','#3b82f6','#a855f7','#facc15'];for(let k=0;k<70;k++){const e=document.createElement('i');e.className='ftcf';e.style.cssText=`left:${Math.random()*100}vw;background:${c[k%c.length]};--dx:${(Math.random()-.5)*160}px;--rt:${Math.random()*720-360}deg;animation-delay:${Math.random()*.6}s;animation-duration:${2+Math.random()*1.6}s;width:${6+Math.random()*6}px;height:${8+Math.random()*8}px`;root.appendChild(e);setTimeout(()=>e.remove(),4500)}}
+  const kd=ev=>{if(!on)return;const s=ST[i]||{};if(ev.key==='Escape'){ev.preventDefault();finish(true)}else if(!s.act&&(ev.key==='Enter'||ev.key==='ArrowRight')&&!s.wait){ev.preventDefault();next()}else if(!s.act&&ev.key==='ArrowLeft'){ev.preventDefault();prev()}};
+  const rs=()=>{lastR='';place()};
+  window.__tour=function(force){if(on)return;if(!force){try{if(localStorage.getItem('fw_tour'))return}catch(e){}if(typeof S!=='undefined'&&S&&S.tourDone)return}
+    if(root)root.remove();on=true;i=0;mk();document.addEventListener('keydown',kd,true);addEventListener('resize',rs);addEventListener('scroll',rs,true);tm=setInterval(place,120);show(1)};
+  window.__tourAuto=function(){let k=0;const t=setInterval(()=>{k++;if(k>90){clearInterval(t);return}if(typeof S==='undefined'||!S||!document.getElementById('addE'))return;if(S.tourDone){clearInterval(t);return}try{if(localStorage.getItem('fw_tour')){clearInterval(t);return}}catch(e){}
+      if((S.ex||[]).length>1){clearInterval(t);return}if(document.querySelector('#thi,.mo,.qvm')||document.getElementById('t'))return;clearInterval(t);setTimeout(()=>window.__tour(false),500)},700)};
+})();
+
 /* ---------- v15: WYKREŚLANKA (word search) ---------- */
 const WSC=['#f87171','#34d399','#60a5fa','#fbbf24','#a78bfa','#f472b6','#2dd4bf','#fb923c','#818cf8','#a3e635','#22d3ee','#e879f9'];
 const wsClean=s=>String(s||'').toUpperCase().replace(/[^A-ZĄĆĘŁŃÓŚŹŻÄÖÜßÀÂÇÉÈÊËÎÏÔÙÛÑÁÍÚ]/g,'');
@@ -9240,6 +9374,25 @@ I18_PX.push([/^Zamrożone: (\d+)$/,'Frozen: $1'],[/^Seria (\d+)!$/,'Streak $1!']
 I18_PX.push([/^\+(\d+) monet!$/,'+$1 coins!']);
 I18_PN2.push(['👤 Pokaż odpowiedzi ucznia:','👤 Show a student’s answers:'],['— nikogo, tylko poprawne odpowiedzi —','— nobody, correct answers only —'],['✔ dobrze','✔ correct'],['✘ odpowiedź ucznia (źle)','✘ student’s answer (wrong)'],['(wybór ucznia)','(student’s choice)'],['Uczeń nic nie zaznaczył','The student selected nothing'],['bez punktów','no points'],['Pytania z odpowiedziami tego ucznia','Questions with this student’s answers'],['📋 Pytania z odpowiedziami tego ucznia','📋 Questions with this student’s answers'],['Pytania i poprawne odpowiedzi','Questions and correct answers'],['Pytania i poprawne odpowiedzi (zaznaczone na zielono). Wybierz ucznia, żeby zobaczyć też jego odpowiedzi. Tu niczego nie zmienisz, to tylko podgląd.','Questions and correct answers (marked in green). Choose a student to see their answers too. You can’t change anything here, it’s only a preview.'],['Ten wynik nie ma zapisanych szczegółów (starszy kod wyniku). Poniżej same pytania.','This result has no saved details (older result code). Below are the questions only.'],['Nie znalazłem tego ćwiczenia w panelu.','I couldn’t find this exercise in the panel.'],['Podgląd tylko tego zdania','Preview only this sentence'],['Dodaj zdjęcie do tego zdania','Add a picture to this sentence'],['✕ Usuń zdjęcie','✕ Remove picture'],['⚠ Wpisz najpierw to zdanie (co najmniej dwa słowa).','⚠ Type this sentence first (at least two words).']);
 I18_PX.push([/^Uczeń: (.*)$/,'Student: $1'],[/^Poprawnie: (.*)$/,'Correct: $1'],[/^Wynik: (.*)$/,'Score: $1']);
+I18_PN2.push(['🎓 Samouczek','🎓 Tutorial'],['Pokaż samouczek panelu','Show the panel tutorial'],['Pomiń ✕','Skip ✕'],['Pomiń samouczek (Esc)','Skip the tutorial (Esc)'],['Dalej →','Next →'],['← Wstecz','← Back'],['Zakończ','Finish'],['Pokaż mi ▶','Show me ▶'],['Zaczynam!','Let’s go!'],['Utwórz za mnie','Create it for me'],['✍ Wstaw przykład','✍ Insert an example'],['Zaznacz słowo za mnie','Select a word for me'],['Teraz kliknij „Zrób lukę” ↑','Now click “Make a gap” ↑'],
+['Cześć! Pokażę Ci panel','Hi! Let me show you the panel'],['To zajmie około minuty. Na końcu razem zrobimy Twoje pierwsze ćwiczenie. Samouczek możesz w każdej chwili pominąć.','It takes about a minute. At the end we will make your first exercise together. You can skip the tutorial at any time.'],
+['Nowe ćwiczenie','New exercise'],['Tu tworzysz ćwiczenia, gry i quizy na żywo. Kliknij kafelek, a nowe ćwiczenie od razu się otworzy.','Create exercises, games and live quizzes here. Click a tile and the new exercise opens right away.'],
+['Pulpit','Dashboard'],['Tu pojawiają się wszystkie Twoje ćwiczenia. Możesz je układać w folderach, wyszukiwać i przeciągać myszką.','All your exercises appear here. You can organise them in folders, search them and drag them around.'],
+['Odpowiedzi uczniów','Student answers'],['Wyniki uczniów ze wszystkich ćwiczeń w jednym miejscu. Czerwona plakietka pokazuje, ile jest nowych.','Student results from all exercises in one place. The red badge shows how many are new.'],
+['Biblioteka ćwiczeń','Exercise library'],['Gotowe ćwiczenia od innych nauczycieli. Jednym kliknięciem robisz kopię u siebie i możesz ją zmienić.','Ready-made exercises from other teachers. One click makes your own copy that you can edit.'],
+['Klasy i Kosz','Classes and Bin'],['W Klasach dodajesz listę uczniów, żeby wybierali siebie z listy zamiast wpisywać imię. Usunięte ćwiczenia czekają w Koszu.','In Classes you add a list of students so they pick themselves from a list instead of typing their name. Deleted exercises wait in the Bin.'],
+['Ustawienia','Settings'],['Motyw panelu, styl ikon, powiadomienia e-mail o wynikach, kopia zapasowa i więcej.','Panel theme, icon style, e-mail notifications about results, backup and more.'],
+['Twoje konto','Your account'],['Tu widzisz konto i czas próby, otworzysz instrukcję, zgłosisz błąd i włączysz ten samouczek jeszcze raz (🎓 Samouczek).','Here you see your account and trial time, open the guide, report a bug and start this tutorial again (🎓 Tutorial).'],
+['Twoje pierwsze ćwiczenie','Your first exercise'],['Zróbmy razem tekst z lukami. Kliknij kafelek „Tekst z lukami”.','Let’s make a gap-fill text together. Click the “Gap-fill text” tile.'],
+['Tytuł','Title'],['Wpisz tytuł, np. „Past Simple – ćwiczenie 1”. Uczeń zobaczy go na górze ekranu.','Type a title, e.g. “Past Simple – exercise 1”. The student will see it at the top of the screen.'],
+['Tekst','Text'],['Wklej albo wpisz tekst. Możesz też kliknąć „Wstaw przykład”.','Paste or type a text. You can also click “Insert an example”.'],
+['Zrób lukę','Make a gap'],['Zaznacz w tekście słowo i kliknij ten przycisk. Słowo zamieni się w lukę, którą uczeń uzupełni.','Select a word in the text and click this button. The word turns into a gap for the student to fill in.'],
+['Podgląd','Preview'],['Tak sprawdzisz, jak ćwiczenie wygląda u ucznia. Z podglądu wracasz przyciskiem „← Wróć do edycji”.','This shows how the exercise looks for a student. Go back with “← Back to editing”.'],
+['Generuj link','Generate link'],['Gdy ćwiczenie jest gotowe, kliknij tu. Dostaniesz link i kod QR dla uczniów, a ich wyniki pojawią się w zakładce Wyniki.','When the exercise is ready, click here. You get a link and a QR code for students, and their results appear in the Results tab.'],
+['Ostatnio otwierane','Recently opened'],['Tu masz szybki dostęp do ćwiczeń, które ostatnio otwierałeś.','Quick access to the exercises you opened recently.'],
+['Gotowe!','Done!'],['Znasz już panel. Dokończ ćwiczenie i wyślij link uczniom. Samouczek włączysz ponownie przyciskiem 🎓 Samouczek na górze strony.','You know the panel now. Finish the exercise and send the link to your students. Start the tutorial again with the 🎓 Tutorial button at the top of the page.'],
+['Samouczek włączysz ponownie przyciskiem 🎓 Samouczek na górze strony.','Start the tutorial again with the 🎓 Tutorial button at the top of the page.']);
+I18_PX.push([/^Krok (\d+) z (\d+)$/,'Step $1 of $2']);
 
 const I18_THN={'Mięta':'Mint','Święta':'Christmas','Systemowy':'System','Róż':'Rose','Fiolet':'Violet','Zachód':'Sunset','Biały':'White','Czarny':'Black','Święto Niepodległości':'Independence Day'};
 I18_PX.unshift([/^Podgląd, wynik: (\d+) z (\d+)(.*)$/,'Preview, score: $1 of $2$3'],[/^Motyw: (.+)$/,(m,a)=>'Theme: '+(I18_THN[a]||a)]);
@@ -9322,13 +9475,13 @@ try{
         close:async c=>{try{const sn=await fb.getDocs(fb.collection(db,'live',c,'pl'));const ps=[];sn.forEach(d=>ps.push(fb.deleteDoc(doc(db,'live',c,'pl',d.id))));await Promise.all(ps)}catch(e){}await fb.deleteDoc(doc(db,'live',c))},
         sweep:async()=>{const sn=await fb.getDocs(fb.query(fb.collection(db,'live'),fb.where('owner','==',u.uid)));const ids=[];sn.forEach(d=>ids.push(d.id));for(const id of ids){try{await window.__LV.close(id)}catch(e){}}}};
       const draw=()=>{const b=accessState(p,sub);if(b.state==='expired'){location.replace('/konto.html');return}
-        bar.hidden=false;bar.innerHTML='<span>👤 '+(u.email||'')+'</span>'+(b.state==='trial'?'<span class="tr">Próba: '+fmt(b.until-Date.now())+'</span><a href="/konto.html">Wykup plan</a>':'<a href="/konto.html">Konto</a>')+'<a href="/konto.html#polec" title="Poleć Flowork – oboje dostaniecie 7 dni gratis">🎁 Poleć</a><a href="/instrukcja.html" target="_blank" rel="noopener">Instrukcja</a><button id="bugb">Zgłoś błąd</button><button id="lo">Wyloguj</button>';
-        document.getElementById('bugb').onclick=()=>{if(window.__bugOpen)window.__bugOpen()};
+        bar.hidden=false;bar.innerHTML='<span>👤 '+(u.email||'')+'</span>'+(b.state==='trial'?'<span class="tr">Próba: '+fmt(b.until-Date.now())+'</span><a href="/konto.html">Wykup plan</a>':'<a href="/konto.html">Konto</a>')+'<a href="/konto.html#polec" title="Poleć Flowork – oboje dostaniecie 7 dni gratis">🎁 Poleć</a><button id="tourb" title="Pokaż samouczek panelu">🎓 Samouczek</button><a href="/instrukcja.html" target="_blank" rel="noopener">Instrukcja</a><button id="bugb">Zgłoś błąd</button><button id="lo">Wyloguj</button>';
+        document.getElementById('bugb').onclick=()=>{if(window.__bugOpen)window.__bugOpen()};var tb=document.getElementById('tourb');if(tb)tb.onclick=()=>{if(window.__tour)window.__tour(true)};
         document.getElementById('lo').onclick=async()=>{await signOut(auth);location.href='/'}};
       draw();setInterval(draw,30000);
       await window.__start();
       try{if(fb.onSnapshot){let first=true;fb.onSnapshot(doc(db,'feed',u.uid),()=>{if(first){first=false;return}if(window.__poll)window.__poll()},()=>{})}}catch(e){}
-      if(window.__themeIntro)setTimeout(()=>window.__themeIntro(u.uid,a.state),1800);
+      if(window.__themeIntro)setTimeout(()=>window.__themeIntro(u.uid,a.state),1800);if(window.__tourAuto)setTimeout(()=>window.__tourAuto(),2400);
     }catch(e){clearTimeout(guard);showErr('Nie udało się wczytać konta lub panelu.',String((e&&e.code)||'')+' '+String((e&&e.message)||e))}
   });
 }catch(e){showErr('Brakuje pliku strony albo ma błąd (sprawdź, czy fw.js i fb.js są w repozytorium obok panel.html).',String((e&&e.message)||e))}
