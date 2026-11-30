@@ -1,6 +1,6 @@
 // Flowork – e-maile przez Resend: weryfikacja konta, reset hasła, powiadomienie o wyniku ucznia.
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
-const { onDocumentCreated } = require("firebase-functions/v2/firestore");
+const { onDocumentCreated, onDocumentWritten } = require("firebase-functions/v2/firestore");
 const { defineSecret } = require("firebase-functions/params");
 const admin = require("firebase-admin");
 const crypto = require("crypto");
@@ -18,7 +18,7 @@ async function send(to, subject, html, text, extra) {
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: "Bearer " + RESEND_KEY.value(), "Content-Type": "application/json" },
-    body: JSON.stringify(Object.assign({ from: FROM, to: [to], reply_to: REPLY_TO, subject, html, text }, extra || {}))
+    body: JSON.stringify(Object.assign({ from: FROM, to: Array.isArray(to) ? to : [to], reply_to: REPLY_TO, subject, html, text }, extra || {}))
   });
   if (!r.ok) throw new Error("Resend " + r.status + " " + (await r.text()).slice(0, 200));
 }
@@ -106,12 +106,13 @@ exports.notifyResult = onDocumentCreated({ document: "res/{exId}/items/{rid}", r
   } catch (e) {}
   const name = String(d.n || "Uczeń").slice(0, 60);
   const game = String(ev.params.exId).includes("~lb");
+  const resUrl = SITE + "/panel.html#wynik=" + encodeURIComponent(String(ev.params.exId).split("~")[0]) + (game ? "" : "/" + encodeURIComponent(ev.params.rid));
   const score = game ? (+d.t < 0 ? ((+d.c || 0) / 1000).toFixed(2).replace(".", ",") + " s" : `${+d.c || 0} pkt`) : (d.t ? `${+d.c || 0} / ${+d.t}` : "");
   const body = `<b>${esc(name)}</b> ukończył(a) ${game ? "grę" : "ćwiczenie"} „${esc(title)}”.` + (score ? `<br><br>Wynik: <b>${esc(score)}</b>` : "") +
     (game ? `<br><br>Wyniki gier są w panelu: otwórz tę grę i kliknij zakładkę <b>🏆 Ranking klasy</b>.` : "") +
     `<br><br><span style="font-size:13px;color:#8a87a0">Powiadomienia możesz wyłączyć w panelu (przycisk 🔔 na dole ekranu).</span>`;
-  await send(user.data().email, `${name} ukończył(a): ${title}`, layout("Nowy wynik ucznia", body, "Zobacz w panelu", SITE + "/panel.html"),
-    `${name} ukończył(a) ćwiczenie „${title}”.` + (score ? " Wynik: " + score : "") + " " + SITE + "/panel.html");
+  await send(user.data().email, `${name} ukończył(a): ${title}`, layout("Nowy wynik ucznia", body, game ? "Zobacz ranking w panelu" : "Zobacz odpowiedzi ucznia", resUrl),
+    `${name} ukończył(a) ćwiczenie „${title}”.` + (score ? " Wynik: " + score : "") + " " + resUrl);
 });
 
 // Zgłoszenie błędu / pomysłu z panelu nauczyciela → e-mail do twórcy (odpowiedź trafia do nauczyciela).
@@ -135,4 +136,42 @@ exports.reportBug = onCall({ region: REGION, secrets: [RESEND_KEY] }, async req 
     layout(kind + " z panelu", `<div style="white-space:pre-wrap;background:#f5f3fb;border-radius:12px;padding:14px;color:#16132b">${esc(txt)}</div>${imgNote}<table style="margin-top:16px;font-size:13px">${rows}</table><p style="font-size:13px">Odpowiedz na tę wiadomość, a trafi prosto do nauczyciela.</p>`),
     kind + " od " + email + ":\n\n" + txt, extra);
   return { ok: true };
+});
+
+// ---------- Powiadomienia dla właścicieli: nowe konto (okres próbny) i nowy zakup ----------
+const OWNERS = ["wkwebstudio@gmail.com", "wojtekkuldanek11@gmail.com"];
+const PLAN_PL = { monthly: "miesięczny", quarterly: "kwartalny", yearly: "roczny" };
+const plDate = () => new Date().toLocaleString("pl-PL", { timeZone: "Europe/Warsaw" });
+async function emailOf(uid, d) {
+  if (d && d.email) return String(d.email);
+  try { const u = await admin.auth().getUser(uid); return u.email || "(brak e-maila)"; } catch (e) { return "(nie znaleziono)"; }
+}
+exports.ownerNewUser = onDocumentCreated({ document: "users/{uid}", region: REGION, secrets: [RESEND_KEY] }, async ev => {
+  const d = (ev.data && ev.data.data()) || {};
+  const email = await emailOf(ev.params.uid, d);
+  const rows = `<b>E-mail:</b> ${esc(email)}<br><b>Imię / nazwa:</b> ${esc(d.name || "—")}<br><b>Kiedy:</b> ${esc(plDate())}`;
+  try {
+    await send(OWNERS, "🆕 Nowe konto w Flowork: " + email,
+      layout("Nowe konto – darmowy okres próbny", "Ktoś założył konto i zaczyna darmowy okres próbny.<br><br>" + rows, "Panel admina", SITE + "/admin.html"),
+      "Nowe konto w Flowork: " + email + " (" + plDate() + ")");
+  } catch (e) { console.error("ownerNewUser", e && e.message); }
+});
+exports.ownerNewSub = onDocumentWritten({ document: "subs/{uid}", region: REGION, secrets: [RESEND_KEY] }, async ev => {
+  const b = ev.data && ev.data.before && ev.data.before.exists ? ev.data.before.data() : null;
+  const a = ev.data && ev.data.after && ev.data.after.exists ? ev.data.after.data() : null;
+  if (!a || !a.subscriptionId) return;
+  const okNow = a.status === "active" || a.status === "trialing";
+  const okBefore = b && b.subscriptionId === a.subscriptionId && (b.status === "active" || b.status === "trialing");
+  if (!okNow || okBefore) return; // tylko nowy zakup (albo powrót po nieudanej płatności), bez odnowień
+  if (!(await throttle("ownersub:" + a.subscriptionId, 3600e3))) return;
+  let u = null; try { const s = await admin.firestore().doc("users/" + ev.params.uid).get(); u = s.exists ? s.data() : null; } catch (e) {}
+  const email = await emailOf(ev.params.uid, u);
+  const plan = PLAN_PL[a.plan] || a.plan || "?";
+  const until = a.accessUntil && a.accessUntil.toDate ? a.accessUntil.toDate().toLocaleDateString("pl-PL", { timeZone: "Europe/Warsaw" }) : "—";
+  const rows = `<b>E-mail:</b> ${esc(email)}<br><b>Plan:</b> ${esc(plan)}<br><b>Dostęp do:</b> ${esc(until)}<br><b>Kiedy:</b> ${esc(plDate())}`;
+  try {
+    await send(OWNERS, "💳 Nowy zakup Flowork: " + email + " (" + plan + ")",
+      layout("Ktoś wykupił panel!", "Nowa płatna subskrypcja.<br><br>" + rows, "Panel admina", SITE + "/admin.html"),
+      "Nowy zakup Flowork: " + email + ", plan " + plan + " (" + plDate() + ")");
+  } catch (e) { console.error("ownerNewSub", e && e.message); }
 });
