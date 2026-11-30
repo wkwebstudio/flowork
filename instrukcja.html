@@ -474,6 +474,8 @@ Tom: I am going to the cinema.</textarea><div class="dch" id="dout"></div></div>
 <li><b>Kilka poprawnych wersji</b> rozdziel pionową kreską: <code>I am fine.|I'm fine.</code></li>
 <li>Kropka, wykrzyknik albo znak zapytania na końcu zostają na miejscu.</li>
 <li><b>Zbędne słowa:</b> w polu „➕ Zbędne słowa” wpisz jedno lub kilka słów, które nie pasują do zdania (np. <code>go, going</code>). Trafią do puli razem z resztą, a uczeń musi je pominąć. Uczeń widzi informację, że część słów nie pasuje.</li>
+<li><b>Zdjęcie do zdania:</b> przycisk 🖼 obok zdania dodaje obrazek, który uczeń zobaczy nad słowami. ✕ Usuń zdjęcie usuwa go.</li>
+<li><b>Podgląd jednego zdania:</b> przycisk 👁 obok zdania pokazuje tylko to zdanie tak, jak zobaczy je uczeń.</li>
 <li>Wiele zdań naraz wkleisz w polu listy, jedno zdanie w linii. Zbędne słowa dopisz po dwóch ukośnikach: <code>She goes to school. // go, going</code></li>
 </ul>
 <div class="demo" style="--c:#e0457b"><b>Wypróbuj: ułóż zdanie</b><div class="dz" id="d-so"></div></div><details class="xd"><summary>Kiedy używać</summary><div><ul><li>Szyk zdania, pytania i przeczenia.</li><li>Nowy czas gramatyczny: uczeń widzi wszystkie elementy i układa je w całość.</li><li>Tłumaczenie: w podpowiedzi wpisz zdanie po polsku.</li></ul></div></details><details class="xd"><summary>Częste błędy</summary><div><ul><li><b>Zdanie ma dwie poprawne kolejności.</b> Dopisz drugą wersję po znaku <code>|</code>.</li><li><b>Zbyt długie zdania.</b> Powyżej 10 słów układanie robi się męczące na telefonie.</li><li><b>Wielka litera zdradza początek.</b> To normalne. Jeśli chcesz utrudnić, zacznij zdanie od imienia.</li></ul></div></details></article>
@@ -634,7 +636,7 @@ F: Tom has two sisters.</pre>
 <li><b>Nazwy:</b> nad każdym zombie widać jego nazwę, a nad mocniejszymi także paski wytrzymałości.</li>
 <li><b>Rodzaje zombie:</b> zwykły i wyłażący spod ziemi szwendacz; od 2. fali szybki sprinter i twardy kaskowiec; od 3. fali powolny grubas, który po pokonaniu wypuszcza gaz raniący zombie obok; od 4. fali tarczownik, którego pierwszy strzał tylko pozbawia tarczy. W późniejszych falach wszystkie zombie wytrzymują więcej.</li>
 <li><b>Seria:</b> nad bohaterem widać płomyk z liczbą dobrych odpowiedzi z rzędu. Od 5 trafień z rzędu strzały są mocniejsze (+1 obrażenie). Pomyłka albo ugryzienie zeruje serię.</li>
-<li><b>Zrzut zaopatrzenia:</b> od 2. fali raz na falę spada paczka na spadochronie. Kliknięcie daje granat, granat mrożący albo monety. Paczka znika po kilku sekundach.</li>
+<li><b>Zrzut zaopatrzenia:</b> od 2. fali raz na falę spada paczka na spadochronie. Kliknięcie daje granat, granat mrożący albo od 50 do 80 monet. Paczka znika po kilku sekundach.</li>
 <li><b>Monety:</b> za każdego pokonanego zombie uczeń dostaje monety (od 10 do 30, a przy serii 5 trafień więcej). Fala bez utraty życia daje 30 monet premii.</li>
 <li><b>Sklep:</b> po każdej fali na środku ekranu otwiera się sklep zbrojmistrza i jest około 25 sekund przerwy na zakupy. Przycisk „Gotowe! Walczymy” kończy przerwę wcześniej.</li>
 </ul>
@@ -642,13 +644,13 @@ F: Tom has two sisters.</pre>
 <tr><th>W sklepie</th><th>Co daje</th></tr>
 <tr><td>🔫 Bronie (kupowane po kolei)</td><td>Rewolwer laserowy (90): 2 obrażenia · Strzelba plazmowa (200): odłamek trafia też drugiego zombie · Karabin burzy (340): 3 obrażenia i przebija dwa zombie · Wyrzutnia rakiet (520): 5 obrażeń i wybuch dookoła</td></tr>
 <tr><td>💣 Granat (40)</td><td>rzucany przyciskiem 💣 albo klawiszem <kbd>G</kbd>, rani wszystkie zombie w pobliżu celu (do 5 sztuk)</td></tr>
-<tr><td>❄ Granat mrożący (60)</td><td>przycisk ❄ albo klawisz <kbd>F</kbd>: zamraża zombie wokół celu na 4 sekundy (króla na 2). Zamrożone stoją w lodzie i dostają +1 obrażenie od każdego trafienia (do 3 sztuk)</td></tr>
+<tr><td>❄ Granat mrożący (25)</td><td>przycisk ❄ albo klawisz <kbd>F</kbd>: zamraża zombie wokół celu na 5 sekund (króla na 2,5). Zamrożone stoją w lodzie i dostają +1 obrażenie od każdego trafienia (do 3 sztuk)</td></tr>
 <tr><td>🗡 Rycerz z mieczem (150)</td><td>przycisk 🗡 albo klawisz <kbd>R</kbd>: rycerz wybiega zza barykady, ścina mieczem dwa najbliższe zombie (królowi zadaje 6 obrażeń) i wraca (do 2 wezwań)</td></tr>
 <tr><td>🛡 Kamizelka i hełm (70)</td><td>ochrona: zatrzymuje jedno ugryzienie (najwyżej dwie)</td></tr>
 <tr><td>🧱 Drugi płot (120)</td><td>nowa barykada przed bohaterem, wytrzymuje 3 ataki; zniszczoną można odbudować</td></tr>
 <tr><td>❤ Apteczka (80)</td><td>+1 życie (najwyżej 3)</td></tr>
 <tr><td>🎯 Celownik laserowy (100)</td><td>po pomyłce broń zacina się tylko na chwilę, a zombie nie przyspieszają</td></tr>
-<tr><td>🗼 Wieżyczka (300)</td><td>stoi na barykadzie, obraca się w stronę zombie i sama strzela co 3 sekundy</td></tr>
+<tr><td>🗼 Wieżyczka (200)</td><td>stoi na barykadzie, obraca się w stronę zombie i sama strzela co 3 sekundy</td></tr>
 </table></div>
 <p class="fine">Postacie są rysunkowe i bez drastycznych scen, więc gra nadaje się też dla młodszych klas.</p>
 </article>
@@ -939,6 +941,7 @@ kowalska  anna</textarea><div class="tout" id="cout"></div></div></div></article
 <p>Po prawej stronie pulpitu widać osiem najnowszych odpowiedzi. Przycisk „Zobacz wszystkie odpowiedzi” otwiera pełny widok.</p>
 <h3 id="wyniki-pytania">📋 Zobacz pytania</h3>
 <p>W zakładce <b>Wyniki</b> każdego ćwiczenia jest przycisk „📋 Zobacz pytania”. Otwiera podgląd całej treści ćwiczenia z poprawnymi odpowiedziami zaznaczonymi na zielono. Dzięki temu sprawdzasz odpowiedzi uczniów bez przełączania się do edycji. W tym oknie niczego nie zmienisz. Przycisk „🖨 Drukuj” drukuje same pytania z odpowiedziami.</p>
+<p><b>Odpowiedzi konkretnego ucznia:</b> na górze okna wybierz ucznia z listy „👤 Pokaż odpowiedzi ucznia”. Przy każdym pytaniu zobaczysz jego odpowiedź (zielona, gdy dobra, czerwona, gdy zła) i obok poprawną odpowiedź. W tekście z lukami błędna odpowiedź jest przekreślona, a obok stoi poprawna. To samo okno otworzysz przyciskiem „📋 Pytania z odpowiedziami tego ucznia” po rozwinięciu wyniku ucznia (🔍).</p>
 <h3 id="wyniki-pelny">Pełny widok</h3>
 <p>Otwierasz go z menu po lewej. Zawsze pokazuje wyniki ze wszystkich folderów.</p>
 <div class="tbl"><table>
@@ -1036,7 +1039,7 @@ kowalska  anna</textarea><div class="tout" id="cout"></div></div></div></article
 <tr><td>„Poleć” na pasku konta</td><td>Link „🎁 Poleć” u góry po prawej.</td></tr>
 </table></div>
 <h3 id="ust-powiadomienia">Powiadomienia e-mail</h3>
-<p>Jeden przycisk włącza i wyłącza wiadomości o ukończonych ćwiczeniach. Adresu nie trzeba wpisywać, bo wiadomości idą na adres konta.</p>
+<p>Jeden przycisk włącza i wyłącza wiadomości o ukończonych ćwiczeniach. Adresu nie trzeba wpisywać, bo wiadomości idą na adres konta. Przycisk „Zobacz odpowiedzi ucznia” w wiadomości otwiera panel od razu na wyniku tego ucznia (rozwinięty i podświetlony). Przy grach otwiera ranking klasy.</p>
 <h3 id="ust-bezpieczenstwo">Bezpieczeństwo danych</h3>
 <p>Panel możesz mieć otwarty na kilku urządzeniach albo w kilku kartach naraz. Zmiany z każdego z nich są łączone, więc ćwiczenie dodane na jednym komputerze nie zniknie, gdy na drugim zapiszesz coś innego. Gdy panel dołączy zmiany z innego miejsca, zobaczysz krótki komunikat.</p>
 <ul>
