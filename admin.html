@@ -59,7 +59,7 @@ import {auth,db,onAuthStateChanged,signOut,signInWithEmailAndPassword,collection
 const $=s=>document.querySelector(s),ADMIN='wkwebstudio@gmail.com';
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dt=ms=>ms?new Date(ms).toLocaleString('pl-PL',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
-const PL={monthly:'miesięczny',quarterly:'kwartalny',yearly:'roczny'},PER={monthly:30,quarterly:80/3,yearly:300/12};
+const PL={monthly:'miesięczny',quarterly:'kwartalny',yearly:'roczny'},PER={monthly:30,quarterly:80/3,yearly:200/12};
 let rows=[],filter='all',view='main';
 $('#lo').onclick=async()=>{await signOut(auth);location.href='/'};
 const err=m=>{const e=$('#er');e.textContent=m||'';e.className='msg'+(m?' on err':'')};
