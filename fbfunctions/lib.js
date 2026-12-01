@@ -6,7 +6,7 @@ const crypto = require("crypto");
 
 const REGION = "europe-west1";
 const ADMIN_EMAIL = "wkwebstudio@gmail.com";
-const TRIAL_H = 5;            // okres próbny (godziny) – tak samo jak w fb.js i firestore.rules
+const TRIAL_H = 24;           // okres próbny (godziny) – tak samo jak w fb.js i firestore.rules
 const MAX_P = 800000;         // maks. rozmiar ćwiczenia (znaki JSON)
 const MAX_PER_USER = 300;     // maks. udostępnionych ćwiczeń jednego nauczyciela
 const LIST_MAX = 600;         // ile najnowszych pozycji zwraca lista
