@@ -24,7 +24,7 @@ async function send(to, subject, html, text, extra) {
 }
 
 const layout = (title, body, btn, url) => `<!doctype html><html lang="pl"><body style="margin:0;background:#f5f3fb;font-family:Arial,Helvetica,sans-serif;color:#16132b">
-<div style="max-width:520px;margin:0 auto;padding:28px 16px"><div style="font-size:22px;font-weight:700;margin-bottom:18px">Flowork</div>
+<div style="max-width:520px;margin:0 auto;padding:28px 16px"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px"><tr><td style="vertical-align:middle;padding-right:10px"><a href="${SITE}" style="text-decoration:none"><img src="${SITE}/logo.png" width="44" height="44" alt="Flowork" style="display:block;border:0;width:44px;height:44px"></a></td><td style="vertical-align:middle;font-size:24px;font-weight:700;color:#3b1fa8;letter-spacing:-.3px">Flowork</td></tr></table>
 <div style="background:#fff;border-radius:18px;padding:28px">
 <h1 style="font-size:21px;margin:0 0 12px">${esc(title)}</h1>
 <div style="font-size:15px;line-height:1.6;color:#3b3857">${body}</div>
@@ -53,7 +53,7 @@ exports.sendVerification = onCall({ region: REGION, secrets: [RESEND_KEY] }, asy
   if (!(await throttle("v:" + req.auth.uid, 60000))) throw new HttpsError("resource-exhausted", "Poczekaj minutę przed kolejną wiadomością.");
   const link = await admin.auth().generateEmailVerificationLink(email, { url: cont });
   await send(email, "Potwierdź adres e-mail w Flowork",
-    layout("Potwierdź swój adres e-mail", "Dziękujemy za założenie konta. Kliknij przycisk, aby potwierdzić adres. Po potwierdzeniu zaczyna się 3-godzinny okres próbny.<br><br>Jeśli to nie Ty zakładałeś konto, zignoruj tę wiadomość.", "Potwierdź e-mail", link),
+    layout("Potwierdź swój adres e-mail", "Dziękujemy za założenie konta. Kliknij przycisk, aby potwierdzić adres. Po potwierdzeniu zaczyna się 24-godzinny okres próbny.<br><br>Jeśli to nie Ty zakładałeś konto, zignoruj tę wiadomość.", "Potwierdź e-mail", link),
     "Potwierdź adres e-mail w Flowork: " + link);
   return { ok: true };
 });
