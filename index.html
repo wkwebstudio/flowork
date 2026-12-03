@@ -240,7 +240,242 @@ footer a:hover{color:var(--ink)}
 .gnew{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 8px;border-radius:99px;background:#16a34a;color:#fff;font:700 10.5px/1.4 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .lvmodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px}.lvmodes span{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;padding:9px 11px;border-radius:14px;background:#ffffff1f;border:1px solid #ffffff33}.lvmodes i{grid-row:1/3;font-size:22px;font-style:normal}.lvmodes b{font-size:14px}.lvmodes small{font-size:11.5px;opacity:.85;line-height:1.3}.lvmodes em{position:absolute;top:-8px;right:8px;font-style:normal;font:700 9.5px/1.5 Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;background:#facc15;color:#422006;padding:1px 7px;border-radius:99px}
 </style>
-<link rel="icon" type="image/png" sizes="48x48" href="data:image/png;base64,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"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<link rel="icon" type="image/png" sizes="48x48" href="data:image/png;base64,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"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><style id="txs">/* ===== Pokaz typów ćwiczeń (okno z opisem, zrzutami i mini-ćwiczeniem) ===== */
+#funkcje .fg:not(.gfg)>article.f{cursor:pointer;position:relative}
+#funkcje .fg:not(.gfg)>article.f:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.txgo{margin:14px 8px 0;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);color:color-mix(in srgb,var(--c) 75%,var(--ink));font:800 13.5px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.txgo i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--c);color:#fff;font-size:10px;padding-left:2px}
+.f:hover .txgo,.txgo:hover{background:var(--c);color:#fff;transform:translateX(3px)}
+.f:hover .txgo i{background:#fff;color:var(--c)}
+.txhint{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:9px 16px 9px 10px;border-radius:99px;background:var(--soft);color:var(--ink);font-weight:700;font-size:14.5px}
+.txhint b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-size:14px;animation:txtap 1.6s ease-in-out infinite}
+@keyframes txtap{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+html.txo{overflow:hidden}
+.txm{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:clamp(0px,2.4vw,28px)}
+.txm[hidden]{display:none}
+.txb{position:absolute;inset:0;background:rgba(14,10,36,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:txfade .3s ease-out}
+@keyframes txfade{from{opacity:0}}
+.txd{--c:#7758e8;position:relative;width:min(1180px,100%);height:min(900px,100%);background:var(--card);border-radius:30px;box-shadow:0 40px 120px -20px rgba(0,0,0,.55);display:flex;flex-direction:column;overflow:hidden;animation:txin .42s cubic-bezier(.2,1.1,.3,1)}
+@keyframes txin{from{opacity:0;transform:translateY(28px) scale(.97)}}
+.txtop{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 16px;border-bottom:1.5px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 7%,var(--card)),var(--card))}
+.txtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px;scroll-behavior:smooth}
+.txtabs::-webkit-scrollbar{display:none}
+.txtabs button{flex:none;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--mut);font:700 13.5px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:all .2s;white-space:nowrap}
+.txtabs button:hover{color:var(--ink);border-color:color-mix(in srgb,var(--tc) 50%,var(--line))}
+.txtabs button.on{background:var(--tc);border-color:var(--tc);color:#fff;box-shadow:0 6px 16px -6px var(--tc)}
+.txtabs button .e{font-size:16px;line-height:1}
+.txc{flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer;transition:transform .2s,background .2s}
+.txc:hover{transform:rotate(90deg);background:var(--soft)}
+.txbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);overflow:hidden}
+.txl{overflow-y:auto;padding:26px 28px 24px;border-right:1.5px solid var(--line)}
+.txr{overflow-y:auto;padding:18px 22px 22px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 9%,var(--bg)),var(--bg) 60%);display:flex;flex-direction:column;gap:14px}
+.txhd{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.txic{flex:none;width:62px;height:62px;border-radius:20px;display:grid;place-items:center;font-size:32px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#ff6b9d));box-shadow:0 12px 26px -10px var(--c);animation:txwob 3s ease-in-out infinite}
+@keyframes txwob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) scale(1.04)}}
+.txhd h2{font-size:clamp(26px,3vw,34px);margin:0}
+.txtg{display:block;font:700 15px 'Plus Jakarta Sans',sans-serif;color:color-mix(in srgb,var(--c) 75%,var(--ink));margin-top:4px}
+.txds{color:var(--mut);font-size:15.5px;margin-bottom:18px}
+.txl h4{font:800 12px 'Plus Jakarta Sans',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);margin:18px 0 10px}
+.txst{list-style:none;padding:0;display:grid;gap:8px;counter-reset:s}
+.txst li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:15px}
+.txst li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);color:color-mix(in srgb,var(--c) 80%,var(--ink));font-weight:800;font-size:14px}
+.txft{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.txft li{display:flex;gap:8px;align-items:flex-start;font-size:14px;padding:10px 12px;border-radius:14px;background:var(--bg);border:1.5px solid var(--line);line-height:1.35}
+.txft li::before{content:"✓";flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-size:11px;font-weight:900;margin-top:1px}
+.txus{display:flex;flex-wrap:wrap;gap:7px}
+.txus span{padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--c) 12%,transparent);color:color-mix(in srgb,var(--c) 70%,var(--ink));font-weight:700;font-size:13px}
+.txcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding-top:18px;border-top:1.5px dashed var(--line)}
+.txcta .btn.p{background:var(--c);box-shadow:0 10px 24px -8px var(--c)}
+.txcta small{flex-basis:100%;color:var(--mut);font-size:13px}
+.txseg{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);align-self:flex-start;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.txseg button{flex:none;border:0;background:none;padding:9px 14px;border-radius:12px;font:700 14px 'Plus Jakarta Sans',sans-serif;color:var(--mut);cursor:pointer;transition:all .2s;white-space:nowrap}
+.txseg button.on{background:var(--c);color:#fff;box-shadow:0 6px 14px -6px var(--c)}
+.txpane{display:none;flex-direction:column;gap:12px;min-height:0}
+.txpane.on{display:flex;animation:txpop .35s ease-out}
+@keyframes txpop{from{opacity:0;transform:translateY(8px)}}
+.txdemo{position:relative;background:var(--card);border-radius:22px;border:1.5px solid var(--line);box-shadow:0 18px 40px -26px rgba(20,10,60,.45);padding:20px;overflow:hidden}
+.txdh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.txdh b{font:800 13px 'Plus Jakarta Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 75%,var(--ink))}
+.txdh button{border:1.5px solid var(--line);background:var(--card);color:var(--mut);border-radius:99px;padding:6px 12px;font:700 12.5px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.txdh button:hover{color:var(--ink);border-color:var(--c)}
+.txq{font:700 18px/1.4 'Plus Jakarta Sans',sans-serif;margin-bottom:12px}
+.txnote{font-size:13px;color:var(--mut);margin-top:10px}
+.txbtn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:14px;padding:11px 18px;background:var(--c);color:#fff;font:800 14.5px 'Plus Jakarta Sans',sans-serif;cursor:pointer;box-shadow:0 8px 18px -8px var(--c);transition:transform .15s}
+.txbtn:hover{transform:translateY(-2px)}
+.txbtn.g{background:var(--soft);color:var(--ink);box-shadow:none}
+.txrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.txchips{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 14px}
+.txchip{border:1.5px solid color-mix(in srgb,var(--c) 40%,var(--line));background:color-mix(in srgb,var(--c) 8%,var(--card));color:var(--ink);border-radius:12px;padding:7px 13px;font:700 14.5px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:all .18s;touch-action:none;user-select:none;-webkit-user-select:none}
+.txchip:hover{border-color:var(--c);transform:translateY(-2px)}
+.txchip.sel{background:var(--c);color:#fff;border-color:var(--c);box-shadow:0 6px 14px -6px var(--c)}
+.txchip.used{opacity:.32;pointer-events:none;transform:none}
+.txtext{font-size:17px;line-height:2.25}
+.txgap{display:inline-block;width:clamp(76px,9ch,120px);padding:3px 8px;margin:0 3px;border:0;border-bottom:2.5px solid var(--c);border-radius:8px 8px 4px 4px;background:color-mix(in srgb,var(--c) 9%,var(--card));color:var(--ink);font:700 16px 'Plus Jakarta Sans',sans-serif;text-align:center;transition:all .2s}
+.txgap:focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+.txgap.act{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+.txgap.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card));color:var(--ok)}
+.txgap.bad{border-color:#e5484d;background:color-mix(in srgb,#e5484d 13%,var(--card));color:#e5484d;animation:txshake .4s}
+.txfix{display:inline-block;font-size:12px;font-weight:800;color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);border-radius:8px;padding:1px 7px;margin-right:4px;line-height:1.6;vertical-align:middle}
+@keyframes txshake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.txchat{display:flex;flex-direction:column;gap:12px}
+.txbub{max-width:86%;padding:11px 15px;border-radius:18px;font-size:16px;line-height:2;position:relative}
+.txbub small{display:block;font-weight:800;font-size:12px;line-height:1.3;opacity:.75}
+.txbub.l{align-self:flex-start;background:color-mix(in srgb,#f59e0b 13%,var(--card));border:1.5px solid color-mix(in srgb,#f59e0b 40%,transparent);border-bottom-left-radius:6px}
+.txbub.r{align-self:flex-end;background:color-mix(in srgb,var(--c) 12%,var(--card));border:1.5px solid color-mix(in srgb,var(--c) 40%,transparent);border-bottom-right-radius:6px}
+/* quiz */
+.txqz{display:grid;gap:12px}
+.txqtop{display:flex;align-items:center;gap:12px}
+.txqtop .q{flex:1;font:800 19px/1.35 'Plus Jakarta Sans',sans-serif}
+.txring{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p,1)*360deg),color-mix(in srgb,var(--c) 15%,transparent) 0);position:relative;font:800 18px 'Plus Jakarta Sans',sans-serif}
+.txring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--card)}
+.txring span{position:relative}
+.txqa{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.txqa button{border:0;border-radius:16px;padding:16px 14px;color:#fff;font:800 16px 'Plus Jakarta Sans',sans-serif;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;transition:transform .15s,opacity .3s,filter .3s;box-shadow:0 5px 0 rgba(0,0,0,.16)}
+.txqa button i{font-style:normal;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.25);font-size:13px}
+.txqa button:hover{transform:translateY(-2px)}
+.txqa button.dim{opacity:.35;filter:grayscale(.6)}
+.txqa button.ok{box-shadow:0 0 0 4px var(--ok)}
+.txqa button.bad{box-shadow:0 0 0 4px #e5484d;animation:txshake .4s}
+.txqinfo{display:flex;justify-content:space-between;font-weight:700;font-size:13.5px;color:var(--mut)}
+.txpts{font:800 15px 'Plus Jakarta Sans',sans-serif;color:var(--c)}
+.txfloat{position:absolute;font:900 22px 'Plus Jakarta Sans',sans-serif;color:var(--ok);pointer-events:none;animation:txfl 1s ease-out forwards;z-index:3}
+@keyframes txfl{from{opacity:0;transform:translateY(10px) scale(.7)}20%{opacity:1;transform:none}to{opacity:0;transform:translateY(-40px)}}
+/* fiszki */
+.txfc{perspective:900px;width:min(300px,100%);height:190px;margin:4px auto 14px;cursor:pointer}
+.txfci{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.txfc.fl .txfci{transform:rotateY(180deg)}
+.txfcf{position:absolute;inset:0;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid color-mix(in srgb,var(--c) 45%,transparent);background:linear-gradient(160deg,var(--card),color-mix(in srgb,var(--c) 10%,var(--card)));box-shadow:0 18px 30px -20px rgba(20,10,60,.5)}
+.txfcf b{font:800 30px 'Plus Jakarta Sans',sans-serif}
+.txfcf small{font-size:12.5px;color:var(--mut);font-weight:600}
+.txfcf.bk{transform:rotateY(180deg);background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 60%,#ff6b9d));color:#fff;border:0}
+.txfcf.bk small{color:#fff;opacity:.85}
+.txfcb{display:flex;justify-content:center;gap:10px}
+.txfcb .no{background:color-mix(in srgb,#e5484d 14%,var(--card));color:#e5484d;box-shadow:none}
+.txfcb .yes{background:var(--ok)}
+.txdots{display:flex;gap:5px;justify-content:center;margin-bottom:10px}
+.txdots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.txdots i.y{background:var(--ok)}.txdots i.n{background:#e5484d}.txdots i.c{background:var(--c);transform:scale(1.3)}
+/* krzyżówka */
+.txcw{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.txgrid{display:grid;gap:4px}
+.txcell{width:44px;height:44px;position:relative}
+.txcell input{width:100%;height:100%;border-radius:10px;border:2px solid color-mix(in srgb,var(--c) 45%,var(--line));background:var(--card);color:var(--ink);text-align:center;font:800 20px 'Plus Jakarta Sans',sans-serif;text-transform:uppercase;caret-color:var(--c);padding:0;transition:all .2s}
+.txcell input:focus{outline:none;border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.txcell input.hl{background:color-mix(in srgb,var(--c) 14%,var(--card))}
+.txcell input.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ok)}
+.txcell input.bad{border-color:#e5484d;color:#e5484d}
+.txcell sup{position:absolute;left:5px;top:2px;font-size:10px;font-weight:800;color:var(--mut);pointer-events:none}
+.txclues{flex:1;min-width:180px;font-size:14.5px}
+.txclues b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.txclues div{padding:7px 10px;border-radius:10px;cursor:pointer;margin-bottom:4px;transition:background .2s}
+.txclues div:hover,.txclues div.on{background:color-mix(in srgb,var(--c) 12%,transparent)}
+.txclues div.ok{color:var(--ok);text-decoration:line-through}
+/* układanie zdań */
+.txans{min-height:58px;border:2px dashed color-mix(in srgb,var(--c) 40%,var(--line));border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:12px;transition:all .25s}
+.txans.ok{border-style:solid;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.txans.bad{border-color:#e5484d;animation:txshake .4s}
+.txans .ph{color:var(--mut);font-size:14px;padding:0 6px}
+.txhint2{display:inline-block;font-size:13.5px;font-weight:700;padding:6px 12px;border-radius:10px;background:color-mix(in srgb,var(--c) 10%,transparent);margin-bottom:10px}
+/* dopasuj */
+.txmt{display:grid;gap:10px}
+.txmr{display:grid;grid-template-columns:58px 22px 1fr;gap:10px;align-items:center}
+.txpic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:32px;background:color-mix(in srgb,var(--c) 10%,var(--card));border:1.5px solid var(--line)}
+.txmr>span{color:var(--mut);text-align:center;font-weight:800}
+.txslot{min-height:50px;border:2px dashed color-mix(in srgb,var(--c) 40%,var(--line));border-radius:14px;display:flex;align-items:center;padding:6px 10px;color:var(--mut);font-size:13.5px;transition:all .2s}
+.txslot.hv,.txslot.tg{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,transparent)}
+.txslot.ok{border-style:solid;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.txslot.bad{border-color:#e5484d;animation:txshake .4s}
+.txslot .txchip{pointer-events:auto}
+.txghost{position:fixed;z-index:300;pointer-events:none;transform:translate(-50%,-60%) rotate(-3deg);box-shadow:0 14px 26px -8px rgba(0,0,0,.4)}
+/* prawda/fałsz */
+.txread{padding:14px 16px;border-radius:16px;background:var(--bg);border-left:4px solid var(--c);font-size:15.5px;margin-bottom:14px}
+.txtf{display:grid;gap:9px}
+.txtfr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);flex-wrap:wrap;transition:all .25s}
+.txtfr>span{flex:1;min-width:150px;font-weight:700;font-size:15px}
+.txtfr button{border:2px solid;border-radius:12px;padding:7px 12px;font:800 13.5px 'Plus Jakarta Sans',sans-serif;cursor:pointer;background:var(--card)}
+.txtfr .t{border-color:color-mix(in srgb,var(--ok) 60%,transparent);color:var(--ok)}
+.txtfr .f{border-color:color-mix(in srgb,#e5484d 60%,transparent);color:#e5484d}
+.txtfr.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
+.txtfr.bad{border-color:#e5484d;background:color-mix(in srgb,#e5484d 8%,var(--card))}
+.txtfr button.pk{color:#fff}.txtfr .t.pk{background:var(--ok)}.txtfr .f.pk{background:#e5484d}
+.txtfr button:disabled{cursor:default}
+.txtfr em{flex-basis:100%;font-style:normal;font-size:12.5px;font-weight:700;color:var(--mut)}
+/* wykreślanka */
+.txws{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.txwg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;touch-action:none;user-select:none;-webkit-user-select:none;width:min(320px,100%)}
+.txwg i{aspect-ratio:1;display:grid;place-items:center;font:800 clamp(15px,3.4vw,19px) 'Plus Jakarta Sans',sans-serif;font-style:normal;border-radius:9px;background:var(--bg);cursor:pointer;transition:background .15s,color .15s,transform .15s}
+.txwg i.sl{background:var(--c);color:#fff;transform:scale(1.06)}
+.txwg i.fd{color:#fff}
+.txwl{flex:1;min-width:150px;display:grid;gap:6px}
+.txwl div{display:flex;align-items:center;gap:8px;font-weight:800;padding:7px 10px;border-radius:10px;background:var(--bg);font-size:14.5px}
+.txwl div i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.txwl div.fd{text-decoration:line-through;color:var(--mut)}
+/* test */
+.txtk{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px;background:var(--card)}
+.txtk h5{display:flex;justify-content:space-between;font:800 13px 'Plus Jakarta Sans',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 75%,var(--ink));margin:0 0 8px}
+.txtk h5 em{font-style:normal;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--c) 12%,transparent);letter-spacing:0;text-transform:none}
+.txtk h5 em.ok{background:var(--ok);color:#fff}
+.txabc{display:grid;gap:6px}
+.txabc label{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);cursor:pointer;font-weight:600;font-size:15px}
+.txabc label:has(input:checked){border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,transparent)}
+.txabc label.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.txabc label.bad{border-color:#e5484d;background:color-mix(in srgb,#e5484d 9%,transparent)}
+.txabc input{accent-color:var(--c);width:17px;height:17px}
+/* wygrana */
+.txwin{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:txfade .35s}
+.txwin .big{font-size:58px;animation:txbounce .8s cubic-bezier(.3,1.6,.5,1)}
+@keyframes txbounce{from{transform:scale(.2) rotate(-20deg)}}
+.txwin h3{font-size:26px}
+.txwin p{color:var(--mut);max-width:40ch;margin:0}
+.txwin .sc{font:800 17px 'Plus Jakarta Sans',sans-serif;color:var(--c)}
+.txcf{position:absolute;top:-12px;width:9px;height:13px;border-radius:2px;z-index:6;pointer-events:none;animation:txcf 2.2s ease-in forwards}
+@keyframes txcf{to{transform:translate(var(--dx),640px) rotate(var(--r))}}
+/* zrzuty */
+.txshots{display:flex;gap:16px;align-items:flex-start}
+.txbr{flex:1;min-width:0;border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:var(--card);box-shadow:0 22px 40px -24px rgba(20,10,60,.55);cursor:zoom-in;transition:transform .25s}
+.txbr:hover,.txph:hover{transform:translateY(-4px)}
+.txbr .bar{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1.5px solid var(--line);background:var(--bg)}
+.txbr .bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.txbr .bar i:nth-child(2){background:#febc2e}.txbr .bar i:nth-child(3){background:#28c840}
+.txbr .bar span{flex:1;margin-left:8px;height:20px;border-radius:7px;background:var(--card);font-size:11px;color:var(--mut);display:flex;align-items:center;padding:0 10px;overflow:hidden;white-space:nowrap}
+.txbr img,.txph img{display:block;width:100%;height:auto}
+.txph{flex:none;width:min(31%,210px);border-radius:30px;padding:9px;background:#15112b;box-shadow:0 22px 40px -22px rgba(20,10,60,.7),inset 0 0 0 2px #2c2650;cursor:zoom-in;transition:transform .25s;position:relative}
+.txph::before{content:"";position:absolute;top:13px;left:50%;width:56px;height:6px;margin-left:-28px;border-radius:9px;background:#2c2650;z-index:1}
+.txph img{border-radius:22px;max-height:430px;object-fit:cover;object-position:top}
+.txcap{font-size:13.5px;color:var(--mut);text-align:center}
+.txlb{position:fixed;inset:0;z-index:260;background:rgba(10,8,28,.88);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out;animation:txfade .25s}
+.txlb[hidden]{display:none}
+.txlb img{max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.txlb button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#16132b;font-size:18px;cursor:pointer}
+.txnav{display:flex;justify-content:space-between;gap:10px;padding:10px 16px;border-top:1.5px solid var(--line);background:var(--card)}
+.txnav button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:9px 16px;font:700 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;max-width:48%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txnav button:hover{border-color:var(--c);color:var(--c)}
+.txnav .sh{display:none}
+.txwin.top{justify-content:flex-start;padding-top:56px}
+@media(max-width:860px){
+ .txm{padding:0}
+ .txd{border-radius:0;height:100%;width:100%;animation:txup .4s cubic-bezier(.2,1,.3,1)}
+ @keyframes txup{from{transform:translateY(40px);opacity:0}}
+ .txbody{display:block;overflow-y:auto}
+ .txl,.txr{overflow:visible;border:0}
+ .txr{padding:14px 14px 18px}
+ .txl{padding:4px 18px 24px}
+ .txbody{display:flex;flex-direction:column}
+ .txr{order:2}.txl{order:3}
+ .txhdm{order:1;padding:16px 18px 4px}
+ .txl .txhd{display:none}
+ .txft{grid-template-columns:1fr}
+ .txqa{grid-template-columns:1fr 1fr}
+ .txph{width:min(46%,200px)}
+ .txshots{justify-content:center}
+ .txshots .txbr{display:none}
+ .txnav button span.nm{display:none}
+ .txnav .sh{display:inline}
+}
+@media(min-width:861px){.txhdm{display:none}}
+@media(max-width:420px){.txqa{grid-template-columns:1fr}.txcell{width:38px;height:38px}.txcell input{font-size:17px}.txtext{font-size:16px}.txdemo{padding:16px 14px}}
+@media(prefers-reduced-motion:reduce){.txm *,.txhint b{animation:none!important;transition:none!important}}
+</style>
+</head>
 <body>
 
 <nav><div class="w">
@@ -533,6 +768,225 @@ document.addEventListener('click',e=>{
   if(a==='buy'){e.preventDefault();location.href='/rejestracja.html?plan='+encodeURIComponent(b.dataset.plan)}
   else if(a==='trial'){e.preventDefault();location.href='/rejestracja.html'}
 });
+</script>
+<script id="txj">/* ===== Pokaz typów ćwiczeń: okno z opisem, zrzutami i mini-ćwiczeniem do rozwiązania ===== */
+(()=>{
+const T=[
+ {k:'luki',n:'Tekst z lukami',ic:'📝',c:'#7758e8',tag:'Klasyka, która sprawdza się sama',
+  d:'Wklejasz dowolny tekst, zaznaczasz słowa i klikasz „Zrób lukę”. Uczeń uzupełnia luki, wpisując odpowiedź albo wybierając ją z banku słów, a wynik od razu trafia do Twojego panelu.',
+  st:['Wklej tekst, np. z podręcznika albo artykułu','Zaznacz słowo i kliknij „Zrób lukę”','Wyślij uczniom link, a wyniki zobaczysz w panelu'],
+  f:['Bank słów z dodatkowymi, mylącymi słowami','Kilka poprawnych odpowiedzi w jednej luce','Zdjęcia nad tekstem i pogrubienia','Lektor czytający tekst na głos'],
+  u:['Czasy gramatyczne','Słownictwo w kontekście','Czytanie ze zrozumieniem'],demo:'gap'},
+ {k:'quiz',n:'Quiz',ic:'🎯',c:'#ff6b9d',tag:'Emocje jak w teleturnieju',
+  d:'Pytania z odliczaniem czasu, punktami i bonusem za szybkość. Na końcu uczeń widzi swój wynik. Możesz dodać zdjęcia, muzykę w tle i różne rodzaje pytań, a ten sam quiz uruchomić na żywo na tablicy.',
+  st:['Dodaj pytania i zaznacz poprawne odpowiedzi','Ustaw czas, punkty i muzykę','Uczniowie grają z linku albo na żywo z telefonów'],
+  f:['Wybór, wpisywanie, dopasowanie, kolejność','Zdjęcia w pytaniach i odpowiedziach','Bonus za szybkość i ranking','Tryb na żywo dla całej klasy'],
+  u:['Powtórka przed sprawdzianem','Rozgrzewka na początek lekcji','Konkurs klasowy'],demo:'quiz'},
+ {k:'slowka',n:'Słówka',ic:'📚',c:'#20b486',tag:'Jedna lista, trzy sposoby nauki',
+  d:'Wklejasz listę „słowo – tłumaczenie”, a uczeń wybiera tryb: fiszki do odwracania, naukę seriami albo test na ocenę. Postęp w fiszkach zapisuje się na jego urządzeniu.',
+  st:['Wklej całą listę słówek naraz','Wybierz tryby, które zobaczy uczeń','Uczeń ćwiczy, a Ty widzisz wynik testu'],
+  f:['Fiszki z odwracaniem i „Umiem / Nie umiem”','Nauka seriami z powtórką błędów','Test z punktami','Lektor czyta słówka na głos'],
+  u:['Słownictwo z rozdziału','Kartkówka ze słówek','Praca domowa'],demo:'cards'},
+ {k:'krzyzowka',n:'Krzyżówki',ic:'🧩',c:'#f59e0b',tag:'Układa się sama',
+  d:'Wpisujesz hasła i podpowiedzi albo zdjęcia, a Flowork sam układa krzyżówkę. Uczeń wpisuje litery prosto w kratki, na komputerze i na telefonie.',
+  st:['Wpisz hasła i podpowiedzi','Kliknij „Mieszaj”, jeśli chcesz inny układ','Wyślij link albo wydrukuj PDF'],
+  f:['Automatyczny układ haseł','Zdjęcia jako podpowiedzi','Podpowiedzi liter dla słabszych','Własne tło i wydruk z kluczem'],
+  u:['Słownictwo tematyczne','Pojęcia z każdego przedmiotu','Zabawa na koniec lekcji'],demo:'cw'},
+ {k:'dialogi',n:'Dialogi',ic:'💬',c:'#0ea5e9',tag:'Rozmowa jak na czacie',
+  d:'Każda linia „Imię: tekst” zamienia się w dymek czatu. Luki robisz tak jak w zwykłym tekście, a uczeń uzupełnia rozmowę, która wygląda jak w komunikatorze.',
+  st:['Wpisz dialog: każda linia to „Imię: tekst”','Zaznacz słowa i zrób z nich luki','Uczeń widzi rozmowę jak na czacie'],
+  f:['Rozmówcy po lewej i prawej stronie','Bank słów','Lektor czyta całą rozmowę','Zdjęcie obok dialogu'],
+  u:['Zwroty w sklepie i restauracji','Small talk','Funkcje językowe'],demo:'chat'},
+ {k:'zdania',n:'Układanie zdań',ic:'🔤',c:'#e0457b',tag:'Szyk zdania bez nudy',
+  d:'Uczeń składa zdanie z rozsypanych słów, dotykając ich albo przeciągając. Do zdania możesz dodać podpowiedź, zdjęcie i zbędne słowa, które trzeba pominąć.',
+  st:['Wpisz zdania (albo wklej całą listę)','Dodaj podpowiedź, zdjęcie lub zbędne słowa','Uczeń układa słowa we właściwej kolejności'],
+  f:['Kilka poprawnych wersji zdania','Zbędne słowa dla chętnych','Zdjęcie przy zdaniu','Podgląd jednego zdania'],
+  u:['Szyk pytań','Przysłówki częstotliwości','Zdania przeczące'],demo:'order'},
+ {k:'dopasuj',n:'Dopasuj',ic:'🔗',c:'#8b5cf6',tag:'Pary, które się łączą',
+  d:'Po lewej słowa albo zdjęcia, po prawej odpowiedzi do przeciągnięcia. Dodatkowe błędne odpowiedzi sprawiają, że nie da się zgadywać metodą eliminacji.',
+  st:['Wpisz pary albo wklej całą listę','Dodaj zdjęcia i błędne odpowiedzi','Uczeń przeciąga odpowiedzi na miejsce'],
+  f:['Przeciąganie myszką i palcem','Zdjęcia zamiast słów','Mylące odpowiedzi','Wynik od razu po sprawdzeniu'],
+  u:['Słówka z obrazkami','Pytania i odpowiedzi','Daty i wydarzenia'],demo:'match'},
+ {k:'prawda-falsz',n:'Prawda / Fałsz',ic:'⚖',c:'#14b8a6',tag:'Czytanie ze zrozumieniem w minutę',
+  d:'Pokazujesz tekst albo zdjęcie, a uczeń ocenia zdania: prawda czy fałsz. Szybkie, czytelne i wygodne na telefonie.',
+  st:['Wklej tekst albo dodaj zdjęcie','Wpisz zdania i zaznacz, które są prawdziwe','Uczeń klika „Prawda” albo „Fałsz”'],
+  f:['Tekst albo zdjęcie do opisania','Natychmiastowe sprawdzenie','Lektor czyta tekst','Świetnie działa na telefonie'],
+  u:['Czytanie ze zrozumieniem','Opis obrazka','Sprawdzenie wiedzy'],demo:'tf'},
+ {k:'wykreslanka',n:'Wykreślanka',ic:'🔠',c:'#ea580c',tag:'Szukanie słów, które wciąga',
+  d:'Podajesz słowa, a siatkę liter układa system. Uczeń zaznacza słowa palcem albo myszką. Zamiast słów możesz pokazać same podpowiedzi albo pytania.',
+  st:['Wpisz słowa (z podpowiedziami albo bez)','Wybierz poziom trudności','Uczeń szuka słów w siatce'],
+  f:['3 poziomy: poziomo, pionowo, na skos','Podpowiedzi zamiast słów','Mierzenie czasu','Wydruk PDF'],
+  u:['Słownictwo','Rozgrzewka','Zadanie dla tych, którzy skończyli szybciej'],demo:'ws'},
+ {k:'test',n:'Test',ic:'📋',c:'#2563eb',tag:'Cały sprawdzian na jednej stronie',
+  d:'Łączysz różne zadania: luki, pytania ABCD, słówka, krzyżówkę, dialog, zdania, dopasowywanie i prawda/fałsz. Każde zadanie ma swoje punkty, a wynik liczy się sam.',
+  st:['Dodaj zadania albo wstaw gotowe ćwiczenia','Ustal punkty za każde zadanie','Uczeń rozwiązuje i klika „Zakończ test”'],
+  f:['8 rodzajów zadań w jednym teście','Punkty za każde zadanie','Tekst i zdjęcia przy zadaniach','Wydruk testu z kluczem'],
+  u:['Sprawdzian z działu','Kartkówka','Test diagnostyczny'],demo:'test'}];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[’']/g,"'");
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const grid=document.querySelector('#funkcje .fg:not(.gfg)');if(!grid)return;
+const cards=[...grid.children].filter(x=>x.matches('article.f')).slice(0,T.length);
+/* ---------- karty na stronie ---------- */
+cards.forEach((a,i)=>{const t=T[i];a.tabIndex=0;a.setAttribute('role','button');a.setAttribute('aria-label',t.n+': zobacz i wypróbuj');
+  const b=document.createElement('button');b.type='button';b.className='txgo';b.innerHTML='<i>▶</i>Zobacz i wypróbuj';a.appendChild(b);
+  a.addEventListener('click',()=>open(i,true));a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i,true)}})});
+const hd=document.querySelector('#funkcje .head');if(hd&&!hd.querySelector('.txhint'))hd.insertAdjacentHTML('beforeend','<p class="txhint"><b>👆</b>Kliknij dowolny typ, żeby zobaczyć go w akcji i rozwiązać przykład</p>');
+/* ---------- okno ---------- */
+const box=document.createElement('div');box.className='txm';box.id='tx';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-labelledby','txh');
+box.innerHTML=`<div class="txb" data-close></div><div class="txd"><div class="txtop"><div class="txtabs" role="tablist">${T.map((t,i)=>`<button type="button" role="tab" data-i="${i}" style="--tc:${t.c}"><span class="e">${t.ic}</span>${t.n}</button>`).join('')}</div><button type="button" class="txc" data-close aria-label="Zamknij">✕</button></div><div class="txbody"></div><div class="txnav"><button type="button" data-p></button><button type="button" data-n></button></div></div>`;
+document.body.appendChild(box);
+const lb=document.createElement('div');lb.className='txlb';lb.hidden=true;lb.innerHTML='<img alt=""><button type="button" aria-label="Zamknij">✕</button>';document.body.appendChild(lb);
+lb.onclick=()=>{lb.hidden=true};
+const D=box.querySelector('.txd'),B=box.querySelector('.txbody');let cur=-1,lastFocus=null,pane='demo';
+function open(i,push){if(i<0)i=T.length-1;if(i>=T.length)i=0;const t=T[i];const was=cur;cur=i;if(box.hidden){lastFocus=document.activeElement;box.hidden=false;document.documentElement.classList.add('txo')}
+  D.style.setProperty('--c',t.c);
+  box.querySelectorAll('.txtabs button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});
+  const on=box.querySelector('.txtabs button.on');if(on)on.scrollIntoView({block:'nearest',inline:'center',behavior:was<0?'auto':'smooth'});
+  const head=`<div class="txhd"><div class="txic">${t.ic}</div><div><h2 id="txh">${t.n}</h2><span class="txtg">${t.tag}</span></div></div>`;
+  B.innerHTML=`<div class="txhdm">${head.replace('id="txh"','')}</div>
+   <div class="txl">${head}<p class="txds">${t.d}</p>
+    <h4>Jak to działa</h4><ol class="txst">${t.st.map(s=>`<li>${s}</li>`).join('')}</ol>
+    <h4>Co możesz ustawić</h4><ul class="txft">${t.f.map(s=>`<li>${s}</li>`).join('')}</ul>
+    <h4>Świetne do</h4><div class="txus">${t.u.map(s=>`<span>${s}</span>`).join('')}</div>
+    <div class="txcta"><a class="btn p" href="/rejestracja.html">Wypróbuj za darmo przez 24 h</a><a class="btn g" href="#cennik" data-close>Zobacz cennik</a><small>Bez karty. Pierwsze ćwiczenie zrobisz w kilka minut.</small></div></div>
+   <div class="txr"><div class="txseg" role="tablist"><button type="button" data-pn="demo">▶ Spróbuj sam</button><button type="button" data-pn="stu">👀 Widok ucznia</button><button type="button" data-pn="ed">🛠 Edytor nauczyciela</button></div>
+    <div class="txpane" data-pp="demo"><div class="txdemo"><div class="txdh"><b>Rozwiąż przykład</b><button type="button" data-rs>↻ Od nowa</button></div><div class="txdc"></div></div><div class="txcap">Tak samo działa ćwiczenie, które wyślesz uczniom. Wyniki trafiają do Twojego panelu.</div></div>
+    <div class="txpane" data-pp="stu"><div class="txshots"><div class="txbr" data-z="/pokaz/${t.k}-uczen.webp"><div class="bar"><i></i><i></i><i></i><span>flowork.pl/uczen</span></div><img loading="lazy" src="/pokaz/${t.k}-uczen.webp" alt="${t.n}: widok ucznia na komputerze"></div><div class="txph" data-z="/pokaz/${t.k}-telefon.webp"><img loading="lazy" src="/pokaz/${t.k}-telefon.webp" alt="${t.n}: widok ucznia na telefonie"></div></div><div class="txcap">Prawdziwe zrzuty ekranu: komputer i telefon. Kliknij, żeby powiększyć.</div></div>
+    <div class="txpane" data-pp="ed"><div class="txbr" data-z="/pokaz/${t.k}-edytor.webp"><div class="bar"><i></i><i></i><i></i><span>flowork.pl/panel</span></div><img loading="lazy" src="/pokaz/${t.k}-edytor.webp" alt="${t.n}: edytor w panelu nauczyciela"></div><div class="txcap">Tak tworzysz to ćwiczenie w panelu. Kliknij, żeby powiększyć.</div></div></div>`;
+  const P=T[(i+T.length-1)%T.length],N=T[(i+1)%T.length];
+  box.querySelector('[data-p]').innerHTML=`← <span class="nm">${P.ic} ${P.n}</span><span class="sh">Poprzedni</span>`;box.querySelector('[data-n]').innerHTML=`<span class="nm">${N.ic} ${N.n}</span><span class="sh">Następny</span> →`;
+  showPane('demo');runDemo();B.scrollTop=0;B.querySelectorAll('.txl,.txr').forEach(x=>x.scrollTop=0);
+  if(push!==false){const h='#typ-'+t.k;if(location.hash!==h){if(String(location.hash).startsWith('#typ-'))history.replaceState({tx:1},'',h);else history.pushState({tx:1},'',h)}}
+  if(was<0)setTimeout(()=>{const c=box.querySelector('.txc');c&&c.focus({preventScroll:true})},60)}
+function showPane(p){pane=p;B.querySelectorAll('[data-pn]').forEach(b=>b.classList.toggle('on',b.dataset.pn===p));B.querySelectorAll('[data-pp]').forEach(x=>x.classList.toggle('on',x.dataset.pp===p))}
+function close(fromPop){if(box.hidden)return;box.hidden=true;lb.hidden=true;cur=-1;document.documentElement.classList.remove('txo');B.innerHTML='';
+  if(!fromPop&&String(location.hash).startsWith('#typ-')){if(history.state&&history.state.tx)history.back();else history.replaceState(null,'',location.pathname+location.search)}
+  if(lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true})}catch(e){}}
+box.addEventListener('click',e=>{const x=e.target.closest('[data-close]');if(x){const href=x.getAttribute('href');close();if(href&&href.startsWith('#')){e.preventDefault();setTimeout(()=>{const el=document.querySelector(href);el&&el.scrollIntoView({behavior:'smooth'})},80)}return}
+  const tb=e.target.closest('.txtabs [data-i]');if(tb){open(+tb.dataset.i);return}
+  if(e.target.closest('[data-p]')){open(cur-1);return}if(e.target.closest('[data-n]')){open(cur+1);return}
+  const pn=e.target.closest('[data-pn]');if(pn){showPane(pn.dataset.pn);return}
+  if(e.target.closest('[data-rs]')){runDemo();return}
+  const z=e.target.closest('[data-z]');if(z){lb.querySelector('img').src=z.dataset.z;lb.querySelector('img').alt=(z.querySelector('img')||{}).alt||'';lb.hidden=false}});
+document.addEventListener('keydown',e=>{if(box.hidden)return;if(e.key==='Escape'){e.preventDefault();if(!lb.hidden)lb.hidden=true;else close()}
+  const tag=(e.target&&e.target.tagName)||'';if(/INPUT|TEXTAREA|SELECT/.test(tag))return;
+  if(e.key==='ArrowRight'&&e.target.closest&&!e.target.closest('.txdemo')){open(cur+1)}else if(e.key==='ArrowLeft'&&e.target.closest&&!e.target.closest('.txdemo')){open(cur-1)}});
+window.addEventListener('popstate',()=>{const m=String(location.hash).match(/^#typ-(.+)$/);const i=m?T.findIndex(t=>t.k===m[1]):-1;if(i>=0)open(i,false);else close(true)});
+{const m=String(location.hash).match(/^#typ-(.+)$/);const i=m?T.findIndex(t=>t.k===m[1]):-1;if(i>=0)setTimeout(()=>{history.replaceState({tx:0},'',location.hash);open(i,false)},300)}
+/* ---------- wygrana ---------- */
+function win(root,title,score,emoji){const d=root.closest('.txdemo');if(!d||d.querySelector('.txwin'))return;const w=document.createElement('div');w.className='txwin';
+  w.innerHTML=`<div class="big">${emoji||'🎉'}</div><h3>${title}</h3>${score?`<div class="sc">${score}</div>`:''}<p>Tak właśnie zobaczy to uczeń. Takie ćwiczenie stworzysz w panelu w kilka minut.</p><div class="txrow" style="justify-content:center"><button type="button" class="txbtn g" data-rs>↻ Jeszcze raz</button><a class="txbtn" href="/rejestracja.html">Stwórz własne ćwiczenie →</a></div>`;
+  if(d.offsetHeight>560)w.classList.add('top');d.appendChild(w);try{d.scrollIntoView({behavior:'smooth',block:'nearest'});if(d.getBoundingClientRect().top<0||d.offsetHeight>560)d.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}const cols=['#f43f5e','#f59e0b','#22c55e','#3b82f6','#a855f7','#facc15',getComputedStyle(D).getPropertyValue('--c')];
+  for(let k=0;k<46;k++){const c=document.createElement('i');c.className='txcf';c.style.cssText=`left:${Math.random()*100}%;background:${cols[k%cols.length]};--dx:${(Math.random()-.5)*160}px;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*.5}s;animation-duration:${1.6+Math.random()*1.3}s`;d.appendChild(c);setTimeout(()=>c.remove(),3600)}}
+function flo(root,el,txt,col){const r=el.getBoundingClientRect(),R=root.closest('.txdemo').getBoundingClientRect(),f=document.createElement('div');f.className='txfloat';f.textContent=txt;if(col)f.style.color=col;f.style.left=(r.left-R.left+r.width/2-20)+'px';f.style.top=(r.top-R.top-6)+'px';root.closest('.txdemo').appendChild(f);setTimeout(()=>f.remove(),1000)}
+/* ---------- silnik luk (tekst, czat, test) ---------- */
+function gapEngine(root,html,bank,onDone,opts){opts=opts||{};root.insertAdjacentHTML('beforeend',(bank?`<div class="txchips">${shuf(bank).map(w=>`<button type="button" class="txchip" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>`:'')+html+(opts.noBtn?'':`<div class="txrow"><button type="button" class="txbtn" data-ck>✔ Sprawdź</button><span class="txnote" data-sc></span></div>`));
+  const ins=[...root.querySelectorAll('.txgap')];let act=ins[0];const mark=()=>ins.forEach(x=>x.classList.toggle('act',x===act));
+  const used=()=>{const v=ins.map(x=>norm(x.value));root.querySelectorAll('.txchip').forEach(c=>{const w=norm(c.dataset.w);const n=v.filter(x=>x===w).length;const same=[...root.querySelectorAll('.txchip')].filter(z=>norm(z.dataset.w)===w);same.forEach((z,k)=>z.classList.toggle('used',k<n))})};
+  ins.forEach(x=>{x.addEventListener('focus',()=>{act=x;mark()});x.addEventListener('input',()=>{x.classList.remove('ok','bad');const f=x.previousElementSibling;if(f&&f.classList.contains('txfix'))f.remove();used()})});
+  root.addEventListener('click',e=>{const c=e.target.closest('.txchip');if(!c||c.classList.contains('used'))return;let t=act&&!act.value.trim()?act:ins.find(x=>!x.value.trim())||act;if(!t)return;t.value=c.dataset.w;t.classList.remove('ok','bad');const f=t.previousElementSibling;if(f&&f.classList.contains('txfix'))f.remove();used();const nx=ins.find(x=>!x.value.trim());act=nx||t;mark();if(nx&&matchMedia('(hover:hover)').matches)nx.focus({preventScroll:true})});
+  mark();
+  const check=()=>{let ok=0;ins.forEach(x=>{const A=x.dataset.a.split('|').map(norm);const g=A.includes(norm(x.value));x.classList.toggle('ok',g);x.classList.toggle('bad',!g);const f=x.previousElementSibling;if(f&&f.classList.contains('txfix'))f.remove();if(!g&&x.value.trim()){}if(g)ok++});return ok};
+  const bt=root.querySelector('[data-ck]');if(bt)bt.onclick=()=>{const ok=check(),n=ins.length,sc=root.querySelector('[data-sc]');if(ok===n){onDone&&onDone(ok,n)}else{let tries=+(bt.dataset.t||0)+1;bt.dataset.t=tries;sc.textContent=`Dobrze: ${ok} z ${n}. Popraw czerwone luki i sprawdź jeszcze raz.`;if(tries>=2){ins.forEach(x=>{if(x.classList.contains('bad')){const f=document.createElement('span');f.className='txfix';f.textContent=x.dataset.a.split('|')[0];x.before(f)}});sc.textContent=`Dobrze: ${ok} z ${n}. Podpowiedź: poprawne odpowiedzi są na zielono nad lukami.`}}};
+  return {check,ins}}
+const gapHTML=s=>s.replace(/\[([^\]]+)\]/g,(m,a)=>`<input class="txgap" data-a="${esc(a)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="luka">`);
+/* ---------- mini-ćwiczenia ---------- */
+const DEMOS={
+ gap(r){r.innerHTML='<div class="txq">Uzupełnij luki. Kliknij słowo z banku albo wpisz je sam.</div>';
+  gapEngine(r,`<div class="txtext">${gapHTML('Last summer we [went] to Spain with my family. We [stayed] in a small hotel near the beach. Every morning I [swam] in the sea.')}</div>`,['went','stayed','swam','go','swim'],(ok,n)=>win(r,'Brawo! Wszystkie luki dobrze','Wynik: '+ok+' / '+n))},
+ chat(r){r.innerHTML='<div class="txq">Uzupełnij rozmowę w kawiarni.</div>';
+  const L=[['l','Waiter','Good morning! What [would] you like?'],['r','Anna','A cup of tea, [please].'],['l','Waiter','Would you like [something] to eat?'],['r','Anna','Yes, a piece of chocolate cake. Thank you!']];
+  gapEngine(r,`<div class="txchat">${L.map(l=>`<div class="txbub ${l[0]}"><small>${l[1]}</small>${gapHTML(l[2])}</div>`).join('')}</div>`,['would','please','something','are'],(ok,n)=>win(r,'Rozmowa uzupełniona!','Wynik: '+ok+' / '+n,'💬'))},
+ quiz(r){const Q=shuf([{q:'She ___ to school every day.',o:['go','goes','going','gone'],a:1},{q:'What is the capital of the UK?',o:['Paris','London','Berlin','Madrid'],a:1},{q:'Choose the plural of “mouse”.',o:['mouses','mice','mices','mouse'],a:1}]).map(q=>{const o=q.o.map((t,k)=>({t,ok:k===q.a}));return {q:q.q,o:shuf(o)}});
+  const col=['#e5484d','#2f6fdd','#e0a106','#1fa971'],sym=['▲','◆','●','■'];let i=0,pts=0,good=0,raf=0,t0=0,lock=false;const LIM=10;
+  const draw=()=>{const q=Q[i];lock=false;r.innerHTML=`<div class="txqz"><div class="txqinfo"><span>Pytanie ${i+1} / ${Q.length}</span><span class="txpts">⭐ ${pts} pkt</span></div><div class="txqtop"><div class="q">${esc(q.q)}</div><div class="txring"><span>${LIM}</span></div></div><div class="txqa">${q.o.map((o,k)=>`<button type="button" data-k="${k}" style="background:${col[k]}"><i>${sym[k]}</i>${esc(o.t)}</button>`).join('')}</div><div class="txnote">Szybciej = więcej punktów. Masz ${LIM} sekund.</div></div>`;
+   t0=performance.now();const ring=r.querySelector('.txring'),num=ring.querySelector('span');cancelAnimationFrame(raf);
+   const tick=()=>{if(!r.isConnected)return;const left=Math.max(0,LIM-(performance.now()-t0)/1000);ring.style.setProperty('--p',left/LIM);num.textContent=Math.ceil(left);if(left<=0){pick(-1);return}if(!lock)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
+   r.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>pick(+b.dataset.k))};
+  const pick=k=>{if(lock)return;lock=true;cancelAnimationFrame(raf);const q=Q[i],left=Math.max(0,LIM-(performance.now()-t0)/1000);const bs=[...r.querySelectorAll('[data-k]')];
+   bs.forEach((b,j)=>{if(q.o[j].ok)b.classList.add('ok');else if(j===k)b.classList.add('bad');else b.classList.add('dim')});
+   if(k>=0&&q.o[k].ok){const p=100+Math.round(50*left/LIM);pts+=p;good++;flo(r,bs[k],'+'+p)}else if(k>=0)flo(r,bs[k],'✘','#e5484d');
+   const pe=r.querySelector('.txpts');if(pe)pe.textContent='⭐ '+pts+' pkt';
+   setTimeout(()=>{if(!r.isConnected)return;i++;if(i<Q.length)draw();else win(r,good===Q.length?'Perfekcyjnie!':'Koniec quizu!',`${good} / ${Q.length} poprawnych · ${pts} pkt`,good===Q.length?'🏆':'🎯')},1300)};
+  draw()},
+ cards(r){const W=[['apple','jabłko','🍎'],['banana','banan','🍌'],['cherry','wiśnia','🍒'],['grapes','winogrona','🍇'],['lemon','cytryna','🍋']];let i=0;const res=[];
+  const draw=()=>{const w=W[i];r.innerHTML=`<div class="txq" style="text-align:center">Kliknij kartę, żeby ją odwrócić. Znasz to słowo?</div><div class="txdots">${W.map((x,k)=>`<i class="${res[k]===1?'y':res[k]===0?'n':k===i?'c':''}"></i>`).join('')}</div>
+   <div class="txfc" tabindex="0" role="button" aria-label="Odwróć kartę"><div class="txfci"><div class="txfcf"><small>🇬🇧 angielski</small><b>${w[0]}</b><small>kliknij, aby odwrócić</small></div><div class="txfcf bk"><span style="font-size:34px">${w[2]}</span><b>${w[1]}</b><small>🇵🇱 polski</small></div></div></div>
+   <div class="txfcb"><button type="button" class="txbtn no" data-y="0">✘ Nie umiem</button><button type="button" class="txbtn yes" data-y="1">✔ Umiem</button></div>`;
+   const fc=r.querySelector('.txfc');fc.onclick=()=>fc.classList.toggle('fl');fc.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fc.classList.toggle('fl')}};
+   r.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{res[i]=+b.dataset.y;i++;if(i<W.length)draw();else{const n=res.filter(x=>x===1).length;win(r,n===W.length?'Znasz wszystkie słówka!':'Seria fiszek skończona!',`Umiesz ${n} z ${W.length}`,'📚')}})};
+  draw()},
+ cw(r){const words=[{n:1,d:'a',r:0,c:0,a:'DOG',q:'pies'},{n:1,d:'d',r:0,c:0,a:'DUCK',q:'kaczka'},{n:2,d:'a',r:2,c:0,a:'COW',q:'krowa'}];
+  const R=4,C=3,cell={};words.forEach(w=>{[...w.a].forEach((ch,k)=>{const rr=w.r+(w.d==='d'?k:0),cc=w.c+(w.d==='a'?k:0);const key=rr+','+cc;(cell[key]=cell[key]||{ch,w:[]}).w.push(w)})});
+  r.innerHTML=`<div class="txq">Wpisz angielskie słowa w kratki.</div><div class="txcw"><div class="txgrid" style="grid-template-columns:repeat(${C},44px)">${Array.from({length:R*C},(x,k)=>{const rr=Math.floor(k/C),cc=k%C,c=cell[rr+','+cc];if(!c)return '<div class="txcell"></div>';const num=words.find(w=>w.r===rr&&w.c===cc);return `<div class="txcell">${num?`<sup>${num.n}</sup>`:''}<input maxlength="2" data-p="${rr},${cc}" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="kratka"></div>`}).join('')}</div>
+   <div class="txclues"><b>Poziomo →</b>${words.filter(w=>w.d==='a').map(w=>`<div data-w="${words.indexOf(w)}">${w.n}. ${w.q}</div>`).join('')}<b style="margin-top:10px">Pionowo ↓</b>${words.filter(w=>w.d==='d').map(w=>`<div data-w="${words.indexOf(w)}">${w.n}. ${w.q}</div>`).join('')}</div></div>
+   <div class="txrow"><button type="button" class="txbtn" data-ck>✔ Sprawdź</button><span class="txnote" data-sc></span></div>`;
+  let dir=null,curW=null;const inp=p=>r.querySelector(`[data-p="${p}"]`);const cellsOf=w=>[...w.a].map((ch,k)=>(w.r+(w.d==='d'?k:0))+','+(w.c+(w.d==='a'?k:0)));
+  const hl=w=>{curW=w;r.querySelectorAll('.txcell input').forEach(x=>x.classList.remove('hl'));r.querySelectorAll('.txclues div').forEach(d=>d.classList.toggle('on',w&&+d.dataset.w===words.indexOf(w)));if(w)cellsOf(w).forEach(p=>inp(p).classList.add('hl'))};
+  const wordOk=w=>cellsOf(w).every((p,k)=>inp(p).value.toUpperCase()===w.a[k]);
+  const upd=()=>{words.forEach((w,k)=>{const ok=wordOk(w);r.querySelector(`.txclues [data-w="${k}"]`).classList.toggle('ok',ok);if(ok)cellsOf(w).forEach(p=>{inp(p).classList.add('ok');inp(p).classList.remove('bad')})});if(words.every(wordOk))setTimeout(()=>win(r,'Krzyżówka rozwiązana!','Wszystkie 3 hasła','🧩'),350)};
+  r.querySelectorAll('.txcell input').forEach(x=>{x.addEventListener('focus',()=>{const c=cell[x.dataset.p];let w=curW&&c.w.includes(curW)?curW:c.w.find(z=>z.d===dir)||c.w[0];dir=w.d;hl(w);setTimeout(()=>{if(document.activeElement===x)try{x.setSelectionRange(0,x.value.length)}catch(e){}},0)});
+   x.addEventListener('input',()=>{const v=x.value;let ch=v;if(v.length>1){const i=Math.max(1,x.selectionStart||v.length);ch=v.charAt(i-1)}x.value=ch.slice(-1).toUpperCase();x.classList.remove('bad');if(x.value&&curW){const cs=cellsOf(curW),k=cs.indexOf(x.dataset.p);const nx=cs.slice(k+1).find(p=>!inp(p).value)||cs[k+1];if(nx)inp(nx).focus()}upd()});
+   x.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!x.value&&curW){const cs=cellsOf(curW),k=cs.indexOf(x.dataset.p);if(k>0){e.preventDefault();const p=inp(cs[k-1]);p.value='';p.focus()}}})});
+  r.querySelectorAll('.txclues [data-w]').forEach(d=>d.onclick=()=>{const w=words[+d.dataset.w];dir=w.d;curW=w;const p=cellsOf(w)[0];inp(p).focus();hl(w)});
+  r.querySelector('[data-ck]').onclick=()=>{let ok=0;words.forEach(w=>{const g=wordOk(w);if(g)ok++;else cellsOf(w).forEach((p,k)=>{const x=inp(p);if(x.value&&x.value.toUpperCase()!==w.a[k]&&!x.classList.contains('ok'))x.classList.add('bad')})});r.querySelector('[data-sc]').textContent=ok===words.length?'':'Dobrze: '+ok+' z '+words.length+' haseł. Czerwone litery są do poprawy.';upd()}},
+ order(r){const S=[{s:'She always drinks tea in the morning',p:'.',h:'Ona zawsze pije herbatę rano.',x:['drink']},{s:'Where do you live',p:'?',h:'Gdzie mieszkasz?',x:['does']}];let i=0,tries=0;
+  const draw=()=>{const q=S[i],toks=q.s.split(' ').concat(q.x).map((w,k)=>({w,k}));let ans=[],bank=shuf(toks);tries=0;
+   const ren=()=>{r.innerHTML=`<div class="txq">Ułóż zdanie (${i+1} z ${S.length}). Kliknij słowa po kolei.</div><span class="txhint2">💡 ${q.h}</span>${q.x.length?'<div class="txnote" style="margin:0 0 8px">🧐 Jedno słowo nie pasuje do zdania. Pomiń je.</div>':''}
+    <div class="txans">${ans.length?ans.map(t=>`<button type="button" class="txchip sel" data-a="${t.k}">${esc(t.w)}</button>`).join(''):'<span class="ph">Tu pojawi się Twoje zdanie…</span>'}<b style="font-size:20px">${q.p}</b></div>
+    <div class="txchips">${bank.map(t=>`<button type="button" class="txchip" data-b="${t.k}">${esc(t.w)}</button>`).join('')}</div>
+    <div class="txrow"><button type="button" class="txbtn" data-ck>✔ Sprawdź</button><button type="button" class="txbtn g" data-cl>↺ Wyczyść</button><span class="txnote" data-sc></span></div>`;
+    r.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const t=bank.find(z=>z.k==+b.dataset.b);bank=bank.filter(z=>z!==t);ans.push(t);ren()});
+    r.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const t=ans.find(z=>z.k==+b.dataset.a);ans=ans.filter(z=>z!==t);bank.push(t);ren()});
+    r.querySelector('[data-cl]').onclick=()=>{bank=bank.concat(ans);ans=[];ren()};
+    r.querySelector('[data-ck]').onclick=()=>{const box=r.querySelector('.txans'),sc=r.querySelector('[data-sc]');if(ans.map(t=>t.w).join(' ')===q.s){box.classList.add('ok');sc.textContent='Świetnie!';setTimeout(()=>{if(!r.isConnected)return;i++;if(i<S.length)draw();else win(r,'Zdania ułożone!','2 z 2 zdań','🔤')},800)}else{box.classList.remove('bad');void box.offsetWidth;box.classList.add('bad');tries++;sc.textContent=ans.length<q.s.split(' ').length?'Brakuje jeszcze słów.':tries>=2?'Podpowiedź: zdanie zaczyna się od „'+q.s.split(' ')[0]+'”.':'Jeszcze nie. Spróbuj zmienić kolejność.'}}};
+   ren()};
+  draw()},
+ match(r){const P=[['🐶','dog'],['🐱','cat'],['🐦','bird'],['🐴','horse']],X=['fish'];
+  r.innerHTML=`<div class="txq">Przeciągnij słowo do obrazka albo kliknij słowo, a potem miejsce.</div><div class="txchips" data-bank>${shuf(P.map(p=>p[1]).concat(X)).map(w=>`<button type="button" class="txchip" data-w="${w}">${w}</button>`).join('')}</div>
+   <div class="txmt">${P.map((p,k)=>`<div class="txmr"><div class="txpic">${p[0]}</div><span>➜</span><div class="txslot" data-s="${k}">upuść tutaj</div></div>`).join('')}</div>
+   <div class="txrow"><button type="button" class="txbtn" data-ck>✔ Sprawdź</button><span class="txnote" data-sc></span></div>`;
+  const bank=r.querySelector('[data-bank]');let sel=null,drag=null;
+  const place=(chip,slot)=>{if(!slot){bank.appendChild(chip);chip.classList.remove('sel');return}const old=slot.querySelector('.txchip');if(old)bank.appendChild(old);slot.textContent='';slot.classList.remove('ok','bad');slot.appendChild(chip);chip.classList.remove('sel');r.querySelectorAll('.txslot').forEach(s=>{s.classList.remove('tg');if(!s.querySelector('.txchip')){s.textContent='upuść tutaj'}})};
+  const selC=c=>{sel=c;r.querySelectorAll('.txchip').forEach(z=>z.classList.toggle('sel',z===c));r.querySelectorAll('.txslot').forEach(s=>s.classList.toggle('tg',!!c))};
+  r.addEventListener('pointerdown',e=>{const c=e.target.closest('.txchip');if(!c)return;drag={c,x:e.clientX,y:e.clientY,on:false,g:null};c.setPointerCapture&&c.setPointerCapture(e.pointerId)});
+  r.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.on&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){drag.on=true;drag.g=drag.c.cloneNode(true);drag.g.classList.add('txghost','sel');document.body.appendChild(drag.g);drag.c.style.opacity='.3'}
+   if(drag.on){drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';const el=document.elementFromPoint(e.clientX,e.clientY);r.querySelectorAll('.txslot').forEach(s=>s.classList.toggle('hv',!!el&&s.contains(el)))}});
+  const end=e=>{if(!drag)return;const d=drag;drag=null;if(d.on){d.g.remove();d.c.style.opacity='';const el=document.elementFromPoint(e.clientX,e.clientY);const s=el&&el.closest&&el.closest('.txslot');r.querySelectorAll('.txslot').forEach(x=>x.classList.remove('hv'));if(s&&r.contains(s))place(d.c,s);else if(el&&el.closest&&el.closest('[data-bank]'))place(d.c,null);selC(null)}else{if(d.c.parentElement.classList.contains('txslot')){place(d.c,null);selC(null)}else selC(sel===d.c?null:d.c)}};
+  r.addEventListener('pointerup',end);r.addEventListener('pointercancel',e=>{if(drag&&drag.g)drag.g.remove();if(drag)drag.c.style.opacity='';drag=null});
+  r.addEventListener('click',e=>{const s=e.target.closest('.txslot');if(s&&sel&&!e.target.closest('.txchip')){place(sel,s);selC(null)}});
+  r.querySelector('[data-ck]').onclick=()=>{let ok=0;r.querySelectorAll('.txslot').forEach((s,k)=>{const c=s.querySelector('.txchip');const g=c&&c.dataset.w===P[k][1];s.classList.toggle('ok',!!g);s.classList.toggle('bad',!g&&!!c);if(g)ok++;else if(c)setTimeout(()=>{if(s.querySelector('.txchip')===c){place(c,null);s.classList.remove('bad')}},900)});
+   const sc=r.querySelector('[data-sc]');if(ok===P.length)setTimeout(()=>win(r,'Wszystkie pary dopasowane!',ok+' / '+P.length,'🔗'),400);else sc.textContent='Dobrze: '+ok+' z '+P.length+'. Złe odpowiedzi wróciły na górę.'}},
+ tf(r){const S=shuf([['Tom lives in London.',1],['Tom has a brother.',0],['Tom plays football on Sundays.',0],['Tom is twelve years old.',1]]);let done=0,good=0;
+  r.innerHTML=`<div class="txread">📖 Tom is twelve years old. He lives in London with his parents and his sister Emma. Every Saturday he plays football in the park.</div><div class="txtf">${S.map((s,k)=>`<div class="txtfr" data-k="${k}"><span>${s[0]}</span><button type="button" class="t" data-v="1">✔ Prawda</button><button type="button" class="f" data-v="0">✘ Fałsz</button></div>`).join('')}</div>`;
+  r.querySelectorAll('.txtfr').forEach(row=>row.querySelectorAll('button').forEach(b=>b.onclick=()=>{const s=S[+row.dataset.k],g=+b.dataset.v===s[1];b.classList.add('pk');row.classList.add(g?'ok':'bad');row.querySelectorAll('button').forEach(x=>x.disabled=true);if(g)good++;else row.insertAdjacentHTML('beforeend',`<em>Poprawnie: ${s[1]?'prawda':'fałsz'}</em>`);flo(r,b,g?'✔':'✘',g?'':'#e5484d');done++;if(done===S.length)setTimeout(()=>win(r,good===S.length?'Wszystko dobrze!':'Gotowe!',good+' / '+S.length+' poprawnych','⚖'),600)}))},
+ ws(r){const G=['FMZCATK','ILQWERT','SDUOGXP','HOBIRDN','JGVKLEM','YPAQURW','TNEBSKC'];const W=[{w:'CAT',c:'#f43f5e'},{w:'DOG',c:'#3b82f6'},{w:'BIRD',c:'#22c55e'},{w:'FISH',c:'#a855f7'}];
+  r.innerHTML=`<div class="txq">Znajdź 4 zwierzęta. Przeciągnij palcem albo myszką od pierwszej do ostatniej litery.</div><div class="txws"><div class="txwg">${G.map((row,y)=>[...row].map((ch,x)=>`<i data-x="${x}" data-y="${y}">${ch}</i>`).join('')).join('')}</div><div class="txwl">${W.map((w,k)=>`<div data-k="${k}"><i style="background:${w.c}"></i>${w.w}</div>`).join('')}</div></div><div class="txnote">Możesz też kliknąć pierwszą, a potem ostatnią literę.</div>`;
+  const g=r.querySelector('.txwg'),at=(x,y)=>g.querySelector(`[data-x="${x}"][data-y="${y}"]`);let st=null,path=[],found=0;
+  const line=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,n=Math.max(Math.abs(dx),Math.abs(dy));if(!(dx===0||dy===0||Math.abs(dx)===Math.abs(dy)))return [a];const sx=Math.sign(dx),sy=Math.sign(dy);return Array.from({length:n+1},(v,k)=>({x:a.x+sx*k,y:a.y+sy*k}))};
+  const paint=()=>{g.querySelectorAll('i.sl').forEach(i=>i.classList.remove('sl'));path.forEach(p=>{const c=at(p.x,p.y);if(c)c.classList.add('sl')})};
+  const pos=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);const c=el&&el.closest&&el.closest('.txwg i');return c&&g.contains(c)?{x:+c.dataset.x,y:+c.dataset.y}:null};
+  const finish=()=>{const s=path.map(p=>G[p.y][p.x]).join(''),rv=[...s].reverse().join('');const k=W.findIndex(w=>!w.f&&(w.w===s||w.w===rv));if(k>=0&&path.length>1){W[k].f=1;found++;path.forEach(p=>{const c=at(p.x,p.y);c.classList.add('fd');c.style.background=W[k].c});r.querySelector(`.txwl [data-k="${k}"]`).classList.add('fd');flo(r,at(path[path.length-1].x,path[path.length-1].y),'+1');if(found===W.length)setTimeout(()=>win(r,'Wszystkie słowa znalezione!','4 / 4','🔠'),500)}path=[];paint()};
+  let click=null,moved=false;
+  g.addEventListener('pointerdown',e=>{const p=pos(e);if(!p)return;e.preventDefault();moved=false;if(click){path=line(click,p);click=null;paint();finish();st=null;return}st=p;path=[p];paint();g.setPointerCapture&&g.setPointerCapture(e.pointerId)});
+  g.addEventListener('pointermove',e=>{if(!st)return;const p=pos(e);if(!p)return;if(p.x!==st.x||p.y!==st.y)moved=true;path=line(st,p);paint()});
+  g.addEventListener('pointerup',e=>{if(!st)return;if(!moved){click=st;st=null;return}st=null;finish()})},
+ test(r){r.innerHTML=`<div class="txtk"><h5>Zadanie 1 · Pytanie ABCD <em data-p="0">1 pkt</em></h5><div class="txq" style="font-size:16px;margin-bottom:8px">Tom ___ in London.</div><div class="txabc">${['live','lives','living'].map((o,k)=>`<label><input type="radio" name="txt1" value="${k}"> ${String.fromCharCode(65+k)}. ${o}</label>`).join('')}</div></div>
+   <div class="txtk"><h5>Zadanie 2 · Luki <em data-p="1">2 pkt</em></h5><div class="txtext" style="font-size:16px">${gapHTML('I [am] twelve years old. My sister [is] ten.')}</div></div>
+   <div class="txtk"><h5>Zadanie 3 · Prawda / Fałsz <em data-p="2">2 pkt</em></h5><div class="txread" style="margin-bottom:8px;font-size:14.5px">Anna has got a cat called Max. Max is black and white.</div><div class="txtf">${[['Anna has got a dog.',0],['Max is black and white.',1]].map((s,k)=>`<div class="txtfr" data-v="${s[1]}"><span>${s[0]}</span><button type="button" class="t" data-v="1">✔ Prawda</button><button type="button" class="f" data-v="0">✘ Fałsz</button></div>`).join('')}</div></div>
+   <div class="txrow"><button type="button" class="txbtn" data-ck>🏁 Zakończ test</button><span class="txnote" data-sc></span></div>`;
+  r.querySelectorAll('.txtfr').forEach(row=>row.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(row.dataset.done)return;row.querySelectorAll('button').forEach(x=>x.classList.remove('pk'));b.classList.add('pk');row.dataset.pick=b.dataset.v}));
+  r.querySelector('[data-ck]').onclick=()=>{const sc=r.querySelector('[data-sc]');const c1=r.querySelector('[name="txt1"]:checked');const tf=[...r.querySelectorAll('.txtfr')];
+   if(!c1||[...r.querySelectorAll('.txgap')].some(x=>!x.value.trim())||tf.some(x=>x.dataset.pick==null)){sc.textContent='Odpowiedz na wszystkie pytania, zanim zakończysz test.';return}
+   let p1=c1.value==='1'?1:0;r.querySelectorAll('[name="txt1"]').forEach(x=>{x.disabled=true;const l=x.closest('label');if(x.value==='1')l.classList.add('ok');else if(x.checked)l.classList.add('bad')});
+   let p2=0;r.querySelectorAll('.txgap').forEach(x=>{const g=norm(x.value)===norm(x.dataset.a);x.classList.add(g?'ok':'bad');x.disabled=true;if(g)p2++;else{const f=document.createElement('span');f.className='txfix';f.textContent=x.dataset.a;x.before(f)}});
+   let p3=0;tf.forEach(x=>{x.dataset.done=1;const g=x.dataset.pick===x.dataset.v;x.classList.add(g?'ok':'bad');x.querySelectorAll('button').forEach(b=>b.disabled=true);if(g)p3++});
+   [[0,p1,1],[1,p2,2],[2,p3,2]].forEach(([k,p,m])=>{const e=r.querySelector(`[data-p="${k}"]`);e.textContent=p+' / '+m+' pkt';e.classList.toggle('ok',p===m)});
+   const tot=p1+p2+p3;r.querySelector('[data-ck]').disabled=true;setTimeout(()=>win(r,tot===5?'Test na 100%!':'Test zakończony!',`Wynik: ${tot} / 5 pkt · ${Math.round(tot/5*100)}%`,tot===5?'🏆':'📋'),900)}}
+};
+function runDemo(){const c=B.querySelector('.txdc');if(!c)return;const d=c.closest('.txdemo');d.querySelectorAll('.txwin,.txcf,.txfloat').forEach(x=>x.remove());c.innerHTML='';try{DEMOS[T[cur].demo](c)}catch(e){c.innerHTML='<p class="txnote">Nie udało się uruchomić przykładu.</p>';console.error(e)}}
+})();
 </script>
 </body>
 </html>
