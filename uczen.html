@@ -2820,6 +2820,58 @@ html.bdemb .mo,html.bdedon .mo{z-index:2100!important}html.bdemb .toast,html.bde
 .qrzp em{opacity:.6}
 .qwarn{padding:10px 12px;margin:4px 0 8px;border-radius:12px;background:#fee2e2;color:#991b1b;font-weight:700;font-size:13.5px}
 .qcb textarea[data-fld="rz"]{min-height:64px;height:72px;font-size:17px}
+/* v42: typy pytań w jednym rzędzie */
+@media(min-width:900px){.qtys{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px}.qty{padding:8px 5px 7px}.qty .qti{font-size:20px}.qty b{font-size:12px}.qty small{font-size:10px}}
+/* v42: lista luk w teście */
+.tkgr{margin:6px 0 4px}
+.tkglh{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin:8px 0 4px}
+.tkgl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.tkgl em{opacity:.65;font-size:13px}
+.tkgc{display:inline-flex;align-items:center;gap:6px;padding:5px 6px 5px 6px;border-radius:12px;background:color-mix(in srgb,var(--purple) 14%,transparent);border:1.5px solid color-mix(in srgb,var(--purple) 40%,transparent);font-weight:700;font-size:14px}
+.tkgc b{display:grid;place-items:center;min-width:22px;height:22px;border-radius:8px;background:var(--purple);color:#fff;font-size:12px}
+.tkgc button{border:0;background:none;color:var(--bad);font-weight:900;cursor:pointer;padding:0 4px}
+/* v42: fiszki – zablokowany ekran, płynne przesuwanie */
+html:has(.fcx),html:has(.gds),html:has(.fcx) body,html:has(.gds) body{overscroll-behavior-y:none}
+html.vlock,html.vlock body{overflow:hidden!important;height:100%}
+.fcx{position:fixed;inset:0;z-index:2500;display:flex;flex-direction:column;gap:10px;padding:max(12px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));background:var(--bg,#0b1020);overflow:hidden;touch-action:none}
+.fcx>.qh{margin:0}
+.fcx .qbar{margin:0}
+.fcsc{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;max-width:640px;width:100%;margin:0 auto}
+.fcs{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:18px;font-weight:800}
+.fcs b{font-size:30px;line-height:1}
+.fcs small{font-size:12px;opacity:.9}
+.fcs.bad{background:color-mix(in srgb,#ef4444 16%,var(--card));color:#ef4444;border:2px solid #ef4444}
+.fcs.good{background:color-mix(in srgb,#22c55e 16%,var(--card));color:#22c55e;border:2px solid #22c55e}
+.fcs.mid{flex-direction:column;gap:0;color:var(--mut);padding:8px 14px;background:var(--soft,#0002)}
+.fcs.mid b{font-size:20px;color:var(--ink)}
+.fcsi{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:16px;flex:none}
+.fcs.bad .fcsi{background:#ef4444}.fcs.good .fcsi{background:#22c55e}
+.fcs.bump{animation:fcbump .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes fcbump{40%{transform:scale(1.18)}}
+.fcx .fcw{flex:1;min-height:0;margin:0;position:relative;display:grid;place-items:center;perspective:1200px}
+.fcx .fc{grid-area:1/1;width:min(420px,88vw);height:min(560px,100%);touch-action:none;will-change:transform;border-radius:26px;box-shadow:0 18px 40px #0007;transition:box-shadow .15s}
+.fcx .fcf,.fcx .fcb{box-shadow:none;transition:border-color .15s}
+.fcx .fc.drag{cursor:grabbing}
+.fcx .fcnx{transform:translateY(16px) scale(.93);opacity:.55;filter:brightness(.75);pointer-events:none;box-shadow:none}
+.fcx .fcin{animation:fcin .35s cubic-bezier(.2,1.3,.4,1)}
+@keyframes fcin{from{transform:translateY(16px) scale(.93);opacity:.55}}
+.fcx .fc.gg{box-shadow:0 0 0 calc(var(--gl,0)*6px) #22c55e,0 0 calc(var(--gl,0)*70px) #22c55ecc}
+.fcx .fc.gr{box-shadow:0 0 0 calc(var(--gl,0)*6px) #ef4444,0 0 calc(var(--gl,0)*70px) #ef4444cc}
+.fcx .fc.gg .fcf,.fcx .fc.gg .fcb{border-color:#22c55e}
+.fcx .fc.gr .fcf,.fcx .fc.gr .fcb{border-color:#ef4444}
+.fcx .fcg{top:18px;font-size:18px;background:var(--card)}
+.fcx .fcg.g1{right:16px;color:#22c55e;border-color:#22c55e;transform:rotate(8deg)}
+.fcx .fcg.g2{left:16px;color:#ef4444;border-color:#ef4444;transform:rotate(-8deg)}
+.fcbt{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;max-width:640px;width:100%;margin:0 auto}
+.fcbt .btn{font-size:18px;padding:15px 10px;justify-content:center;display:flex;align-items:center}
+.fcx.flg::after,.fcx.flr::after{content:"";position:absolute;inset:0;pointer-events:none;animation:fcfl .55s ease-out forwards}
+.fcx.flg::after{box-shadow:inset 0 0 90px 24px #22c55eaa}.fcx.flr::after{box-shadow:inset 0 0 90px 24px #ef4444aa}
+@keyframes fcfl{from{opacity:1}to{opacity:0}}
+html.bdemb .fcx{position:relative;inset:auto;height:calc(86vh - 150px);z-index:1}
+/* v42: numer bieżącej serii w „Ucz się” */
+.gd.cur{background:#ff8a1f!important;border-color:#ff8a1f!important;color:#fff!important;animation:gdcurp 1s ease-in-out infinite alternate!important}
+@keyframes gdcurp{from{box-shadow:0 0 0 0 #ff8a1f66}to{box-shadow:0 0 0 7px #ff8a1f22}}
+.gds .gd{display:grid!important;place-items:center!important;text-align:center;line-height:1}
 
 .dt:has(#fbu){display:none!important}
 </style>
@@ -3200,9 +3252,9 @@ function teacher(){if(window.__mp){window.__mp.stop();window.__mp=null}const cwx
   [["sp","K"],["me","Y"],["bl","B"],["zo","Z"]].forEach(g=>{$("#addG"+g[1]).onclick=()=>{const x={id:uid(),kind:"game",gm:g[0],folder:curF==="all"?"":curF,title:GMS[g[0]][1],inst:GMS[g[0]][2],gp:[{q:"dog",a:"pies"},{q:"cat",a:"kot"},{q:"bird",a:"ptak"},{q:"fish",a:"ryba"},{q:"horse",a:"koń"},{q:"apple",a:"jabłko"}],gd:"qa",gs:"m",gl:"m",once:false,created:new Date().toISOString()};pv="home";S.ex.unshift(x);curE=x.id;tab="edit";save();teacher()}});
   [["quiz","LQ","Quiz na żywo"],["race","LR","Wyścig na żywo"],["tower","LT","Wieża na żywo"],["team","LD","Drużyny na żywo"],["gold","LG","Złoto na żywo"]].forEach(g=>{$("#add"+g[1]).onclick=()=>{const x={id:uid(),kind:"quiz",live:g[0],folder:curF==="all"?"":curF,title:g[2],inst:"",qs:[],dT:20,dP:100,dB:50,once:false,created:new Date().toISOString()};pv="home";S.ex.unshift(x);curE=x.id;tab="edit";save();teacher()}});
   $("#addW").onclick=()=>{const x={id:uid(),kind:"ws",folder:curF==="all"?"":curF,title:"Wykreślanka",inst:"Znajdź wszystkie słowa ukryte w siatce.",ws:[{q:"a pet that barks",a:"DOG"},{q:"it says meow",a:"CAT"},{q:"it can fly",a:"BIRD"},{q:"it lives in water",a:"FISH"},{q:"a big grey animal with a trunk",a:"ELEPHANT"}],wd:"m",wseed:1,created:new Date().toISOString()};if(S.dmo)x.once=false;pv="home";S.ex.unshift(x);curE=x.id;tab="edit";save();teacher()};
-  $("#addGP").onclick=()=>{const x={id:uid(),kind:"board",folder:curF==="all"?"":curF,title:"Plansza: powtórka działu",inst:"Przejdź całą planszę i rozwiąż zadania na polach.",bt:"jg",bm:"",bg:"n",bp:"n",bl:0,bs:1+Math.floor(Math.random()*99999),tasks:[{id:uid(),ty:"ex",x:{id:uid(),kind:"quiz",title:"Quiz",inst:"Wybierz poprawną odpowiedź, zanim minie czas!",dT:20,dP:100,dB:50,qs:[{id:uid(),q:"What colour is the sky?",im:"",ty:"c",o:[["Green","",false],["Blue","",true],["Red","",false]],a:"",tm:20,pt:100,bn:50,pm:"part"},{id:uid(),q:"How many legs has a cat?",im:"",ty:"c",o:[["Two","",false],["Six","",false],["Four","",true]],a:"",tm:20,pt:100,bn:50,pm:"part"}]}},Object.assign({id:uid(),ty:"dlg",n:TT.dlg[3]},{x:"Anna: Hi! How [[are]] you?\nTom: I [[am]] fine, thanks.",b:true}),Object.assign({id:uid(),ty:"gap",n:TT.gap[3]},TKNEW.gap()),{id:uid(),ty:"ex",x:{id:uid(),kind:"tf",title:"Prawda czy fałsz?",inst:"Przeczytaj tekst i zdecyduj, czy zdania są prawdziwe.",tx:"Tom is twelve years old. He lives in London with his parents and his sister Emma.",st:[{s:"Tom lives in London.",v:true},{s:"Tom has a brother.",v:false},{s:"Tom is twelve.",v:true}]}},Object.assign({id:uid(),ty:"gm",n:"Obroń barykadę przed zombie!"},TKNEW.gm())],created:new Date().toISOString()};if(S.dmo)x.once=false;pv="home";S.ex.unshift(x);curE=x.id;tab="edit";save();teacher()};
+  $("#addGP").onclick=()=>{const x={id:uid(),kind:"board",folder:curF==="all"?"":curF,title:"Plansza: powtórka działu",inst:"Przejdź całą planszę i rozwiąż zadania na polach.",bt:"jg",bm:"",bg:"n",bp:"n",bl:0,bs:1+Math.floor(Math.random()*99999),tasks:[{id:uid(),ty:"ex",x:{id:uid(),kind:"quiz",title:"Quiz",inst:"Wybierz poprawną odpowiedź, zanim minie czas!",dT:60,dP:100,dB:50,qs:[{id:uid(),q:"What colour is the sky?",im:"",ty:"c",o:[["Green","",false],["Blue","",true],["Red","",false]],a:"",tm:60,pt:100,bn:50,pm:"part"},{id:uid(),q:"How many legs has a cat?",im:"",ty:"c",o:[["Two","",false],["Six","",false],["Four","",true]],a:"",tm:60,pt:100,bn:50,pm:"part"}]}},Object.assign({id:uid(),ty:"dlg",n:TT.dlg[3]},{x:"Anna: Hi! How [[are]] you?\nTom: I [[am]] fine, thanks.",b:true}),Object.assign({id:uid(),ty:"gap",n:TT.gap[3]},TKNEW.gap()),{id:uid(),ty:"ex",x:{id:uid(),kind:"tf",title:"Prawda czy fałsz?",inst:"Przeczytaj tekst i zdecyduj, czy zdania są prawdziwe.",tx:"Tom is twelve years old. He lives in London with his parents and his sister Emma.",st:[{s:"Tom lives in London.",v:true},{s:"Tom has a brother.",v:false},{s:"Tom is twelve.",v:true}]}},Object.assign({id:uid(),ty:"gm",n:"Obroń barykadę przed zombie!"},TKNEW.gm())],created:new Date().toISOString()};if(S.dmo)x.once=false;pv="home";S.ex.unshift(x);curE=x.id;tab="edit";save();teacher()};
   $("#addX").onclick=()=>{const x={id:uid(),kind:"test",folder:curF==="all"?"":curF,title:"Nowy test",inst:"Rozwiąż wszystkie zadania.",tasks:[Object.assign({id:uid(),ty:"abc",n:TT.abc[3],tx:"Tom is twelve years old. He lives in London with his parents and his sister Emma."},{q:[{q:"Where does Tom live?",o:["In Paris","In London","In Rome",""],c:1},{q:"How old is Tom?",o:["Ten","Eleven","Twelve",""],c:2}]}),Object.assign({id:uid(),ty:"gap",n:TT.gap[3]},TKNEW.gap())],created:new Date().toISOString()};if(S.dmo)x.once=false;pv="home";S.ex.unshift(x);curE=x.id;tab="edit";save();teacher()};
-  $("#addQ").onclick=()=>{const x={id:uid(),kind:"quiz",folder:curF==="all"?"":curF,title:"Nowy quiz",inst:"Wybierz poprawną odpowiedź, zanim minie czas!",qs:[],dT:20,dP:100,dB:50,created:new Date().toISOString()};if(S.dmo)x.once=false;pv="home";S.ex.unshift(x);curE=x.id;tab="edit";save();teacher()};
+  $("#addQ").onclick=()=>{const x={id:uid(),kind:"quiz",folder:curF==="all"?"":curF,title:"Nowy quiz",inst:"Wybierz poprawną odpowiedź, zanim minie czas!",qs:[],dT:60,dP:100,dB:50,created:new Date().toISOString()};if(S.dmo)x.once=false;pv="home";S.ex.unshift(x);curE=x.id;tab="edit";save();teacher()};
   const ntm=(t,c)=>{const m=$("#ntm");if(m){m.style.color=c||"var(--mut)";m.textContent=t}};
   {const b=$("#ntf");if(b){const dr=()=>{const on=window.__NT?window.__NT.get():true;b.textContent=on?"🔔 Włączone – kliknij, aby wyłączyć":"🔕 Wyłączone – kliknij, aby włączyć"};dr();b.onclick=async()=>{try{await window.__NT.set(!window.__NT.get());dr();ntm(window.__NT.get()?"Powiadomienia włączone.":"Powiadomienia wyłączone.","var(--green)")}catch(x){ntm("Nie udało się zapisać ustawienia.","var(--bad)")}}}}
   const fbm=(t,c)=>{const m=$("#fbm");if(m){m.style.color=c||"var(--mut)";m.textContent=t}};
@@ -3402,7 +3454,7 @@ function qEdit(e){e.qs=e.qs||[];window.__qLive=!!e.live;
   return `<label style="margin-top:0">Tytuł quizu</label><input type="text" id="t" value="${esc(e.title)}">
   <label>Polecenie (widać na starcie)</label><input type="text" id="n" value="${esc(e.inst)}">
   <label>Folder</label><select id="fo" style="padding:9px;border-radius:12px;border:2px solid var(--line);background:var(--field);color:var(--ink);font:500 14px Poppins">${folderOpts(e.folder)}</select>
-  <div class="dt" style="margin-top:14px"><b>⚙ Wartości dla nowych pytań</b><div class="row">${d('dT','Czas (s)',e.dT||20)}${d('dP','Punkty',e.dP||100)}${d('dB','Bonus za szybkość (max)',e.dB||50)}</div><div class="hint">Bonus: uczeń dostaje go proporcjonalnie do pozostałego czasu (odpowiedź w pierwszej sekundzie daje prawie cały bonus). Każde pytanie możesz potem zmienić osobno.</div></div>
+  <div class="dt" style="margin-top:14px"><b>⚙ Wartości dla nowych pytań</b><div class="row">${d('dT','Czas (s)',e.dT||60)}${d('dP','Punkty',e.dP||100)}${d('dB','Bonus za szybkość (max)',e.dB||50)}</div><div class="hint">Bonus: uczeń dostaje go proporcjonalnie do pozostałego czasu (odpowiedź w pierwszej sekundzie daje prawie cały bonus). Każde pytanie możesz potem zmienić osobno.</div></div>
   <div class="dt" style="margin-top:14px"><b>🎵 Muzyka w quizie</b><div class="row">${[['quiz1','Quizowa'],['quiz2','Mistrz quizu'],['quiz3','Błysk'],['quiz4','Namysł'],['quiz5','Napięcie']].map(([k,n])=>`<button class="btn ${e.mus&&e.mus.k==='l'&&e.mus.id===k?'p':''}" data-mus="${k}">♪ ${n}</button>`).join('')}<button class="btn ${!e.mus?'p':''}" data-mus="none">🔇 Brak</button></div>
   <div class="dz" id="mdz">Przeciągnij tu własną muzykę (MP3, do 1,5 MB)<br><button class="btn" id="mfile" style="margin-top:8px">🎵 Wybierz plik</button><br><span class="msg" id="mm">${e.mus&&e.mus.k==='f'?'Wybrano: '+esc(e.mus.n):''}</span></div>
   <div class="row"><button class="btn g" id="mpv">▶ Posłuchaj</button><button class="btn" id="mst">⏹ Stop</button></div><div class="hint">Muzyka gra tylko w quizie, cicho w tle, a uczeń może ją wyłączyć przyciskiem 🔊. Własny plik wymaga bazy online, żeby trafić do ucznia.</div></div>
@@ -3424,7 +3476,7 @@ async function showLink(e,mode,vm){const lk=$(vm?'#lk_'+vm:'#lk');lk.innerHTML='
 function qValid(e){for(let i=0;i<(e.qs||[]).length;i++){const q=e.qs[i],ty=q.ty||'c',n='Pytanie '+(i+1)+': ';
     if(ty==='c'){if((q.o||[]).filter(o=>String(o[0]||'').trim()||o[1]).length<2)return n+'dodaj co najmniej dwie odpowiedzi.';if(!(q.o||[]).some(isOk))return n+'zaznacz ✓ przy poprawnej odpowiedzi.'}
     if(ty==='o'&&!String(q.a||'').trim())return n+'wpisz poprawną odpowiedź.';if(ty==='r'&&rzWords(q.rz).length<2)return n+'wpisz zdanie do rozsypanki (co najmniej dwa słowa).'}return ''}
-function qBind(e){const main=document.querySelector('.main');
+function qBind(e){const main=document.querySelector('.main');if(!e.live&&e.dT===20&&!e.dT6){e.dT=60;e.dT6=1;save()}
   const t=$('#t'),n=$('#n');t.oninput=()=>{e.title=t.value;save()};n.oninput=()=>{e.inst=n.value;save()};
   $('#fo').onchange=ev=>{e.folder=ev.target.value;save();teacher()};
   main.querySelectorAll('details.dt[data-k]').forEach(d=>{d.open=openD[d.dataset.k]!==false;d.ontoggle=()=>{openD[d.dataset.k]=d.open}});
@@ -3476,7 +3528,7 @@ function qBind(e){const main=document.querySelector('.main');
     if(!f){alert('To nie jest plik ze zdjęciem. Zdjęcie ze strony internetowej: kliknij je prawym przyciskiem, wybierz „Kopiuj obraz” i wklej (Ctrl+V) w polu pytania lub odpowiedzi.');return}
     setImg(+card.dataset.qi,row?+row.dataset.oj:-1,f)};
   window.onpaste=ev=>{const it=[...((ev.clipboardData&&ev.clipboardData.items)||[])].find(i=>i.type.startsWith('image/'));if(!it)return;const ae=document.activeElement;const card=ae&&ae.closest&&ae.closest('details.dt[data-qi]');if(!card)return;ev.preventDefault();const row=ae.closest('.gaprow[data-oj]');setImg(+card.dataset.qi,row?+row.dataset.oj:-1,it.getAsFile())};
-  $('#aq').onclick=()=>{e.qs.push({id:uid(),q:'',im:'',ty:'c',o:[['','',true],['','',false],['','',false],['','',false]],a:'',tm:e.dT||20,pt:e.dP||100,bn:e.dB||50,pm:'part'});save();teacher()};
+  $('#aq').onclick=()=>{e.qs.push({id:uid(),q:'',im:'',ty:'c',o:[['','',true],['','',false],['','',false],['','',false]],a:'',tm:e.dT||60,pt:e.dP||100,bn:e.dB||50,pm:'part'});save();teacher()};
   bindLinkBtns(e,()=>e.qs.length?qValid(e):'Dodaj przynajmniej jedno pytanie.');
   $('#pv').onclick=()=>{if(!e.qs.length){alert('Dodaj przynajmniej jedno pytanie.');return}quiz(Object.assign(qObj(e),{p:1}));app.insertAdjacentHTML('afterbegin','<div class="row" style="margin:0 0 12px"><button class="btn p" id="bkp">← Wróć do edycji</button></div>');$('#bkp').onclick=goBack};
   $('#del').onclick=()=>{if(confirm('Przenieść ten quiz do kosza? Przez 30 dni można go przywrócić razem z wynikami.')){trashEx(e.id);curE=null;save();teacher()}};
@@ -3665,25 +3717,27 @@ function vocab(ex){i18nInit(ex);window.__curEx=ex;window.__ttsPL=new Set((ex.w||
   function cards(){
     const newDeck=only=>{const idx=only||W.map((w,i)=>i);const o=ex.sh?vsh(idx):idx.slice();return{o:o,d:o.map(()=>dirOf()),p:0,g:[],b:[],h:[]}};
     let st=ld();if(!st||!st.o||st.o.some(i=>i>=W.length))st=newDeck();
-    const mark=(good,fc)=>{if(fc){fc.style.transition='transform .35s ease';fc.style.transform=`translateX(${good?'':'-'}130vw) rotate(${good?'':'-'}25deg)`}
-      st[good?'g':'b'].push(st.o[st.p]);st.h.push(good?1:0);st.p++;sv(st);beep(good?'ok':'bad');setTimeout(draw,300)};
+    const mark=(good,fc)=>{if(fc){fc.classList.add(good?'gg':'gr');fc.style.setProperty('--gl',1);const g=fc.querySelector(good?'.g1':'.g2');if(g)g.style.opacity=1;fc.style.transition='transform .42s cubic-bezier(.4,.1,.6,1),opacity .42s';fc.style.transform=`translate3d(${good?'':'-'}120vw,-40px,0) rotate(${good?'':'-'}28deg)`;fc.style.opacity='.2'}const fx=va.querySelector('.fcx');if(fx){fx.classList.remove('flg','flr');void fx.offsetWidth;fx.classList.add(good?'flg':'flr')}
+      st[good?'g':'b'].push(st.o[st.p]);st.h.push(good?1:0);st.p++;sv(st);beep(good?'ok':'bad');window.__fcl=good?1:0;setTimeout(draw,330)};
     function fin(){va.innerHTML=top('')+`<section class="card" style="text-align:center"><div style="font-size:64px;animation:pop .6s">${st.b.length?'💪':'🏆'}</div><div class="sbig">${st.g.length}/${st.o.length}</div><div style="font-weight:800;font-size:18px">Umiesz ${st.g.length}, do powtórki ${st.b.length}</div><div class="row" style="justify-content:center">${st.b.length?`<button class="btn p" id="vrep">🔁 Powtórz niewiadome (${st.b.length})</button>`:''}<button class="btn" id="vnew">🔄 Zacznij od nowa</button></div></section>`;
       bindTop(()=>{st=newDeck();draw()});if(!st.b.length){confetti(TE(),40);beep('win')}
       const r=$('#vrep');if(r)r.onclick=()=>{st=newDeck(st.b.slice());sv(st);draw()};$('#vnew').onclick=()=>{st=newDeck();sv(st);draw()}}
     function draw(){
-      if(st.p>=st.o.length)return fin();
-      const w=W[st.o[st.p]],d=st.d[st.p],left=st.o.length-st.p;
-      va.innerHTML=top(`<span class="chip2" style="color:var(--ok)">✔ ${st.g.length}</span><span class="chip2" style="color:var(--bad)">✘ ${st.b.length}</span><span class="chip2">⏳ ${left}</span>`)+`<div class="qbar"><i style="width:${st.p/st.o.length*100}%"></i></div>
-      <div class="fcw"><div class="fc" id="fc"><div class="fci"><div class="fcf"><small>${dl[d]}</small><div class="fct">${big(esc(fr(w,d)))}</div><small>dotknij, aby odwrócić</small></div><div class="fcb"><small>${dl[d==='ep'?'pe':'ep']}</small><div class="fct">${big(esc(bk(w,d)))}</div></div></div><div class="fcg g1">✔ UMIEM</div><div class="fcg g2">✘ NIE UMIEM</div></div></div>
-      <div class="row" style="justify-content:center"><button class="btn d" id="fno" style="font-size:18px;padding:14px 22px">✘ Nie umiem</button><button class="btn" id="fun" title="Cofnij">↶</button><button class="btn g" id="fyes" style="font-size:18px;padding:14px 22px">✔ Umiem</button></div>
-      <div class="hint" style="text-align:center">Przesuń kartę w prawo (umiem) albo w lewo (nie umiem). Postęp zapisuje się na tym urządzeniu.</div>`;
-      bindTop(()=>{st=newDeck();draw()});
-      const fc=$('#fc'),g1=fc.querySelector('.g1'),g2=fc.querySelector('.g2');let sx=0,dx=0,drag=false,moved=false;
-      fc.onpointerdown=e=>{drag=true;moved=false;sx=e.clientX;dx=0;try{fc.setPointerCapture(e.pointerId)}catch(z){}fc.style.transition='none'};
-      fc.onpointermove=e=>{if(!drag)return;dx=e.clientX-sx;if(Math.abs(dx)>8)moved=true;fc.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;g1.style.opacity=Math.max(0,Math.min(1,dx/110));g2.style.opacity=Math.max(0,Math.min(1,-dx/110))};
-      fc.onpointerup=()=>{if(!drag)return;drag=false;fc.style.transition='transform .35s ease';
+      if(st.p>=st.o.length){document.documentElement.classList.remove('vlock');return fin()}
+      document.documentElement.classList.add('vlock');
+      const w=W[st.o[st.p]],d=st.d[st.p],left=st.o.length-st.p,hasNx=st.p+1<st.o.length;
+      va.innerHTML=`<div class="fcx">${top('')}<div class="fcsc"><div class="fcs bad${window.__fcl===0?' bump':''}"><span class="fcsi">✘</span><b>${st.b.length}</b><small>Nie umiem</small></div><div class="fcs mid"><b>${left}</b><small>zostało</small></div><div class="fcs good${window.__fcl===1?' bump':''}"><span class="fcsi">✔</span><b>${st.g.length}</b><small>Umiem</small></div></div><div class="qbar"><i style="width:${st.p/st.o.length*100}%"></i></div>
+      <div class="fcw">${hasNx?'<div class="fc fcnx"><div class="fci"><div class="fcf"></div></div></div>':''}<div class="fc fcin" id="fc"><div class="fci"><div class="fcf"><small>${dl[d]}</small><div class="fct">${big(esc(fr(w,d)))}</div><small>dotknij, aby odwrócić</small></div><div class="fcb"><small>${dl[d==='ep'?'pe':'ep']}</small><div class="fct">${big(esc(bk(w,d)))}</div></div></div><div class="fcg g1">✔ UMIEM</div><div class="fcg g2">✘ NIE UMIEM</div></div></div>
+      <div class="fcbt"><button class="btn d" id="fno">✘ Nie umiem</button><button class="btn" id="fun" title="Cofnij">↶</button><button class="btn g" id="fyes">✔ Umiem</button></div></div>`;
+      window.__fcl=null;bindTop(()=>{st=newDeck();draw()});
+      const fx=va.querySelector('.fcx'),fc=$('#fc'),g1=fc.querySelector('.g1'),g2=fc.querySelector('.g2');let sx=0,sy=0,dx=0,dy=0,drag=false,moved=false,raf=0;
+      const paint=()=>{raf=0;const a=Math.min(1,Math.abs(dx)/120);fc.style.transform=`translate3d(${dx}px,${dy*.25}px,0) rotate(${dx/16}deg)`;fc.style.setProperty('--gl',a.toFixed(3));fc.classList.toggle('gg',dx>8);fc.classList.toggle('gr',dx<-8);g1.style.opacity=dx>0?a:0;g2.style.opacity=dx<0?a:0};
+      fc.onpointerdown=e=>{drag=true;moved=false;sx=e.clientX;sy=e.clientY;dx=dy=0;try{fc.setPointerCapture(e.pointerId)}catch(z){}fc.style.transition='none';fc.classList.add('drag')};
+      fc.onpointermove=e=>{if(!drag)return;dx=e.clientX-sx;dy=e.clientY-sy;if(Math.abs(dx)>8||Math.abs(dy)>8)moved=true;if(!raf)raf=requestAnimationFrame(paint)};
+      const up=()=>{if(!drag)return;drag=false;fc.classList.remove('drag');if(raf){cancelAnimationFrame(raf);raf=0}
         if(!moved){fc.style.transform='';fc.classList.toggle('flip');beep('tap');return}
-        if(dx>110)mark(true,fc);else if(dx<-110)mark(false,fc);else{fc.style.transform='';g1.style.opacity=g2.style.opacity=0}};
+        if(dx>100)mark(true,fc);else if(dx<-100)mark(false,fc);else{fc.style.transition='transform .45s cubic-bezier(.2,1.4,.4,1)';fc.style.transform='';fc.classList.remove('gg','gr');g1.style.opacity=g2.style.opacity=0}};
+      fc.onpointerup=up;fc.onpointercancel=up;
       $('#fyes').onclick=()=>mark(true,fc);$('#fno').onclick=()=>mark(false,fc);
       $('#fun').onclick=()=>{if(!st.p)return;st.p--;const k=st.h.pop(),id=st.o[st.p],arr=k?st.g:st.b;arr.splice(arr.lastIndexOf(id),1);sv(st);draw()}}
     draw()}
@@ -4220,7 +4274,7 @@ const plN=(n,a,b,c)=>n+' '+(n===1?a:(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?b:c
 const R0=document.documentElement;
 function applyLook(o){o=o||S;const f=document.getElementById('icf');if(f)f.media=o.ic==='emo'?'not all':'all';R0.classList.toggle('nodeco',!!o.nd)}
 function stuFlags(o){if(S.sth!==false){try{o.th=localStorage.getItem(__thK())||'pl'}catch(e){}if(o.th==='cu'&&S.thc)o.thc=window.__cuPub?window.__cuPub(S.thc):S.thc}if(S.slg==='en')o.lg='en';if(S.sfs)o.fs=1;if(S.ssn===false)o.ns=1;if(S.scf===false)o.nc=1;if(S.ic==='emo')o.ic='emo';if(S.nd)o.nd=1;return o}
-function stuPrefs(ex){if(!ex||ex.p)return;try{if(ex.thc)window.__THC=ex.thc;if(ex.th&&!window.__THQ&&window.__applyTheme)window.__applyTheme(ex.th)}catch(e){}applyLook(ex);if(ex.fs)R0.classList.add('bigtxt');if(ex.ns)window.__vmute=true;if(ex.nc)window.__nocf=true}
+function stuPrefs(ex){if(!ex||ex.p)return;try{if(ex.thc)window.__THC=ex.thc;const hk=location.hash.match(/^#k=[\w.-]+\/([\w-]+)$/);if(hk){if(ex.th)localStorage.setItem('fw_sth_'+hk[1],ex.th);else localStorage.removeItem('fw_sth_'+hk[1]);if(ex.thc)localStorage.setItem('fw_sthc_'+hk[1],JSON.stringify(ex.thc));else localStorage.removeItem('fw_sthc_'+hk[1])}if(ex.th&&!window.__THQ&&window.__applyTheme&&!((R0.classList.contains(ex.th)||R0.getAttribute('data-th')===ex.th)&&ex.th!=='cu'))window.__applyTheme(ex.th)}catch(e){}applyLook(ex);if(ex.fs)R0.classList.add('bigtxt');if(ex.ns)window.__vmute=true;if(ex.nc)window.__nocf=true}
 const dlFile=(name,text,mime)=>{const b=new Blob([text],{type:mime||'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
 const FSVG='<svg viewBox="0 0 64 52" aria-hidden="true"><path d="M3 9a6 6 0 0 1 6-6h14.5a4 4 0 0 1 3 1.4L31 10h24a6 6 0 0 1 6 6v27a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6z" fill="var(--fc)"/><path d="M3 19h58v24a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6z" fill="#fff" opacity=".24"/><path class="fsn" d="M3 12V9a6 6 0 0 1 6-6h14.5a4 4 0 0 1 3 1.4L31 10h24a6 6 0 0 1 6 6v4C59 20 59 16 56 16C53 16 53 22 50 22C47 22 47 16 44 16C41 16 41 19.5 38 18.5C35 17.500 35 15 32 15.500C29 16 28 13 26 11C24.500 9.500 23 9 20 9C17 9 17 15 14 15C11 15 11 9.500 8.500 10C6 10.500 6 13 3 12Z" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path class="fsn" d="M8 6.500h14M34 12.500h22" stroke="#dbe8f4" stroke-width="1.200" stroke-linecap="round" fill="none"/></svg>';
 const recKey=()=>'fw_recent_'+(window.__UID||'');
@@ -4300,7 +4354,7 @@ const tkOpen={};
 function testEdit(e){e.tasks=e.tasks||[];const tot=e.tasks.reduce((s,t)=>s+tkMax(t),0);
   const PH={voc:['Słówka (jedna para w linii: angielskie - polskie)','dog - pies&#10;cat - kot'],cw:['Hasła (jedno w linii: HASŁO - podpowiedź)','APPLE - owoc, często czerwony'],so:['Zdania (jedno w linii, uczeń dostanie wymieszane słowa)','I went to school yesterday.'],mt:['Pary (jedna w linii: lewa - prawa)','dog - pies&#10;cat - kot'],tf:['Zdania (jedno w linii; fałszywe zacznij od F:)','Tom lives in London.&#10;F: Tom has two sisters.']};
   const body=(t,k)=>{
-    if(t.ty==='gap'||t.ty==='dlg')return `<label>${t.ty==='dlg'?'Dialog (każda kwestia w nowej linii, np. Anna: tekst)':'Tekst z lukami'}</label><textarea data-fld="x" data-k="${k}">${esc(t.x||'')}</textarea><div class="hint">Lukę oznacz podwójnymi nawiasami: I [[went]] home. Kilka poprawnych odpowiedzi rozdziel pionową kreską: [[didn't|did not]].</div><label class="onc" style="margin-top:8px"><input type="checkbox" data-fld="b" data-k="${k}" ${t.b?'checked':''}><span><b>Pokaż bank słów</b><small>Uczeń zobaczy wymieszane odpowiedzi nad tekstem.</small></span></label>`;
+    if(t.ty==='gap'||t.ty==='dlg')return `<label>${t.ty==='dlg'?'Dialog (każda kwestia w nowej linii, np. Anna: tekst)':'Tekst z lukami'}</label><textarea data-fld="x" data-k="${k}">${esc(t.x||'')}</textarea><div class="row tkgr"><button type="button" class="btn p" data-tkg="mk" data-k="${k}">✂ Zrób lukę z zaznaczenia</button><button type="button" class="btn" data-tkg="un" data-k="${k}">↩ Cofnij ostatnią lukę</button></div><div class="tkglh">Luki w tekście</div><div class="tkgl" data-k="${k}">${tkGapHTML(t.x,k)}</div><div class="hint">Zaznacz słowo i kliknij „Zrób lukę”. Możesz też wpisać lukę ręcznie w nawiasach: I [[went]] home. Kilka poprawnych odpowiedzi rozdziel pionową kreską: [[didn't|did not]].</div><label class="onc" style="margin-top:8px"><input type="checkbox" data-fld="b" data-k="${k}" ${t.b?'checked':''}><span><b>Pokaż bank słów</b><small>Uczeń zobaczy wymieszane odpowiedzi nad tekstem.</small></span></label>`;
     if(t.ty==='gm')return bdGmBody(t,k);if(t.ty==='ex')return bdExBody(t,k);
     if(t.ty==='abc')return (t.q||[]).map((q,j)=>`<div class="tkq"><div class="tkqh"><b class="mtn">${j+1}</b><input type="text" data-fld="q" data-k="${k}" data-j="${j}" value="${esc(q.q||'')}" placeholder="Pytanie"><button class="btn d" data-v="rq" data-k="${k}" data-j="${j}" title="Usuń pytanie">✕</button></div>${[0,1,2,3].map(o=>`<label class="tko"><input type="radio" name="c_${t.id}_${j}" data-fld="c" data-k="${k}" data-j="${j}" value="${o}" ${+q.c===o?'checked':''} title="Poprawna odpowiedź"><input type="text" data-fld="o" data-k="${k}" data-j="${j}" data-o="${o}" value="${esc((q.o||[])[o]||'')}" placeholder="Odpowiedź ${'ABCD'[o]}${o>1?' (opcjonalnie)':''}"></label>`).join('')}</div>`).join('')+`<div class="row"><button class="btn p" data-v="aq" data-k="${k}">+ Dodaj pytanie</button></div><div class="hint">Zaznacz kółko przy poprawnej odpowiedzi. Puste odpowiedzi są pomijane.</div>`;
     const p=PH[t.ty]||PH.mt;return `<label>${p[0]}</label><textarea data-fld="l" data-k="${k}" placeholder="${p[1]}">${esc(t.l||'')}</textarea>${t.ty==='voc'?`<label>Kierunek</label><select data-fld="dr" data-k="${k}" style="padding:9px;border-radius:12px;border:2px solid var(--line);background:var(--field);color:var(--ink);font:500 14px Poppins"><option value="pe" ${t.dr!=='ep'?'selected':''}>Uczeń widzi polskie słowo i pisze po angielsku</option><option value="ep" ${t.dr==='ep'?'selected':''}>Uczeń widzi angielskie słowo i pisze po polsku</option></select>`:''}`};
@@ -7971,7 +8025,7 @@ function v28cpx(e,i){const q=e.qs[i];if(!q)return;
   m.onclick=ev=>{if(ev.target===m||ev.target.closest('[data-c="x"]'))close()};
   ok.onclick=()=>{const ids=sel();if(!ids.length)return;const names=[];
     ids.forEach(id=>{const c=JSON.parse(JSON.stringify(q));c.id=uid();
-      if(id==='__new'){const x={id:uid(),kind:'quiz',folder:e.folder||'',title:'Nowy quiz',inst:e.inst||'Wybierz poprawną odpowiedź, zanim minie czas!',qs:[c],dT:e.dT||20,dP:e.dP||100,dB:e.dB||50,created:new Date().toISOString()};if(S.dmo)x.once=false;S.ex.unshift(x);names.push('nowy quiz')}
+      if(id==='__new'){const x={id:uid(),kind:'quiz',folder:e.folder||'',title:'Nowy quiz',inst:e.inst||'Wybierz poprawną odpowiedź, zanim minie czas!',qs:[c],dT:e.dT||60,dP:e.dP||100,dB:e.dB||50,created:new Date().toISOString()};if(S.dmo)x.once=false;S.ex.unshift(x);names.push('nowy quiz')}
       else{const x=S.ex.find(z=>z.id===id);if(!x)return;x.qs=x.qs||[];x.qs.push(c);names.push('„'+(x.title||'Bez tytułu')+'”')}});
     close();save();teacher();toast('⧉ Skopiowano pytanie do: '+names.join(', ')+'.')}}
 /* quiz: przenieś pytanie na wybrane miejsce */
@@ -10101,6 +10155,23 @@ function bdPlay(ex){const tok=window.__bdTok=(window.__bdTok||0)+1;
   if(saved&&saved.bd)exEnd(ex,box,saved.name,saved.score,TOT,sumRows(saved.log||[]),saved.code,'Ta plansza jest już przez Ciebie ukończona. Oto Twój wynik.','🏆',()=>{});
   else intro()}
 
+/* ---------- v42: test – „Zrób lukę” i lista luk; powrót do edytowanego pytania ---------- */
+function tkGapHTML(x,k){const L=gaps(x||'');return L.length?L.map((g,j)=>`<span class="tkgc"><b>${j+1}</b>${esc(String(g).split('|').join(' / '))}<button type="button" data-tkg="rm" data-k="${k}" data-j="${j}" title="Usuń lukę">✕</button></span>`).join(''):'<em>Nie ma jeszcze luk. Zaznacz słowo w tekście i kliknij „Zrób lukę z zaznaczenia”.</em>'}
+function tkGapList(ta){const k=ta.dataset.k;const box=document.querySelector('.tkgl[data-k="'+k+'"]');if(box)box.innerHTML=tkGapHTML(ta.value,k)}
+if(!window.__tkg){window.__tkg=1;
+  document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-tkg]');if(!b)return;const k=b.dataset.k,ta=document.querySelector('textarea[data-fld="x"][data-k="'+k+'"]');if(!ta)return;ev.preventDefault();ev.stopPropagation();
+    const RX=/\[\[([^\]]*?)\]\]/g;let v=ta.value;
+    if(b.dataset.tkg==='mk'){let s=ta.selectionStart,en=ta.selectionEnd;if(s===en){toast('⚠ Najpierw zaznacz w tekście słowo, które ma być luką.');ta.focus();return}
+      while(s<en&&/\s/.test(v[s]))s++;while(en>s&&/\s/.test(v[en-1]))en--;const w=v.slice(s,en);if(!w||/\[|\]/.test(w)){toast('⚠ Zaznacz zwykłe słowo, które nie jest jeszcze luką.');return}
+      ta.value=v.slice(0,s)+'[['+w+']]'+v.slice(en);ta.focus();const c=s+w.length+4;try{ta.setSelectionRange(c,c)}catch(e){}}
+    else if(b.dataset.tkg==='un'){const M=[...v.matchAll(RX)];if(!M.length){toast('Nie ma luk do cofnięcia.');return}const m=M[M.length-1];ta.value=v.slice(0,m.index)+m[1].split('|')[0]+v.slice(m.index+m[0].length)}
+    else if(b.dataset.tkg==='rm'){const j=+b.dataset.j;let n=-1;ta.value=v.replace(RX,(m,a)=>(++n===j?a.split('|')[0]:m))}
+    ta.dispatchEvent(new Event('input',{bubbles:true}));tkGapList(ta)},true);
+  document.addEventListener('input',ev=>{const ta=ev.target;if(ta&&ta.matches&&ta.matches('textarea[data-fld="x"][data-k]'))tkGapList(ta)});
+  const qmark=ev=>{const d=ev.target&&ev.target.closest&&ev.target.closest('details[data-k^="q_"]');if(d&&d.closest('.main'))window.__qlast=d.dataset.k.slice(2)};
+  document.addEventListener('focusin',qmark);document.addEventListener('pointerdown',qmark,true);
+  document.addEventListener('click',ev=>{const b=ev.target&&ev.target.closest&&ev.target.closest('#pv');if(!b||!b.closest('.main,.bdedm'))return;window.__y=scrollY;const q=window.__qlast;window.__qid=q&&document.querySelector('details[data-k="q_'+q+'"]')?q:null},true)}
+
 /* ---------- v15: WYKREŚLANKA (word search) ---------- */
 const WSC=['#f87171','#34d399','#60a5fa','#fbbf24','#a78bfa','#f472b6','#2dd4bf','#fb923c','#818cf8','#a3e635','#22d3ee','#e879f9'];
 const wsClean=s=>String(s||'').toUpperCase().replace(/[^A-ZĄĆĘŁŃÓŚŹŻÄÖÜßÀÂÇÉÈÊËÎÏÔÙÛÑÁÍÚ]/g,'');
@@ -10212,7 +10283,7 @@ async function init(){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)document.title='Ćwiczenia z lukami'});
 document.addEventListener("visibilitychange",()=>{if(document.hidden||!panelOn||!S.fb||!pcode)return;const a=document.activeElement;if(a&&a.matches&&a.matches("input,textarea,select"))return;cloudPull(false).then(ch=>{if(ch)teacher()})});
 window.addEventListener("hashchange",()=>location.reload());
-(function(){const R=document.documentElement;let th='pl';try{const t=localStorage.getItem(__thK());if(t)th=t;else if(localStorage.getItem('luki_plain')==='1')th='plain'}catch(e){}const TQ=window.__THQ=new URLSearchParams(location.search).get('th');if(TQ)th=TQ;
+(function(){const R=document.documentElement;let th='pl';try{const hk=location.hash.match(/^#k=[\w.-]+\/([\w-]+)$/),hu=location.hash.match(/^#u=(.+)$/);if(!/panel/i.test(location.pathname)&&(hk||hu)){let s=null;if(hk){s=localStorage.getItem('fw_sth_'+hk[1]);const c=localStorage.getItem('fw_sthc_'+hk[1]);if(c)window.__THC=JSON.parse(c)}else{const o=JSON.parse(decodeURIComponent(escape(atob(hu[1].replace(/-/g,'+').replace(/_/g,'/')))));s=o.th||null;if(o.thc)window.__THC=o.thc}th=s||'pl'}else{const t=localStorage.getItem(__thK());if(t)th=t;else if(localStorage.getItem('luki_plain')==='1')th='plain'}}catch(e){}const TQ=window.__THQ=new URLSearchParams(location.search).get('th');if(TQ)th=TQ;
   const fx=$("#fx");
   const HW=[["🎃",2,12,44],["👻",92,16,40],["🧙",90,44,46],["💀",3,64,40],["🕸",0,0,70],["🕸",93,0,70],["🎃",92,72,46],["🍬",6,88,30],["🧛",86,88,42],["🕯",2,40,30],["🧟",94,58,40],["👻",8,26,34],["🌕",80,4,46],["🦉",96,30,34],["🦴",5,78,30]];
   const PL=[["FLAG",2,12,36],["🦅",92,16,46],["🎆",90,44,48],["🎇",3,64,44],["FLAG",93,72,34],["❤",6,88,30],["🤍",86,88,34],["🕯",2,40,30],["🎖",94,58,36],["🏛",8,26,34],["🎆",80,4,46],["🌹",96,30,34],["🎇",5,78,38]];
