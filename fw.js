@@ -3,7 +3,7 @@
 //   /res/<id>    – wyniki uczniów (kolekcja res/<id>/items)
 //   /panel/<key> – stan panelu nauczyciela (tylko właściciel, dzielony na kawałki)
 import { db, serverTimestamp, doc, getDoc, setDoc } from "/fb.js";
-import { collection, addDoc, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { collection, addDoc, getDocs, deleteDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const maps = {}; // id ćwiczenia -> { owner, lk }, zapamiętane przy odczycie linku przez ucznia
 const CH = 600000; // znaków na kawałek (limit dokumentu to ok. 1 MB)
@@ -100,22 +100,40 @@ export function makeReq(uid) {
       if (!uid) throw new Error("Brak logowania");
       const head = doc(db, "panels", uid);
       if (method === "PUT") {
+        // Zapis w jednej transakcji: wszystkie kawałki i nagłówek naraz.
+        // /panel/<klucz>/<upd> – zapisz tylko, jeśli w chmurze nadal jest wersja <upd> (inaczej "conflict": panel najpierw dołączy zmiany).
+        const base = seg.length > 2 ? +seg[2] : null;
+        if (!(+body.upd)) body.upd = Date.now();
         const s = JSON.stringify(body);
         const n = Math.max(1, Math.ceil(s.length / CH));
-        for (let i = 0; i < n; i++) await setDoc(doc(db, "panels", uid, "chunks", String(i)), { s: s.slice(i * CH, (i + 1) * CH) });
-        await setDoc(head, { n, upd: +body.upd || Date.now() });
+        const v = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        const upd = +body.upd || Date.now();
+        await runTransaction(db, async tx => {
+          if (base !== null && !isNaN(base)) {
+            const h = await tx.get(head);
+            const cur = h.exists() ? (+h.data().upd || 0) : 0;
+            if (cur !== base) throw new Error("conflict");
+          }
+          for (let i = 0; i < n; i++) tx.set(doc(db, "panels", uid, "chunks", String(i)), { s: s.slice(i * CH, (i + 1) * CH), v });
+          tx.set(head, { n, upd, v });
+        });
         return body;
       }
-      const h = await getDoc(head);
-      if (!h.exists()) return null;
-      const n = h.data().n || 1;
-      let s = "";
-      for (let i = 0; i < n; i++) {
-        const c = await getDoc(doc(db, "panels", uid, "chunks", String(i)));
-        if (!c.exists()) return null;
-        s += c.data().s;
+      // Odczyt: wszystkie kawałki muszą pochodzić z tej samej wersji (inaczej czytamy jeszcze raz).
+      for (let a = 0; a < 6; a++) {
+        const h = await getDoc(head);
+        if (!h.exists()) return null;
+        const n = h.data().n || 1, v = h.data().v;
+        let s = "", ok = true;
+        for (let i = 0; i < n; i++) {
+          const c = await getDoc(doc(db, "panels", uid, "chunks", String(i)));
+          if (!c.exists() || (v && c.data().v !== v)) { ok = false; break; }
+          s += c.data().s;
+        }
+        if (ok) { try { return JSON.parse(s); } catch (e) { if (v) throw e; } }
+        await new Promise(r => setTimeout(r, 300 + a * 300));
       }
-      return JSON.parse(s);
+      throw new Error("Panel w chmurze jest właśnie zapisywany. Spróbuj za chwilę.");
     }
     throw new Error("Nieznana ścieżka " + path);
   };
