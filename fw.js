@@ -7,6 +7,7 @@ import { collection, addDoc, getDocs, deleteDoc, runTransaction } from "https://
 
 const maps = {}; // id ćwiczenia -> { owner, lk }, zapamiętane przy odczycie linku przez ucznia
 const CH = 600000; // znaków na kawałek (limit dokumentu to ok. 1 MB)
+const CHX = 450000; // kawałek ćwiczenia pod linkiem (bezpiecznie poniżej 1 MB także przy polskich znakach)
 
 export function makeReq(uid) {
   return async function req(path, method, body) {
@@ -16,14 +17,34 @@ export function makeReq(uid) {
       const ref = doc(db, "ex", seg[1]);
       if (method === "PUT") {
         if (!uid) throw new Error("Brak logowania");
-        await setDoc(ref, { owner: uid, p: JSON.stringify(body), at: serverTimestamp() });
+        const s = JSON.stringify(body);
+        if (s.length <= CHX) { await setDoc(ref, { owner: uid, p: s, at: serverTimestamp() }); return body; }
+        // Duże ćwiczenie (np. plansza ze zdjęciami): dzielimy na kawałki ex/<id>/c/<nr>.
+        const n = Math.ceil(s.length / CHX);
+        if (n > 20) throw new Error("Ćwiczenie jest za duże (ponad 9 MB). Zmniejsz albo usuń część zdjęć.");
+        const v = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+        // W głównym dokumencie zostaje krótki opis (id, rodzaj, tytuł), treść jest w kawałkach.
+        const meta = JSON.stringify({ i: body.i, k: body.k, t: body.t, md: body.md, ch: n });
+        await setDoc(ref, { owner: uid, p: meta, at: serverTimestamp(), n, v });
+        for (let i = 0; i < n; i++) await setDoc(doc(db, "ex", seg[1], "c", String(i)), { owner: uid, p: s.slice(i * CHX, (i + 1) * CHX), v });
         return body;
       }
       try {
-        const s = await getDoc(ref);
-        if (!s.exists()) return null;
-        const o = JSON.parse(s.data().p);
-        if (o && o.i) maps[o.i] = { owner: s.data().owner, lk: seg[1] };
+        let o = null, own = null;
+        for (let a = 0; a < 5 && o === null; a++) {
+          const s = await getDoc(ref);
+          if (!s.exists()) return null;
+          const d = s.data(); own = d.owner;
+          let txt = d.n ? "" : d.p, ok = true;
+          for (let i = 0; i < (+d.n || 0); i++) {
+            const c = await getDoc(doc(db, "ex", seg[1], "c", String(i)));
+            if (!c.exists() || c.data().v !== d.v) { ok = false; break; }
+            txt += c.data().p;
+          }
+          if (ok) o = JSON.parse(txt); else await new Promise(r => setTimeout(r, 400 + a * 400));
+        }
+        if (o === null) throw new Error("Ćwiczenie jest właśnie aktualizowane. Odśwież stronę za chwilę.");
+        if (o && o.i) maps[o.i] = { owner: own, lk: seg[1] };
         return o;
       } catch (e) {
         if (e && e.code === "permission-denied") throw new Error("inactive");
