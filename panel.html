@@ -2908,34 +2908,15 @@ html.bdemb #app{padding-top:96px!important}
 .bdover{background:radial-gradient(circle,#450a0ad9,#0b1020f2)}.bdovc{text-align:center;color:#fff;max-width:440px;padding:30px;border-radius:28px;background:#1f2937;box-shadow:0 30px 80px -20px #000;animation:bdevpop .5s cubic-bezier(.2,1.4,.4,1)}.bdovh{width:96px;height:96px;margin:0 auto 10px;display:grid;place-items:center;border-radius:50%;background:#7f1d1d;animation:bdovb 1s ease-in-out infinite}.bdovh .bdi{width:56px;height:56px;color:#fca5a5}@keyframes bdovb{50%{transform:scale(1.1)}}
 /* duży ekran (rzutnik, tablica) */
 html.bdbig body{overflow:hidden}
-html.bdbig .bdg{position:fixed!important;inset:0;z-index:1000;border-radius:0!important;padding:14px 18px!important;display:flex;flex-direction:column;background:var(--bg,#0b1020)}
+html.bdbig .bdg{position:fixed!important;inset:0;z-index:1990;border-radius:0!important;padding:14px 18px!important;display:flex;flex-direction:column;background:var(--bg,#0b1020)}
 html.bdbig .bdmain{flex:1;min-height:0;display:flex}html.bdbig .bdview{flex:1;height:auto!important;min-height:0}
 html.bdbig .bdhud{font-size:20px;gap:12px}html.bdbig .bdst{font-size:20px;padding:9px 16px}html.bdbig .bdmeav{width:48px;height:48px}html.bdbig .bdme b{font-size:22px}
 html.bdbig .bdnext{font-size:24px;padding:16px 40px}html.bdbig .bdnexti{font-size:19px}html.bdbig .bdib{width:52px;height:52px}
 html.bdbig .bdsht{font-size:20px;width:min(1200px,92vw)!important}html.bdbig .bdsht .btn{font-size:20px}html.bdbig .bdban{transform:scale(1.25);transform-origin:top center}
 @media(min-width:1500px){.bdhud{font-size:17px}.bdst{font-size:17px}.bdnext{font-size:20px;padding:15px 36px}.bdsht{font-size:18px}.bdview{height:72vh}}
 /* zdarzenia losowe */
-.bdev{position:fixed;inset:0;z-index:2300;display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;transition:opacity .35s}.bdev.on{opacity:1}
-.bdevsky{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,var(--s1),var(--s2) 45%,var(--s3));opacity:.94}
-.bdevrays{position:absolute;left:50%;top:45%;width:1400px;height:1400px;margin:-700px 0 0 -700px;background:repeating-conic-gradient(#fff1 0 8deg,transparent 8deg 18deg);animation:bdevrot 30s linear infinite;pointer-events:none}@keyframes bdevrot{to{transform:rotate(360deg)}}
-.bdev.lose .bdevsky{animation:bdevred .6s}@keyframes bdevred{30%{filter:brightness(1.4) hue-rotate(-40deg) saturate(2)}}
-.bdevcard{position:relative;width:min(760px,100%);max-height:calc(100dvh - 28px);overflow:auto;padding:22px 22px 20px;border-radius:30px;background:color-mix(in srgb,var(--card,#fff) 94%,transparent);color:var(--ink,#111827);text-align:center;box-shadow:0 40px 90px -20px #000e,0 0 0 4px #fff3;animation:bdevpop .55s cubic-bezier(.2,1.4,.4,1)}
 @keyframes bdevpop{from{transform:translateY(40px) scale(.85);opacity:0}}
-.bdev.lose .bdevcard{animation:bdevshk .5s}@keyframes bdevshk{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
-.bdevtag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:repeating-linear-gradient(45deg,#fde047 0 14px,#facc15 14px 28px);color:#422006;font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:13px;box-shadow:0 6px 16px -6px #000a;animation:bdevtag 1.2s ease-in-out infinite}.bdevtag .bdi{width:18px;height:18px}@keyframes bdevtag{50%{transform:scale(1.06) rotate(-2deg)}}
-.bdevcard h2{margin:10px 0 4px;font-size:clamp(26px,3.2vw,40px);letter-spacing:-.01em}.bdevq{margin:0 0 8px;font-size:clamp(16px,1.6vw,21px);font-weight:700;opacity:.85}
-.bdevhelp{margin:10px 0 0;font-weight:700;font-size:clamp(15px,1.4vw,19px)}
 .bdevbar{height:12px;margin:12px auto 0;width:min(520px,90%);border-radius:99px;background:#0002;overflow:hidden}.bdevbar i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#ef4444,#f59e0b,#22c55e)}
-.bdevstage{position:relative;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
-.bdevarena{position:relative;width:min(420px,90%);aspect-ratio:1.1}.bdevarena.sm{width:min(220px,60%)}.bdevsvg{width:100%;height:100%;overflow:visible}
-.bdevbeast{animation:bdevin .7s cubic-bezier(.2,1.5,.4,1) both;transform-origin:0 90px}@keyframes bdevin{from{transform:translateY(120px) scale(.4);opacity:0}}
-.bdevhead{animation:bdevbob 1.6s ease-in-out infinite;transform-origin:0 40px}@keyframes bdevbob{50%{transform:translateY(-6px) rotate(2deg)}}
-.bdeveye{animation:bdevblink 3.2s infinite;transform-origin:0 -10px}@keyframes bdevblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-.bdevjaw{animation:bdevjaw .9s ease-in-out infinite;transform-origin:0 30px}@keyframes bdevjaw{50%{transform:scaleY(1.25)}}
-.bdevtongue{animation:bdevtg .5s ease-in-out infinite;transform-origin:0 22px}@keyframes bdevtg{50%{transform:scaleY(.4)}}
-.bdevarena.lunge .bdevsvg{animation:bdevlunge 2.6s ease-in forwards}@keyframes bdevlunge{to{transform:scale(1.35)}}
-.bdevarena.bite .bdevsvg{animation:bdevbite .5s ease-in forwards}@keyframes bdevbite{to{transform:scale(2.2) translateY(20px);opacity:.9}}
-.bdevarena.flee .bdevsvg{animation:bdevflee .8s ease-in forwards}@keyframes bdevflee{30%{transform:translateY(-14px) rotate(-6deg)}to{transform:translateX(160%) rotate(20deg);opacity:0}}
 .bdevtgt{position:absolute;width:78px;height:78px;margin:-39px 0 0 -39px;border:0;padding:0;background:none;cursor:crosshair;animation:bdevtgt .35s cubic-bezier(.2,1.6,.4,1) both,bdevtgp .8s .35s ease-in-out infinite;filter:drop-shadow(0 4px 8px #0008)}.bdevtgt svg{width:100%;height:100%}
 @keyframes bdevtgt{from{transform:scale(0) rotate(-90deg)}}@keyframes bdevtgp{50%{transform:scale(1.12)}}.bdevtgt.hit{animation:bdevhit .35s forwards}@keyframes bdevhit{to{transform:scale(1.8);opacity:0}}
 .bdevopts{display:grid;gap:10px;width:min(560px,100%)}.bdevopts.n4{grid-template-columns:repeat(4,1fr)}
@@ -2983,6 +2964,54 @@ html.bdbig .bdsht{font-size:20px;width:min(1200px,92vw)!important}html.bdbig .bd
 .bdev.th-sp .bdevsink,.bdev.th-sp .bdevgap,.bdev.th-sp .bdevrope,.bdev.th-sp .bdevrain{background:radial-gradient(circle at 70% 20%,#4c1d95,#0f172a 70%)!important}
 .bdevtot{background:radial-gradient(circle at 50% 30%,var(--s1),#0f172a 80%)}
 .bddice [hidden],.bdev [hidden]{display:none!important}
+
+/* v44b: zdarzenia na planszy – stwór wchodzi na planszę */
+.bdev{position:fixed;inset:0;z-index:2300;display:flex;align-items:center;justify-content:center;overflow:hidden}
+@keyframes bdevpop{from{transform:translateY(40px) scale(.85);opacity:0}}
+.bdevdim{position:absolute;inset:0;background:radial-gradient(circle at 50% 52%,#0000 0,#0005 40%,#000b 100%);opacity:0;transition:opacity .6s}.bdev.on .bdevdim{opacity:1}
+.bdev.lose .bdevdim{animation:bdevred .8s}@keyframes bdevred{25%{background-color:#dc262666}}
+.bdev.win .bdevdim{animation:bdevgold .8s}@keyframes bdevgold{25%{background-color:#facc1533}}
+.bdevact{--sz:min(50vh,52vw,460px);position:absolute;left:50%;top:50%;width:var(--sz);height:var(--sz);margin:calc(var(--sz)/-2) 0 0 calc(var(--sz)/-2);z-index:1;pointer-events:none;transition:left .7s cubic-bezier(.3,1.2,.4,1),top .7s cubic-bezier(.3,1.2,.4,1),transform .7s cubic-bezier(.3,1.2,.4,1),opacity .6s}
+.bdevmove,.bdevgrow{position:relative;width:100%;height:100%}.bdevsvg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 26px 30px #000b)}
+.bdev.on .e-snake .bdevmove{animation:evSnake 1.75s cubic-bezier(.35,.6,.3,1) both}
+@keyframes evSnake{0%{transform:translate(-75vw,34vh) scale(.22) rotate(-10deg)}14%{transform:translate(-60vw,30vh) scale(.24) rotate(10deg)}28%{transform:translate(-46vw,27vh) scale(.26) rotate(-10deg)}42%{transform:translate(-32vw,23vh) scale(.29) rotate(10deg)}56%{transform:translate(-18vw,17vh) scale(.33) rotate(-8deg)}68%{transform:translate(-6vw,10vh) scale(.38) rotate(4deg)}80%{transform:translate(0,2vh) scale(.5) rotate(0)}90%{transform:scale(1.3)}95%{transform:scale(.94)}100%{transform:none}}
+.bdev.on .e-snake .bdevgrow{animation:evWig .22s ease-in-out 7 alternate}@keyframes evWig{to{transform:skewX(10deg) scaleY(.9)}}
+.bdev.on .e-tiger .bdevmove{animation:evLeap 1.75s cubic-bezier(.35,.6,.3,1) both}
+@keyframes evLeap{0%{transform:translate(75vw,25vh) scale(.25)}25%{transform:translate(48vw,20vh) scale(.3)}45%{transform:translate(26vw,-22vh) scale(.42) rotate(-18deg)}70%{transform:translate(0,4vh) scale(.6) rotate(6deg)}84%{transform:scale(1.32)}93%{transform:scale(.94)}100%{transform:none}}
+.bdev.on .e-wolf .bdevmove{animation:evRun 1.75s cubic-bezier(.35,.6,.3,1) both}
+@keyframes evRun{0%{transform:translate(-75vw,22vh) scale(.25)}20%{transform:translate(-55vw,16vh) scale(.28)}30%{transform:translate(-45vw,20vh) scale(.3)}45%{transform:translate(-28vw,12vh) scale(.34)}55%{transform:translate(-18vw,16vh) scale(.38)}70%{transform:translate(-4vw,6vh) scale(.48)}84%{transform:scale(1.3)}93%{transform:scale(.94)}100%{transform:none}}
+.bdev.on .e-alien .bdevmove{animation:evDrop 1.75s cubic-bezier(.35,.6,.3,1) both}
+@keyframes evDrop{0%{transform:translate(0,-75vh) scale(.25) rotate(20deg)}35%{transform:translate(-14vw,-30vh) scale(.32) rotate(-12deg)}60%{transform:translate(8vw,-6vh) scale(.42) rotate(8deg)}80%{transform:translate(0,0) scale(.55)}88%{transform:scale(1.3)}94%{transform:scale(.94)}100%{transform:none}}
+.bdev.on .e-alien .bdevact::before{content:"";position:absolute;left:20%;right:20%;top:-120vh;bottom:30%;background:linear-gradient(#a5f3fc00,#a5f3fc55);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);animation:evBeam 1.8s both}@keyframes evBeam{0%,70%{opacity:1}100%{opacity:0}}
+.bdev.on .e-robot .bdevmove{animation:evStomp 1.75s cubic-bezier(.35,.6,.3,1) both}
+@keyframes evStomp{0%{transform:translate(0,75vh) scale(.3)}30%{transform:translate(-10vw,40vh) scale(.34)}40%{transform:translate(-10vw,44vh) scale(.34)}60%{transform:translate(6vw,16vh) scale(.42)}70%{transform:translate(6vw,20vh) scale(.42)}82%{transform:scale(.6)}90%{transform:scale(1.3)}95%{transform:scale(.94)}100%{transform:none}}
+.bdev.go .bdevgrow{animation:evBob 1.3s ease-in-out infinite alternate}@keyframes evBob{to{transform:translateY(-10px) rotate(2deg)}}
+.bdev.park .bdevact{left:16%;top:74%;transform:scale(.55)}.bdev.top .bdevact{top:23%;transform:scale(.6)}
+@media(max-width:700px){.bdev.park .bdevact{left:20%;top:84%;transform:scale(.45)}.bdev.top .bdevact{top:20%;transform:scale(.5)}}
+.bdevact.lunge .bdevgrow{animation:evLunge 2.8s ease-in forwards}@keyframes evLunge{to{transform:scale(1.4)}}
+.bdevact.bite{transition:transform .35s ease-in,opacity .5s .4s!important;transform:scale(2.8)!important;opacity:0}
+.bdevact.flee{transition:transform .9s ease-in,opacity .8s!important;transform:translate(85vw,-15vh) rotate(25deg) scale(.5)!important;opacity:0}
+.bdev.stay .bdevact{pointer-events:auto}
+.bdevui{position:relative;z-index:2;width:min(780px,94vw);display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;transform:translateY(24px);transition:opacity .45s,transform .45s;pointer-events:none;color:#fff;text-align:center}
+.bdev.go .bdevui{opacity:1;transform:none}.bdev.go .bdevui>*{pointer-events:auto}.bdev.go .bdevttl{pointer-events:none!important}
+.bdev.stay .bdevui{height:94dvh;justify-content:space-between}.bdev.top .bdevui{margin-top:30vh}
+.bdevttl b{display:block;font-size:clamp(40px,6.5vw,84px);line-height:1;font-weight:900;color:#fff;-webkit-text-stroke:2px #0009;paint-order:stroke;text-shadow:0 6px 0 #0007,0 0 40px var(--s1);transform:rotate(-3deg);animation:evTtl .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes evTtl{from{transform:scale(2.4) rotate(-12deg);opacity:0}}
+.bdevttl span{display:inline-block;margin-top:10px;padding:7px 18px;border-radius:999px;background:#000b;font-weight:800;font-size:clamp(15px,1.7vw,21px)}
+.bdevhelp{color:#fff;font-weight:800;font-size:clamp(15px,1.5vw,20px);text-shadow:0 2px 8px #000}
+.bdevstage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%}
+.bdevres{background:#0f172aeb;color:#fff;padding:20px 28px;border-radius:26px;box-shadow:0 30px 70px -20px #000}
+.bdshake{animation:evShake .45s}@keyframes evShake{20%{transform:translate(-10px,6px)}40%{transform:translate(9px,-7px)}60%{transform:translate(-7px,-4px)}80%{transform:translate(5px,5px)}}
+.bdevtot{background:radial-gradient(circle at 50% 30%,var(--s1),#0f172a 80%)}
+
+/* v44b: plansza na całe okno */
+html.bdfull .bdg{position:fixed!important;inset:0;z-index:1990;border-radius:0!important;padding:10px 12px!important;display:flex;flex-direction:column;background:var(--bg,#0b1020)}
+html.bdfull .bdg .bdmain{flex:1;min-height:0;display:flex}html.bdfull .bdg .bdview{flex:1;height:auto!important;min-height:0}
+html.bdfull:has(.bdg) body{overflow:hidden}
+html.bdfull .bdact{margin-top:8px}
+.bdsvg.baked .bdbake image{image-rendering:auto}
+html.bdfull:has(.bdg) #gr,html.bdfull:has(.bdg) #accbar,html.bdfull:has(#app #bda .bdg) #app>.hero{visibility:hidden!important}
+html.bdfull:has(#app .bdg) #app{position:relative;z-index:1990}
 </style>
 </head>
 <body>
@@ -9913,7 +9942,7 @@ function bdAmb(L,th,T,R){const W=L.W,H=L.H;let a='',lo='';
 /* pole planszy */
 function bdField(f,i,p,st,T){const cur=st&&st.cur===i,dn=st&&(f.t==='k'?st.done.has(f.k):f.t==='b'&&st.used.has(i)),nx=st&&st.next===i;
   const pl=T.plat,big=f.t==='s'||f.t==='f',rx=big?44:34,ry=rx*.42;let cls='bdf',top='',badge='';
-  const plat=c=>`<ellipse class="bdfsh" cy="${ry*.8}" rx="${rx+8}" ry="${ry+6}" fill="#0005" filter="url(#bdsoft)"/><path d="M${-rx} 0v9a${rx} ${ry} 0 0 0 ${2*rx} 0v-9" fill="${pl[2]}"/><ellipse rx="${rx}" ry="${ry}" fill="${pl[0]}" stroke="${pl[1]}" stroke-width="2"/><ellipse rx="${rx-9}" ry="${ry-4}" fill="none" stroke="${c}" stroke-width="3.500" opacity=".9"/>`;
+  const plat=c=>`<ellipse class="bdfsh" cy="${ry*.8}" rx="${rx+8}" ry="${ry+6}" fill="#0003"/><path d="M${-rx} 0v9a${rx} ${ry} 0 0 0 ${2*rx} 0v-9" fill="${pl[2]}"/><ellipse rx="${rx}" ry="${ry}" fill="${pl[0]}" stroke="${pl[1]}" stroke-width="2"/><ellipse rx="${rx-9}" ry="${ry-4}" fill="none" stroke="${c}" stroke-width="3.500" opacity=".9"/>`;
   if(f.t==='s'){cls+=' bdfs';top=plat('#22c55e')+`<path d="M-4 0V-88" stroke="#475569" stroke-width="4" stroke-linecap="round"/><circle cy="-90" r="4.500" fill="#facc15"/><path class="bdflagw" d="M-2-86q18-8 38 0q-9 10 2 20q-20-8-40 0z" fill="#22c55e" stroke="#15803d" stroke-width="1.500"/>`}
   else if(f.t==='f'){cls+=' bdff';top=plat('#f59e0b')+`<g transform="translate(0 -40)"><g class="bdspin" opacity=".5">${Array.from({length:12},(x,k)=>`<path transform="rotate(${k*30})" d="M0-30L-7-72H7Z" fill="#fde68a"/>`).join('')}</g></g><rect x="-52" y="-74" width="12" height="76" rx="3" fill="${pl[1]}" stroke="${pl[2]}" stroke-width="2"/><rect x="40" y="-74" width="12" height="76" rx="3" fill="${pl[1]}" stroke="${pl[2]}" stroke-width="2"/><path d="M-54-74Q0-104 54-74v14Q0-90-54-60z" fill="url(#bdchk)" stroke="#1f2937" stroke-width="2"/>${[-34,-12,12,34].map((x,k)=>`<path class="bdbob" style="animation-delay:${k*.2}s" d="M${x-6} ${-82+Math.abs(x)*.35}h12l-6 12z" fill="${['#ef4444','#3b82f6','#22c55e','#f59e0b'][k]}"/>`).join('')}<g transform="translate(0 -40)" class="bdbob"><circle r="26" fill="#f59e0b" stroke="#fff" stroke-width="3.500"/><circle r="26" fill="url(#bdhl)"/>${bdIG('trophy',30,'#fff',2.4)}</g>`}
   else if(f.t==='b'){cls+=' bdfb'+(dn?' used':'');const pk=st&&st.peek&&st.peek.get(i),gc=[['#ef4444','#991b1b'],['#3b82f6','#1e3a8a'],['#a855f7','#581c87'],['#10b981','#065f46']][(f.bi||0)%4];
@@ -9937,7 +9966,7 @@ function bdSVG(L,th,F,st,mini){const T=BD_TH[th]||BD_TH.jg,R=bdRng(9);
   const prog=st&&L.F[st.cur]?L.F[st.cur].d:0;
   const trail=`<path class="bdtrg" d="${L.d}" stroke="#fde047" stroke-width="18" opacity=".28" stroke-dasharray="${prog.toFixed(0)} ${Math.ceil(L.len+50)}"/><path class="bdtr" d="${L.d}" stroke="#fde047" stroke-width="6" stroke-dasharray="${prog.toFixed(0)} ${Math.ceil(L.len+50)}"/>`;
   const fs=F.map((f,i)=>L.F[i]?bdField(f,i,L.F[i],st,T):'').join('');const AM=mini?['','']:bdAmb(L,th,T,R);
-  return `<svg class="bdsvg th-${th}" viewBox="0 0 ${L.W} ${L.H}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${defs}<g class="bdgr">${g}</g><g fill="none" stroke-linecap="round" stroke-linejoin="round">${U.join('')}</g><g class="bddeco">${dg}</g><g fill="none" stroke-linecap="round" stroke-linejoin="round">${Tp.join('')}${trail}</g>${AM[0]}<g class="bdfields">${fs}</g><g class="bdfx"></g><g class="bdpawn" transform="translate(-999 -999)"></g><g class="bdambw">${AM[1]}</g></svg>`}
+  return `<svg class="bdsvg th-${th}" viewBox="0 0 ${L.W} ${L.H}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${defs}<g class="bdgr">${g}</g><g class="bdst" fill="none" stroke-linecap="round" stroke-linejoin="round">${U.join('')}</g><g class="bddeco">${dg}</g><g class="bdst" fill="none" stroke-linecap="round" stroke-linejoin="round">${Tp.join('')}</g><g fill="none" stroke-linecap="round" stroke-linejoin="round">${trail}</g><g class="bdlo">${AM[0]}</g><g class="bdfields">${fs}</g><g class="bdfx"></g><g class="bdpawn" transform="translate(-999 -999)"></g><g class="bdambw">${AM[1]}</g></svg>`}
 /* pola: start, zadania przeplecione niespodziankami, meta */
 function bdFields(n,gifts,traps,seed){const R=bdRng(seed*13+5);const B=gifts+traps;const F=[{t:'s'}];
   const slots=[];for(let j=0;j<B;j++)slots.push(Math.min(n,Math.max(1,Math.round((j+1)*n/(B+1)+(R()-.5)))));
@@ -10145,29 +10174,32 @@ function bdEvent(o){/* o: th, P, R, lives(bool), done(res) – res: {coins, life
   const m=document.createElement('div');m.className='bdev th-'+o.th+' k-'+kind;m.style.setProperty('--s1',D.sky[0]);m.style.setProperty('--s2',D.sky[1]);m.style.setProperty('--s3',D.sky[2]);
   const TITLES={aim:['Atak!',D.bn+' atakuje!'],choice:['Decyzja',D.ch.q],mash:['Ucieczka',D.hzs],seq:['Zagadka',D.tot+' pokazuje znaki'],timing:['Wielki skok','Przeskocz '+D.gap+'!'],catch:['Deszcz skarbów','Łap '+D.itn+'!'],hide:['W ukryciu',D.bn+' chowa się '+D.hide],paths:['Rozdroże','Którą drogę wybierasz?'],hold:['Rzut liną','Przerzuć linę na drugą stronę!'],math:['Zamek z szyfrem','Skrzynia skarbów ma szyfr']};
   const tt=TITLES[kind];
-  m.innerHTML=`<div class="bdevsky"></div><div class="bdevrays"></div><div class="bdevcard"><div class="bdevtag"><span>${bdI('bolt')}</span>Zdarzenie losowe</div><h2>${esc(tt[0])}</h2><p class="bdevq">${esc(tt[1])}</p><div class="bdevstage" id="bdevst"></div><div class="bdevhelp" id="bdevh"></div><div class="bdevbar" id="bdevbar" hidden><i></i></div><div class="bdevres" id="bdevres" hidden></div></div>`;
+  const AB=kind==='choice'&&o.th==='jg'?'snake':D.beast;
+  m.innerHTML=`<div class="bdevdim"></div><div class="bdevact e-${AB}"><div class="bdevmove"><div class="bdevgrow"><svg class="bdevsvg" viewBox="-110 -125 220 230">${BDEV_ART[AB]()}</svg></div></div></div><div class="bdevui"><div class="bdevttl"><b>${esc(tt[0])}</b><span>${esc(tt[1])}</span></div><div class="bdevstage" id="bdevst"></div><div class="bdevhelp" id="bdevh"></div><div class="bdevbar" id="bdevbar" hidden><i></i></div><div class="bdevres" id="bdevres" hidden></div></div>`;
   document.body.appendChild(m);requestAnimationFrame(()=>m.classList.add('on'));try{beep('bad')}catch(e){}
+  const act=m.querySelector('.bdevact');let rumble=0;try{if(!window.__vmute){__ac=__ac||new (window.AudioContext||window.webkitAudioContext)();const c=__ac,os=c.createOscillator(),g=c.createGain(),t0=c.currentTime;os.type='sawtooth';os.frequency.setValueAtTime(70,t0);os.frequency.linearRampToValueAtTime(160,t0+1.4);g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(.05,t0+.3);g.gain.exponentialRampToValueAtTime(.0001,t0+1.6);os.connect(g);g.connect(c.destination);os.start(t0);os.stop(t0+1.7)}}catch(e){}
   const st=m.querySelector('#bdevst'),help=m.querySelector('#bdevh'),bar=m.querySelector('#bdevbar');let over=false,timers=[],raf=0;
   const later=(f,ms)=>{const t=setTimeout(()=>{if(!over||f.force)f()},ms);timers.push(t);return t};
   const timeBar=(ms,onEnd)=>{bar.hidden=false;const i=bar.querySelector('i');i.style.transition='none';i.style.width='100%';void i.offsetWidth;i.style.transition=`width ${ms}ms linear`;i.style.width='0%';return later(()=>{if(!over)onEnd()},ms)};
   const fin=(ok,coins,msg,danger)=>{if(over)return;over=true;timers.forEach(clearTimeout);cancelAnimationFrame(raf);bar.hidden=true;
     let life=0;if(!ok&&danger){if(o.P.shield){o.P.shield=0;msg+=' Tarcza Cię ochroniła!';coins=0}else if(o.lives){life=1;coins=0}}
-    m.classList.add(ok?'win':'lose');try{beep(ok?'win':'bad')}catch(e){}if(ok){try{confetti(TE(),20)}catch(e){}}
+    m.classList.add(ok?'win':'lose');if(!act.classList.contains('bite')&&!act.classList.contains('flee'))act.classList.add(ok?'flee':'bite');try{beep(ok?'win':'bad')}catch(e){}if(ok){try{confetti(TE(),20)}catch(e){}}
     const res=m.querySelector('#bdevres');res.hidden=false;
     res.innerHTML=`<div class="bdevri">${bdI(ok?'star':life?'heart':'x')}</div><b>${ok?'Udało się!':'Nie tym razem!'}</b><p>${esc(msg)}</p><div class="bdevrw">${coins>0?`<span class="g">${bdI('coin')}+${coins}</span>`:coins<0?`<span class="b">${bdI('coin')}${coins}</span>`:''}${life?`<span class="b">${bdI('heart')}−1 życie</span>`:''}</div><button class="btn p" id="bdevok"><span>Dalej</span>${bdI('next')}</button>`;
     const ok2=m.querySelector('#bdevok');ok2.focus();ok2.onclick=()=>{m.classList.remove('on');setTimeout(()=>m.remove(),350);o.done({ok,coins,life,msg})}};
   const pen=()=>-(20+Math.floor(R()*3)*5);
-  const beast=a=>`<svg class="bdevsvg" viewBox="-110 -125 220 230">${BDEV_ART[a||D.beast]()}</svg>`;
+  const run=()=>{
+  m.classList.add('go',kind==='aim'?'stay':kind==='choice'?'top':'park');
   /* 1. refleks: trzy celowniki */
-  if(kind==='aim'){st.innerHTML=`<div class="bdevarena">${beast()}</div>`;help.textContent='Kliknij szybko wszystkie 3 celowniki!';const ar=st.querySelector('.bdevarena');let left=3;
-    later(()=>{ar.classList.add('lunge');for(let k=0;k<3;k++){const b=document.createElement('button');b.type='button';b.className='bdevtgt';b.style.left=(14+R()*72)+'%';b.style.top=(12+R()*66)+'%';b.style.animationDelay=(k*.08)+'s';b.innerHTML='<svg viewBox="-30 -30 60 60"><circle r="24" fill="#ef444433" stroke="#ef4444" stroke-width="4"/><circle r="12" fill="none" stroke="#fff" stroke-width="3"/><path d="M0-30v14M0 16v14M-30 0h14M16 0h14" stroke="#ef4444" stroke-width="4"/><circle r="4" fill="#ef4444"/></svg>';
-      b.onclick=()=>{if(over||b.disabled)return;b.disabled=true;b.classList.add('hit');try{blipEv(1)}catch(e){}left--;if(!left){ar.classList.add('flee');fin(true,40+Math.floor(R()*3)*10,D.bn+' ucieka z podkulonym ogonem!')}};ar.appendChild(b)}
-      timeBar(2600,()=>{ar.classList.add('bite');fin(false,pen(),D.bn+' był szybszy.',1)})},700)}
+  if(kind==='aim'){help.textContent='Kliknij szybko wszystkie 3 celowniki!';const ar=act.querySelector('.bdevgrow');let left=3;
+    later(()=>{act.classList.add('lunge');for(let k=0;k<3;k++){const b=document.createElement('button');b.type='button';b.className='bdevtgt';b.style.left=(14+R()*72)+'%';b.style.top=(12+R()*66)+'%';b.style.animationDelay=(k*.08)+'s';b.innerHTML='<svg viewBox="-30 -30 60 60"><circle r="24" fill="#ef444433" stroke="#ef4444" stroke-width="4"/><circle r="12" fill="none" stroke="#fff" stroke-width="3"/><path d="M0-30v14M0 16v14M-30 0h14M16 0h14" stroke="#ef4444" stroke-width="4"/><circle r="4" fill="#ef4444"/></svg>';
+      b.onclick=()=>{if(over||b.disabled)return;b.disabled=true;b.classList.add('hit');try{blipEv(1)}catch(e){}left--;if(!left){act.classList.add('flee');fin(true,40+Math.floor(R()*3)*10,D.bn+' ucieka z podkulonym ogonem!')}};ar.appendChild(b)}
+      timeBar(2800,()=>{act.classList.add('bite');fin(false,pen(),D.bn+' był szybszy.',1)})},250)}
   /* 2. decyzja */
-  else if(kind==='choice'){st.innerHTML=`<div class="bdevarena sm">${beast(o.th==='jg'?'snake':'')}</div><div class="bdevopts">${D.ch.o.map((x,i)=>[x,i]).sort(()=>R()-.5).map(([x,i])=>`<button type="button" class="bdevopt" data-q="${x[1]}"><span>${'ABC'[i]}</span>${esc(x[0])}</button>`).join('')}</div>`;
+  else if(kind==='choice'){st.innerHTML=`<div class="bdevopts">${D.ch.o.map((x,i)=>[x,i]).sort(()=>R()-.5).map(([x,i])=>`<button type="button" class="bdevopt" data-q="${x[1]}"><span>${'ABC'[i]}</span>${esc(x[0])}</button>`).join('')}</div>`;
     st.querySelectorAll('.bdevopt').forEach((b,i)=>{b.querySelector('span').textContent='ABC'[i]});help.textContent='Wybierz, co robisz.';
     st.querySelector('.bdevopts').onclick=ev=>{const b=ev.target.closest('.bdevopt');if(!b||over)return;const q=+b.dataset.q;st.querySelectorAll('.bdevopt').forEach(x=>{x.disabled=true;x.classList.add(+x.dataset.q===2?'best':+x.dataset.q===0?'worst':'mid')});b.classList.add('pick');
-      later(()=>{if(q===2)fin(true,50,'Świetna decyzja! Spokój to najlepsza broń.');else if(q===1)fin(true,15,'Udało się, choć było blisko.');else{st.querySelector('.bdevarena').classList.add('bite');fin(false,pen(),'To nie był dobry pomysł…',1)}},700)}}
+      later(()=>{if(q===2)fin(true,50,'Świetna decyzja! Spokój to najlepsza broń.');else if(q===1)fin(true,15,'Udało się, choć było blisko.');else{act.classList.add('bite');fin(false,pen(),'To nie był dobry pomysł…',1)}},700)}}
   /* 3. szybkie klikanie */
   else if(kind==='mash'){const need=14;let n=0;st.innerHTML=`<div class="bdevsink"><div class="bdevpit"></div><div class="bdevpawn" id="bdevpw">${bdPawnSVG(o.P.sh,o.P.ci)}</div></div><div class="bdevmeter"><i id="bdevmt"></i></div><button type="button" class="btn p bdevbig" id="bdevm">${bdI('bolt')}<span>Klikaj!</span></button>`;help.textContent='Klikaj przycisk jak najszybciej: '+need+' razy w 5 sekund!';
     const pw=st.querySelector('#bdevpw'),mt=st.querySelector('#bdevmt');let sink=0;const tick=()=>{if(over)return;sink=Math.min(100,sink+.35);pw.style.transform=`translateY(${(sink-n/need*100*0.9).toFixed(1)}px)`;raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
@@ -10181,7 +10213,7 @@ function bdEvent(o){/* o: th, P, R, lives(bool), done(res) – res: {coins, life
     st.querySelector('.bdevpad').onclick=ev=>{const b=ev.target.closest('.bdevkey');if(!b||b.disabled||over)return;b.classList.remove('pr');void b.offsetWidth;b.classList.add('pr');if(b.dataset.s===seq[pos]){pos++;scr.innerHTML=`<small>${'●'.repeat(pos)}${'○'.repeat(4-pos)}</small>`;try{blipEv(pos)}catch(e){}if(pos===4)fin(true,60,D.tot+' otwiera skrytkę z monetami!')}else{b.classList.add('bad');fin(false,pen(),'Zła kolejność. Skrytka się zatrzasnęła.',0)}}}
   /* 5. wyczucie: zatrzymaj wskaźnik */
   else if(kind==='timing'){const z0=25+R()*45,zw=18;st.innerHTML=`<div class="bdevgap"><div class="bdevcl l"></div><div class="bdevcl r"></div><div class="bdevpawn j" id="bdevpw">${bdPawnSVG(o.P.sh,o.P.ci)}</div></div><div class="bdevslide"><b style="left:${z0}%;width:${zw}%"></b><i id="bdevmk"></i></div><button type="button" class="btn p bdevbig" id="bdevj">${bdI('next')}<span>Skacz!</span></button>`;help.textContent='Kliknij „Skacz!”, gdy wskaźnik będzie w zielonym polu.';
-    const mk=st.querySelector('#bdevmk');let x=0,dir=1,t0=performance.now();const sp=.11;const mv=n=>{if(over)return;const dt=n-t0;t0=n;x+=dir*sp*dt;if(x>=100){x=100;dir=-1}if(x<=0){x=0;dir=1}mk.style.left=x+'%';raf=requestAnimationFrame(mv)};raf=requestAnimationFrame(mv);
+    const mk=st.querySelector('#bdevmk');let x=0,dir=1,t0=performance.now();timeBar(10000,()=>{cancelAnimationFrame(raf);fin(false,pen(),'Za długo się wahasz… Musisz obejść '+D.gap+'.',1)});const sp=.11;const mv=n=>{if(over)return;const dt=n-t0;t0=n;x+=dir*sp*dt;if(x>=100){x=100;dir=-1}if(x<=0){x=0;dir=1}mk.style.left=x+'%';raf=requestAnimationFrame(mv)};raf=requestAnimationFrame(mv);
     st.querySelector('#bdevj').onclick=()=>{if(over)return;cancelAnimationFrame(raf);const okk=x>=z0-1&&x<=z0+zw+1;const pw=st.querySelector('#bdevpw');pw.classList.add(okk?'land':'fall');st.querySelector('#bdevj').disabled=true;setTimeout(()=>fin(okk,okk?45:pen(),okk?'Piękny skok! Jesteś po drugiej stronie.':'Za krótko… Wpadasz i ledwo się wydostajesz.',1),900)}}
   /* 6. łapanie skarbów (zawsze coś zyskasz) */
   else if(kind==='catch'){let got=0;st.innerHTML=`<div class="bdevrain" id="bdevrn"><div class="bdevcnt" id="bdevcn">0</div></div>`;help.textContent='Klikaj spadające '+D.itn+'! Każdy to +5 monet.';const rn=st.querySelector('#bdevrn'),cn=st.querySelector('#bdevcn');
@@ -10199,12 +10231,15 @@ function bdEvent(o){/* o: th, P, R, lives(bool), done(res) – res: {coins, life
   else if(kind==='hold'){const z0=55+R()*25,zw=14;let p=0,hold=false,t0=0;st.innerHTML=`<div class="bdevrope"><div class="bdevcl l"></div><div class="bdevcl r"></div><svg class="bdevrp" id="bdevrp" viewBox="0 0 400 120" preserveAspectRatio="none"><path id="bdevrl" d="M40 90 Q40 90 40 90" stroke="#a16207" stroke-width="6" fill="none" stroke-linecap="round"/><circle id="bdevhk" cx="40" cy="90" r="9" fill="#475569"/></svg></div><div class="bdevslide pw"><b style="left:${z0}%;width:${zw}%"></b><i id="bdevmk" style="left:0"></i></div><button type="button" class="btn p bdevbig" id="bdevh2">${bdI('bolt')}<span>Przytrzymaj</span></button>`;help.textContent='Przytrzymaj przycisk, aż wskaźnik dojdzie do złotego pola, i puść.';
     const mk=st.querySelector('#bdevmk'),btn=st.querySelector('#bdevh2');const loop=n=>{if(!hold||over)return;p=Math.min(100,(n-t0)/16);mk.style.left=p+'%';if(p>=100){release();return}raf=requestAnimationFrame(loop)};
     const release=()=>{if(!hold||over)return;hold=false;cancelAnimationFrame(raf);const okk=p>=z0-1&&p<=z0+zw+1,end=40+p*3.4;const rl=st.querySelector('#bdevrl'),hk=st.querySelector('#bdevhk');rl.setAttribute('d',`M40 90 Q${(40+end)/2} ${okk?-10:20} ${end} ${okk?40:110}`);hk.setAttribute('cx',end);hk.setAttribute('cy',okk?40:110);st.querySelector('.bdevrope').classList.add(okk?'ok':'no');setTimeout(()=>fin(okk,okk?45:pen(),okk?'Hak zaczepił! Przechodzisz po linie.':(p<z0?'Za słabo, lina spadła.':'Za mocno, lina przeleciała.'),1),800)};
-    btn.addEventListener('pointerdown',ev=>{if(over||hold)return;ev.preventDefault();hold=true;t0=performance.now();btn.classList.add('hold');raf=requestAnimationFrame(loop)});['pointerup','pointerleave','pointercancel'].forEach(e=>btn.addEventListener(e,()=>{btn.classList.remove('hold');release()}))}
+    timeBar(12000,()=>{if(!hold)fin(false,pen(),'Za długo… Lina została na ziemi.',1)});btn.addEventListener('pointerdown',ev=>{if(over||hold)return;ev.preventDefault();hold=true;t0=performance.now();btn.classList.add('hold');raf=requestAnimationFrame(loop)});['pointerup','pointerleave','pointercancel'].forEach(e=>btn.addEventListener(e,()=>{btn.classList.remove('hold');release()}))}
   /* 10. szyfr: szybkie liczenie */
   else{const a=3+Math.floor(R()*9),b=2+Math.floor(R()*9),op=R()<.5?'+':'×',ans=op==='+'?a+b:a*b;const opts=[ans];while(opts.length<4){const v=ans+Math.floor(R()*9)-4;if(v>0&&!opts.includes(v))opts.push(v)}opts.sort(()=>R()-.5);
     st.innerHTML=`<div class="bdevlock"><svg viewBox="-60 -70 120 120"><path d="M-26-16v-16a26 26 0 0 1 52 0v16" fill="none" stroke="#94a3b8" stroke-width="10" class="bdevshk"/><rect x="-40" y="-18" width="80" height="62" rx="12" fill="#f59e0b" stroke="#92400e" stroke-width="4"/><circle cy="10" r="9" fill="#92400e"/><rect x="-3" y="12" width="6" height="16" fill="#92400e"/></svg><div class="bdevcode">${a} ${op} ${b} = ?</div></div><div class="bdevopts n4">${opts.map(v=>`<button type="button" class="bdevopt" data-v="${v}">${v}</button>`).join('')}</div>`;help.textContent='Wybierz wynik, zanim skończy się czas!';
     timeBar(7000,()=>fin(false,0,'Czas minął, skrzynia zostaje zamknięta.',0));
     st.querySelector('.bdevopts').onclick=ev=>{const bb=ev.target.closest('.bdevopt');if(!bb||over)return;const okk=+bb.dataset.v===ans;st.querySelectorAll('.bdevopt').forEach(x=>{x.disabled=true;if(+x.dataset.v===ans)x.classList.add('best')});bb.classList.add(okk?'best':'worst');if(okk)st.querySelector('.bdevlock').classList.add('open');later(()=>fin(okk,okk?60:0,okk?'Skrzynia otwarta! W środku błyszczą monety.':'Zły szyfr. Skrzynia ani drgnie.',0),700)}}
+  };
+  later(()=>{const v=document.querySelector('.bdview');if(v){v.classList.add('bdshake');setTimeout(()=>v.classList.remove('bdshake'),500)}m.classList.add('shk')},1500);
+  later(run,1750);
 }
 function blipEv(n){try{if(window.__vmute)return;__ac=__ac||new (window.AudioContext||window.webkitAudioContext)();const c=__ac,o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type='triangle';o.frequency.setValueAtTime(440+(n||1)*70,t);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.06,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.14);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.16)}catch(e){}}
 /* kość do gry */
@@ -10219,6 +10254,20 @@ function bdDice(o){/* o: th, done(n) */const m=document.createElement('div');m.c
   setTimeout(()=>{clearInterval(rattle);m.classList.add('done');const t=m.querySelector('.bddt');t.innerHTML=`Wyrzucasz <b>${n}</b>!`;try{beep('ok')}catch(e){}const g=m.querySelector('#bddgo');g.hidden=false;g.focus();
     const go=()=>{if(m.dataset.x)return;m.dataset.x=1;m.classList.remove('on');setTimeout(()=>m.remove(),300);o.done(n)};g.onclick=go;setTimeout(go,1600)},1500)}
 try{window.bdEvent=bdEvent;window.bdDice=bdDice}catch(e){}
+
+function bdLeave(){const R=document.documentElement;R.classList.remove('bdfull','bdbig');try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+/* wydajność: tło planszy (teren, dekoracje, tory) zamieniane raz na obrazek */
+async function bdBake(svg,L,th){try{
+  if(th==='pn'||!svg||!svg.isConnected)return;const parts=[...svg.querySelectorAll(':scope>.bdgr,:scope>.bdst,:scope>.bddeco')];if(parts.length<3)return;
+  const defs=svg.querySelector(':scope>defs');const M=L.M||0,pad=420,X0=-M-pad,Y0=-M-pad,WW=L.W+2*(M+pad),HH=L.H+2*(M+pad);
+  const body=(defs?defs.outerHTML:'')+parts.map(p=>p.outerHTML).join('');const small=Math.min(screen.width,screen.height)<700;
+  const mk=async(vx,vy,vw,vh,pw,ph)=>{const s=`<svg xmlns="http://www.w3.org/2000/svg" width="${pw}" height="${ph}" viewBox="${vx} ${vy} ${vw} ${vh}" preserveAspectRatio="none">${body}</svg>`;const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);await img.decode();const c=document.createElement('canvas');c.width=pw;c.height=ph;c.getContext('2d').drawImage(img,0,0,pw,ph);const b=await new Promise((ok,no)=>{try{c.toBlob(x=>x?ok(x):no(0),'image/jpeg',.88)}catch(e){no(e)}});c.width=c.height=1;return URL.createObjectURL(b)};
+  const lw=Math.round(Math.min(small?1400:2200,WW*.45));const lo=await mk(X0,Y0,WW,HH,lw,Math.round(lw*HH/WW));
+  const sc=Math.min(2,(small?2600:3600)/Math.max(L.W,L.H));const hi=await mk(0,0,L.W,L.H,Math.round(L.W*sc),Math.round(L.H*sc));
+  if(!svg.isConnected)return;const NS='http://www.w3.org/2000/svg',g=document.createElementNS(NS,'g');g.setAttribute('class','bdbake');
+  const im=(u,x,y,w,h)=>{const e=document.createElementNS(NS,'image');e.setAttribute('href',u);e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('width',w);e.setAttribute('height',h);e.setAttribute('preserveAspectRatio','none');return e};
+  g.appendChild(im(lo,X0,Y0,WW,HH));g.appendChild(im(hi,0,0,L.W,L.H));parts[0].parentNode.insertBefore(g,parts[0]);parts.forEach(p=>p.remove());svg.classList.add('baked')}
+  catch(e){try{console.warn('bdBake',e)}catch(x){}}}
 
 function bdPlay(ex){const tok=window.__bdTok=(window.__bdTok||0)+1;ex=Object.assign({},ex,{bm:''});const DICE=ex.bmv==='d',LIV=Math.max(0,+ex.blv||0),EVF=ex.bev==='0'?0:ex.bev==='m'?5:8;document.querySelectorAll('.bdev,.bddice,.bdembar.fx').forEach(m=>m.remove());
   document.querySelectorAll('.bdm,.bdcoinfly').forEach(m=>m.remove());document.documentElement.classList.remove('bdlock');
@@ -10255,7 +10304,10 @@ function bdPlay(ex){const tok=window.__bdTok=(window.__bdTok||0)+1;ex=Object.ass
           if(mine){exEnd(ex,box,mine.n,+mine.c||0,TOT,sumRows(mine.a?Object.values(mine.a).map(x=>Object.values(x)):[]),'','Ta osoba już przeszła tę planszę. To wynik z pierwszej próby.','🏆',()=>{});return}}catch(e){}g.disabled=false}}
       P=fresh(v,sh,ci);store();beep('win');board(true)}}
   /* ---- plansza i kamera ---- */
-  let L=null,svg=null,wrap=null,busy=false,pd=0;const pw={x:0,y:0,h:0};
+  let L=null,svg=null,wrap=null,busy=false,pd=0,wk=0,bz=0;
+  const wd=setInterval(()=>{if(!alive()){clearInterval(wd);return}const ov=document.querySelector('.bdm,.bdev,.bddice')||document.documentElement.classList.contains('bdemb');
+    document.querySelectorAll('.bdm:not(.on),.bdev:not(.on),.bddice:not(.on)').forEach(x=>{if(x.dataset.st){if(Date.now()-x.dataset.st>2500)x.remove()}else x.dataset.st=Date.now()});
+    if(busy&&!ov&&(!wk||Date.now()-wk>15000)){bz=bz||Date.now();if(Date.now()-bz>6000){busy=false;bz=0;wk=0;try{refresh();hud()}catch(e){}}}else bz=0},1500);const pw={x:0,y:0,h:0};
   const cam={x:0,y:0,w:800,tx:0,ty:0,tw:800,follow:true,over:false,last:0};
   const R=()=>Math.random();
   const ctx=()=>({P,F,ex,R,gain:v=>{P.coins+=v;ctx.got=(ctx.got||0)+v},city:cityAdd,zkill:zKill,prevK:n=>{let c=0;for(let i=P.pos-1;i>0&&c<n+1;i--)if(F[i].t==='k')c++;return c}});
@@ -10278,12 +10330,12 @@ function bdPlay(ex){const tok=window.__bdTok=(window.__bdTok||0)+1;ex=Object.ass
         <div class="bdprog"><div class="bdprt"><span>Postęp</span><b id="bdpr"></b></div><div class="bdpbar"><i id="bdpb"></i></div></div>
         <span class="bdst bdcoin" id="bdcoin">${bdI('coin')}<b id="bdco">${P.coins}</b></span><span class="bdst bdmedst">${bdI('medal')}<b id="bdbd">${P.badges.length}</b></span>${LIV?`<span class="bdst bdlives" id="bdlv"></span>`:''}
         <span class="bdfxs" id="bdfx"></span><span class="bdsp"></span>
-        <button class="bdib" id="bdsn" title="Dźwięk">${bdI(window.__vmute?'mute':'vol')}</button><button class="bdib" id="bdfs" title="Pełny ekran">${bdI('full')}</button></div>
+        <button class="bdib" id="bdsn" title="Dźwięk">${bdI(window.__vmute?'mute':'vol')}</button><button class="bdib" id="bdfs" title="Pełny ekran">${bdI('full')}</button>${ex.p?`<button class="bdib" id="bdxit" title="Zamknij podgląd">${bdI('x')}</button>`:''}</div>
       <div class="bdmain"><div class="bdview" id="bdw"><div id="bdsv"></div>${th==='wn'?'<i class="bdsnow"></i><i class="bdsnow s2"></i>':''}<div class="bdvig"></div>
         <div class="bdcam"><button class="bdib" id="bdzi" title="Przybliż">${bdI('plus')}</button><button class="bdib" id="bdzo" title="Oddal">${bdI('minus')}</button><button class="bdib" id="bdmap" title="Cała mapa">${bdI('map')}</button><button class="bdib" id="bdloc" title="Pokaż pionek">${bdI('locate')}</button></div></div>
         ${ex.bm?`<div class="bdside" id="bdside"></div>`:''}</div>
       <div class="bdact"><div class="bdnexti" id="bdni"></div><button class="btn p bdnext" id="bdnx"></button>${ex.p||ex.mo?`<button class="btn bdrs" id="bdrs">${bdI('restart')}<span>Od nowa</span></button>`:''}</div></div>`;
-    wrap=$('#bdw');$('#bdsv').innerHTML=bdSVG(L,th,F,stObj());svg=$('#bdsv svg');svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+    wrap=$('#bdw');$('#bdsv').innerHTML=bdSVG(L,th,F,stObj());svg=$('#bdsv svg');svg.setAttribute('preserveAspectRatio','xMidYMid slice');document.documentElement.classList.add('bdfull');setTimeout(()=>{if(alive())bdBake(svg,L,th)},60);
     const p=L.F[P.pos];pw.x=p.x;pw.y=p.y;pd=p.d;placePawn();trail();fog();side(true);hud();
     if(first){cam.over=true;cam.x=cam.tx=L.W/2;cam.y=cam.ty=L.H/2;cam.w=cam.tw=overW();setTimeout(()=>{cam.over=false;cam.tw=baseW();camBtns()},1300)}
     else{cam.x=cam.tx=pw.x;cam.y=cam.ty=pw.y-40;cam.w=cam.tw=baseW()}
@@ -10292,7 +10344,7 @@ function bdPlay(ex){const tok=window.__bdTok=(window.__bdTok||0)+1;ex=Object.ass
     $('#bdfs').onclick=()=>{const R0=document.documentElement;const on=!R0.classList.contains('bdbig');R0.classList.toggle('bdbig',on);try{if(on){const f=R0.requestFullscreen||R0.webkitRequestFullscreen;if(f)f.call(R0).catch?.(()=>{})}else if(document.fullscreenElement)document.exitFullscreen()}catch(e){}setTimeout(()=>{cam.tw=baseW();camApply()},200)};
     if(!bdPlay.fs){bdPlay.fs=1;document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.documentElement.classList.remove('bdbig')})}
     const rs=$('#bdrs');if(rs)rs.onclick=()=>{if(!confirm('Zacząć planszę od początku?'))return;try{localStorage.removeItem(key)}catch(e){}P=null;intro()};
-    $('#bdnx').onclick=()=>step();
+    $('#bdnx').onclick=()=>step();const xi=$('#bdxit');if(xi)xi.onclick=()=>{bdLeave();const k=$('#bkp');if(k)k.click()};
     if(first)setTimeout(()=>banner('flag','Start!','Kliknij „Dalej”, a pionek ruszy do pierwszego pola.'),1500);
     if(resumed){setTimeout(()=>banner('pin','Witaj z powrotem, '+P.name+'!','Grasz dalej od miejsca, w którym skończyłeś.'),400);
       if(F[P.pos]&&F[P.pos].t!=='s'&&!busy)setTimeout(()=>step(),1400)}}
@@ -10323,8 +10375,8 @@ function bdPlay(ex){const tok=window.__bdTok=(window.__bdTok||0)+1;ex=Object.ass
     const k=Math.min(9,Math.max(3,Math.round(n/12)));let last=null;for(let j=0;j<k;j++){const e=document.createElement('div');e.className='bdcoinfly';e.innerHTML=bdI('coin');document.body.appendChild(e);const ox=(Math.random()-.5)*90,oy=-40-Math.random()*60;
       const a=e.animate([{transform:`translate(${s.x}px,${s.y}px) scale(.3)`,opacity:0},{transform:`translate(${s.x+ox}px,${s.y+oy}px) scale(1.15)`,opacity:1,offset:.35},{transform:`translate(${tx}px,${ty}px) scale(.7)`,opacity:1}],{duration:850+j*70,easing:'cubic-bezier(.35,.1,.3,1)',fill:'forwards'});a.onfinish=()=>{e.remove();blip(1,1)};last=a}
     return new Promise(r=>{if(last)last.addEventListener('finish',()=>r());else r()})}
-  function walk(to,cb){const dir=to>P.pos?1:-1;let cur=P.pos;busy=true;cam.follow=true;cam.over=false;cam.tw=baseW();camBtns();
-    const hop=()=>{if(!alive()){busy=false;return}if(cur===to||!L.F[cur+dir]){busy=false;P.pos=cur;store();refresh();hud();cb&&cb();return}
+  function walk(to,cb){const dir=to>P.pos?1:-1;let cur=P.pos;busy=true;wk=Date.now();cam.follow=true;cam.over=false;cam.tw=baseW();camBtns();
+    const hop=()=>{if(!alive()){busy=false;return}if(cur===to||!L.F[cur+dir]){busy=false;wk=0;P.pos=cur;store();refresh();hud();cb&&cb();return}
       const a=L.F[cur],b=L.F[cur+dir],D=dir>0?560:380,t0=performance.now();blip(dir);
       const fr=n=>{if(!alive())return;const t=Math.min(1,(n-t0)/D),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,d=a.d+(b.d-a.d)*e,p=L.at(d);pw.x=p.x;pw.y=p.y;pd=dir>0?Math.max(pd,d):d;
         posPawn(Math.sin(Math.PI*t)*42);trail();if(t<1)requestAnimationFrame(fr);else{cur+=dir;P.pos=cur;land();setTimeout(hop,90)}};requestAnimationFrame(fr)};
@@ -10453,7 +10505,7 @@ function bdPlay(ex){const tok=window.__bdTok=(window.__bdTok||0)+1;ex=Object.ass
       m.querySelector('#bdovok').onclick=()=>{m.remove();document.documentElement.classList.remove('bdlock');busy=false;finish()};return}
     banner('heart','Tracisz życie!',why+'. Zostało: '+P.lives+'.',1);setTimeout(cb,900)}
   /* ---- meta ---- */
-  function finish(){busy=true;hintOff();P.fin=1;store();let lg=TK.map((t,i)=>{const d=P.done[i]||{sc:0,max:maxOf(t)};return [tName(t),d.sc||0,maxOf(t),i,d.det||'']});if(DICE){const L2=lg.filter(x=>P.done[x[3]]);if(L2.length)lg=L2}const sc=lg.reduce((s,x)=>s+x[1],0);const TOT=lg.reduce((s,x)=>s+x[2],0)||1;
+  function finish(){busy=true;hintOff();bdLeave();P.fin=1;store();let lg=TK.map((t,i)=>{const d=P.done[i]||{sc:0,max:maxOf(t)};return [tName(t),d.sc||0,maxOf(t),i,d.det||'']});if(DICE){const L2=lg.filter(x=>P.done[x[3]]);if(L2.length)lg=L2}const sc=lg.reduce((s,x)=>s+x[1],0);const TOT=lg.reduce((s,x)=>s+x[2],0)||1;
     if(!P.badges.includes('Meta'))P.badges.push('Meta');store();
     exFinish(ex,'bd',P.name,sc,TOT,lg,(nm,s2,lg2,code,msg)=>{const pc=TOT?Math.round(sc/TOT*100):0,min=Math.max(1,Math.round((Date.now()-(P.t0||Date.now()))/60000));
       box.innerHTML=`<section class="card bdfin th-${th}"><div class="bdfinbg"></div><div class="bdtro"><div class="bdtror"></div><div class="bdtroc">${bdI(pc>=60?'trophy':'medal')}</div></div><div class="bdfpawn">${bdPawnSVG(P.sh,P.ci)}</div><h2>Meta! Brawo, ${esc(nm)}!</h2><div class="sbig" id="bdfsc">0</div><div class="bdfsub">z ${TOT} punktów</div>
