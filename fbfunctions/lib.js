@@ -93,14 +93,12 @@ exports.libGet = onCall({ region: REGION }, async req => {
   const ref = db().doc("lib/" + id);
   const d = await ref.get();
   if (!d.exists) throw new HttpsError("not-found", "Tego ćwiczenia nie ma już w bibliotece.");
-  if (d.get("owner") !== a.uid && !isAdmin(a) && !(req.data && req.data.peek)) {
+  // Licznik pobrań: każde skopiowanie do pulpitu przez innego nauczyciela (także administratora) liczy się raz.
+  // Podgląd (peek) i kopie robione przez autora się nie liczą.
+  if (d.get("owner") !== a.uid && !(req.data && req.data.peek)) {
     try {
-      await db().runTransaction(async tx => {
-        const c = db().doc("libcp/" + id + "_" + a.uid);
-        if ((await tx.get(c)).exists) return;
-        tx.set(c, { at: admin.firestore.FieldValue.serverTimestamp() });
-        tx.update(ref, { n: admin.firestore.FieldValue.increment(1) });
-      });
+      await ref.update({ n: admin.firestore.FieldValue.increment(1) });
+      await db().doc("libcp/" + id + "_" + a.uid).set({ at: admin.firestore.FieldValue.serverTimestamp(), k: admin.firestore.FieldValue.increment(1) }, { merge: true });
     } catch (e) { console.error("libGet count", e && e.message); }
   }
   return { p: d.get("p"), t: d.get("t") };
