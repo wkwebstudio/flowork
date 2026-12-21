@@ -6,7 +6,17 @@ import { db, serverTimestamp, doc, getDoc, setDoc } from "/fb.js";
 import { collection, addDoc, getDocs, deleteDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const maps = {}; // id ćwiczenia -> { owner, lk }, zapamiętane przy odczycie linku przez ucznia
-const CH = 600000; // znaków na kawałek (limit dokumentu to ok. 1 MB)
+const CH = 300000; // znaków na kawałek panelu: nawet przy samych znakach 3-bajtowych to poniżej 1 MB
+// Dzieli tekst na kawałki, nie rozcinając emotek (pary znaków), bo rozcięta emotka psuje się przy zapisie.
+function cut(s, size) {
+  const out = []; let i = 0;
+  while (i < s.length) {
+    let j = Math.min(s.length, i + size);
+    if (j < s.length) { const c = s.charCodeAt(j - 1); if (c >= 0xD800 && c <= 0xDBFF) j--; }
+    out.push(s.slice(i, j)); i = j;
+  }
+  return out.length ? out : [""];
+}
 const CHX = 450000; // kawałek ćwiczenia pod linkiem (bezpiecznie poniżej 1 MB także przy polskich znakach)
 
 export function makeReq(uid) {
@@ -20,13 +30,13 @@ export function makeReq(uid) {
         const s = JSON.stringify(body);
         if (s.length <= CHX) { await setDoc(ref, { owner: uid, p: s, at: serverTimestamp() }); return body; }
         // Duże ćwiczenie (np. plansza ze zdjęciami): dzielimy na kawałki ex/<id>/c/<nr>.
-        const n = Math.ceil(s.length / CHX);
+        const parts = cut(s, CHX), n = parts.length;
         if (n > 20) throw new Error("Ćwiczenie jest za duże (ponad 9 MB). Zmniejsz albo usuń część zdjęć.");
         const v = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
         // W głównym dokumencie zostaje krótki opis (id, rodzaj, tytuł), treść jest w kawałkach.
         const meta = JSON.stringify({ i: body.i, k: body.k, t: body.t, md: body.md, ch: n });
         await setDoc(ref, { owner: uid, p: meta, at: serverTimestamp(), n, v });
-        for (let i = 0; i < n; i++) await setDoc(doc(db, "ex", seg[1], "c", String(i)), { owner: uid, p: s.slice(i * CHX, (i + 1) * CHX), v });
+        for (let i = 0; i < n; i++) await setDoc(doc(db, "ex", seg[1], "c", String(i)), { owner: uid, p: parts[i], v });
         return body;
       }
       try {
@@ -94,9 +104,8 @@ export function makeReq(uid) {
       const day = seg[1].replace(/[^0-9-]/g, "").slice(0, 10);
       const head = doc(db, "panels", uid, "bak", day);
       if (method === "PUT") {
-        const s = JSON.stringify(body.s);
-        const n = Math.max(1, Math.ceil(s.length / CH));
-        for (let i = 0; i < n; i++) await setDoc(doc(db, "panels", uid, "bak", day, "c", String(i)), { s: s.slice(i * CH, (i + 1) * CH) });
+        const parts = cut(JSON.stringify(body.s), CH), n = parts.length;
+        for (let i = 0; i < n; i++) await setDoc(doc(db, "panels", uid, "bak", day, "c", String(i)), { s: parts[i] });
         await setDoc(head, { n, upd: +body.s.upd || Date.now(), cnt: +body.cnt || 0 });
         return { ok: 1 };
       }
@@ -121,33 +130,48 @@ export function makeReq(uid) {
       if (!uid) throw new Error("Brak logowania");
       const head = doc(db, "panels", uid);
       if (method === "PUT") {
-        // Zapis w jednej transakcji: wszystkie kawałki i nagłówek naraz.
-        // /panel/<klucz>/<upd> – zapisz tylko, jeśli w chmurze nadal jest wersja <upd> (inaczej "conflict": panel najpierw dołączy zmiany).
+        // Duży panel (np. quizy i plansze ze zdjęciami) nie mieści się w jednej transakcji (limit 10 MB).
+        // Dlatego: 1) kawałki nowej wersji zapisujemy pod własnymi nazwami (<wersja>_<nr>), stara wersja zostaje nietknięta,
+        // 2) krótka transakcja przełącza nagłówek na nową wersję – tylko jeśli w chmurze nadal jest wersja <upd> (inaczej "conflict"),
+        // 3) kawałki starej wersji usuwamy. Czytający zawsze widzi albo całą starą, albo całą nową wersję.
         const base = seg.length > 2 ? +seg[2] : null;
         if (!(+body.upd)) body.upd = Date.now();
-        const s = JSON.stringify(body);
-        const n = Math.max(1, Math.ceil(s.length / CH));
+        const parts = cut(JSON.stringify(body), CH), n = parts.length;
         const v = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
         const upd = +body.upd || Date.now();
-        await runTransaction(db, async tx => {
-          if (base !== null && !isNaN(base)) {
+        const cref = i => doc(db, "panels", uid, "chunks", v + "_" + i);
+        for (let i = 0; i < n; i += 6) await Promise.all(parts.slice(i, i + 6).map((p, k) => setDoc(cref(i + k), { s: p, v })));
+        let old = null;
+        try {
+          await runTransaction(db, async tx => {
             const h = await tx.get(head);
-            const cur = h.exists() ? (+h.data().upd || 0) : 0;
-            if (cur !== base) throw new Error("conflict");
-          }
-          for (let i = 0; i < n; i++) tx.set(doc(db, "panels", uid, "chunks", String(i)), { s: s.slice(i * CH, (i + 1) * CH), v });
-          tx.set(head, { n, upd, v });
-        });
+            const d = h.exists() ? h.data() : null;
+            if (base !== null && !isNaN(base)) {
+              const cur = d ? (+d.upd || 0) : 0;
+              if (cur !== base) throw new Error("conflict");
+            }
+            old = d;
+            tx.set(head, { n, upd, v, cv: 1 });
+          });
+        } catch (e) {
+          parts.forEach((p, i) => deleteDoc(cref(i)).catch(() => {}));
+          throw e;
+        }
+        if (old && old.v !== v) {
+          const on = +old.n || 1;
+          for (let i = 0; i < on; i++) deleteDoc(doc(db, "panels", uid, "chunks", old.cv ? old.v + "_" + i : String(i))).catch(() => {});
+        }
         return body;
       }
       // Odczyt: wszystkie kawałki muszą pochodzić z tej samej wersji (inaczej czytamy jeszcze raz).
       for (let a = 0; a < 6; a++) {
         const h = await getDoc(head);
         if (!h.exists()) return null;
-        const n = h.data().n || 1, v = h.data().v;
+        const n = h.data().n || 1, v = h.data().v, cv = h.data().cv;
         let s = "", ok = true;
+        const got = await Promise.all(Array.from({ length: n }, (_, i) => getDoc(doc(db, "panels", uid, "chunks", cv ? v + "_" + i : String(i)))));
         for (let i = 0; i < n; i++) {
-          const c = await getDoc(doc(db, "panels", uid, "chunks", String(i)));
+          const c = got[i];
           if (!c.exists() || (v && c.data().v !== v)) { ok = false; break; }
           s += c.data().s;
         }
