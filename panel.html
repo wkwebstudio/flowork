@@ -11583,7 +11583,7 @@ window.__start=init;
 <script type="module">
 const showErr=(m,c)=>{document.getElementById('fwmsg').textContent=m;document.getElementById('fwcode').textContent=c||'';document.getElementById('fwerr').classList.add('on')};
 try{
-  const [fb,fw]=await Promise.all([import("/fb.js"),import("/fw.js")]);
+  const [fb,fw]=await Promise.all([import("/fb.js"),import("/fw.js?v=49")]);
   const {auth,db,onAuthStateChanged,signOut,doc,getDoc,setDoc,ensureProfile,accessState}=fb;const {makeReq}=fw;
   const bar=document.getElementById('accbar');
   const fmt=ms=>{ms=Math.max(0,ms);const h=Math.floor(ms/3.6e6),m=Math.floor(ms%3.6e6/6e4);return (h?h+' h ':'')+m+' min'};
