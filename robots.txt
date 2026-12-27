@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /panel
+Disallow: /admin
+Disallow: /konto
+
+Sitemap: https://flowork.pl/sitemap.xml
