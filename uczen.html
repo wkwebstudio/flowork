@@ -3126,12 +3126,15 @@ html.bdfull:has(#app #bda .bdg) #app>.hero{display:none!important}
 .mrow.m3 .ms{min-width:70px}
 .mrow.m3 .ms3{border-left:2px dashed rgba(127,127,127,.35);padding-left:8px;margin-left:4px}
 </style><style id="v51">
-.fwmade{display:flex;justify-content:center;margin:28px auto 18px;padding:0 12px;position:relative;z-index:5}
-.fwmade a{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 10px;border-radius:999px;text-decoration:none;color:inherit;font-size:.86rem;line-height:1.3;
- background:rgba(127,127,127,.12);border:1px solid rgba(127,127,127,.22);opacity:.8;transition:opacity .2s,transform .2s}
-.fwmade a:hover{opacity:1;transform:translateY(-1px)}
-.fwmade img{width:26px;height:26px;border-radius:8px;flex:none}
-.fwmade b{font-weight:800}.fwmade u{text-decoration:none;font-weight:800;color:#8b6cff;white-space:nowrap}
+.fwmade{display:flex;justify-content:center;margin:34px auto 22px;padding:0 12px;position:relative;z-index:5}
+.fwmade a{display:inline-flex;align-items:center;gap:14px;padding:12px 22px 12px 12px;border-radius:999px;text-decoration:none;color:#fff;font-size:1.08rem;line-height:1.3;
+ background:linear-gradient(135deg,#6d4aff,#8b6cff 55%,#a78bfa);box-shadow:0 10px 30px rgba(109,74,255,.45),0 0 0 3px rgba(255,255,255,.14);transition:transform .2s,box-shadow .2s;animation:fwmPulse 3.2s ease-in-out infinite}
+.fwmade a:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 14px 38px rgba(109,74,255,.6),0 0 0 3px rgba(255,255,255,.22)}
+.fwmade img{width:40px;height:40px;border-radius:12px;flex:none;background:#f3f1fd;padding:2px;box-sizing:border-box}
+.fwmade b{font-weight:800}.fwmade u{text-decoration:none;font-weight:800;color:#fff;white-space:nowrap;background:rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;margin-left:4px}
+@keyframes fwmPulse{0%,100%{box-shadow:0 10px 30px rgba(109,74,255,.45),0 0 0 3px rgba(255,255,255,.14)}50%{box-shadow:0 10px 34px rgba(109,74,255,.65),0 0 0 7px rgba(139,108,255,.18)}}
+@media (max-width:560px){.fwmade a{flex-wrap:wrap;justify-content:center;text-align:center;border-radius:22px;font-size:1rem}}
+@media (prefers-reduced-motion:reduce){.fwmade a{animation:none}}
 html.bdfull .fwmade,html.bdbig .fwmade,body:has(.gms) .fwmade,body:has(.lvs) .fwmade{display:none!important}
 @media print{.fwmade{display:none}}
 </style></head>
