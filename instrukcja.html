@@ -202,11 +202,11 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
 .thvn{color:#fff;font:600 12.5px inherit;font-family:inherit;opacity:.8}
 </style>
 </head>
-<body>
-<nav><div class="w"><a class="logo" href="/"><img src="/logo.png" alt="">Flowork<small>Instrukcja</small></a><span class="sp"></span><a class="btn hid" href="/">Strona główna</a><a class="btn p" href="/panel.html">Otwórz panel</a></div></nav>
+<body data-filmy-inline>
+<nav><div class="w"><a class="logo" href="/"><img src="/logo.png" alt="">Flowork<small>Instrukcja</small></a><span class="sp"></span><a class="btn hid" href="/">Strona główna</a><a class="btn hid" href="/filmy">🎬 Filmy</a><a class="btn p" href="/panel.html">Otwórz panel</a></div></nav>
 <header class="top"><div class="w">
 <h1>Instrukcja obsługi <em>krok po kroku</em></h1>
-<p>Wszystko, co potrafi panel Flowork: od założenia konta, przez każde ćwiczenie, po wyniki uczniów. Skacz po spisie treści albo wpisz, czego szukasz.</p>
+<p>Wszystko, co potrafi panel Flowork: od założenia konta, przez każde ćwiczenie, po wyniki uczniów. Skacz po spisie treści albo wpisz, czego szukasz. Wolisz obejrzeć? Zobacz <a href="/filmy" style="color:var(--acc);font-weight:700">poradniki wideo</a>.</p>
 <div class="find"><i class="ei">🔍</i><input type="search" id="q" placeholder="Szukaj w instrukcji, np. bank słów, link, kopia…" aria-label="Szukaj w instrukcji" autocomplete="off"><small id="qs" role="status"></small></div>
 </div></header>
 <div class="w lay">
@@ -1110,7 +1110,7 @@ bird: ptak</textarea><div class="tout" id="pout"></div></div></div>
 </main>
 </div>
 <button id="up" title="Do góry" aria-label="Do góry">↑</button>
-<footer><div class="w"><span>© <span id="yr"></span> Flowork · Flagi: <a href="https://github.com/twitter/twemoji" rel="noopener">Twemoji</a> (CC-BY 4.0)</span><span><a href="/">Strona główna</a> · <a href="/regulamin.html">Regulamin</a> · <a href="/prywatnosc.html">Polityka prywatności</a></span></div></footer>
+<footer><div class="w"><span>© <span id="yr"></span> Flowork · Flagi: <a href="https://github.com/twitter/twemoji" rel="noopener">Twemoji</a> (CC-BY 4.0)</span><span><a href="/">Strona główna</a> · <a href="/regulamin">Regulamin</a> · <a href="/prywatnosc">Polityka prywatności</a></span></div></footer>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
 // spis treści
@@ -1260,5 +1260,6 @@ const q0=document.getElementById('q');if(q0)q0.addEventListener('input',()=>{con
   box.onclick=e=>{const b=e.target.closest('[data-th]');if(b)open(b.dataset.th)};
   document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})})();
 </script>
+<script src="/filmy.js?v=1"></script>
 </body>
 </html>
